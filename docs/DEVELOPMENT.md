@@ -27,7 +27,7 @@ The app is for internal use: the store already has a Sonoff app, so this one is 
 
 ### Availability
 
-- **Two mechanisms.** `AvailabilityManagerPassive` hooks every inbound frame of a mains device. `AvailabilityManagerCallback` is for battery devices that ignore pings: the driver reports each sign of life explicitly.
+- **Two modes, one file** (`lib/availability.js`). Passive (default) hooks every inbound frame of a mains device. Callback (`passive: false`) is for battery devices that ignore pings: the driver reports each sign of life explicitly. One app-wide 60 s timer checks every device; `install()` returns `null` instead of throwing, so availability can never abort a driver's init.
 - **Timeout is about 2.5 times the device's own heartbeat**, so one missed report does not flip it. The tiers are in `lib/constants.js`: 10, 25, 90 and 150 minutes. The heartbeat of each model was measured from logs (see the table in the README), not assumed.
 - **Three signals** (see MODELO_DISPONIBILIDADE_LEVE.md in the workspace root): any frame (seen, and it restores a device that was unavailable), silence past the timeout, and 5 failed sends in a row with no frame in between (mains devices only). No confirmation poll: the failed-send count and the `ActivePoll` already are the evidence.
 - **Nothing is persisted.** No `last_seen_ts`, no unavailable reason, no statistics in the Store, no re-applying after a restart (the base class marks a device available on every init and that is accepted: every device restarts as "seen now" with a 5 min boot grace). `setLastSeenAt` is not used; the node-level Last Seen is shown by Homey in Developer Tools.

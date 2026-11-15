@@ -7,7 +7,7 @@ const RejoinManager = require('../lib/RejoinManager');
 const { writeAttributesVerbose } = require('../lib/zclDebug');
 const { installRejoinDetection } = require('../lib/rejoinDetection');
 const { FrameMiddleware, FRAME_PRIORITY } = require('../lib/FrameMiddleware');
-const { AvailabilityManagerPassive } = require('../lib/AvailabilityManager');
+const availability = require('../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../lib/constants');
 
 /**
@@ -156,8 +156,7 @@ class RelaySwitchBase extends SonoffBase {
         // drivers using this base (z2m lists MINI-ZBD as a white-label of the ZBMINIR2), so the
         // same tier applies to both - not yet confirmed with hours of real-hardware logs on a
         // MINI-ZBD unit specifically (see TODO.md).
-        this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_MEDIUM_MS });
-        await this._availability.install();
+        this._availability = await availability.install(this, { timeout: HEARTBEAT_MEDIUM_MS });
         // No frequent traffic of its own beyond onOff reports - an active poll
         // every 20 min (see SonoffBase) keeps the last-seen time fresh independent
         // of whether the device happens to report anything.

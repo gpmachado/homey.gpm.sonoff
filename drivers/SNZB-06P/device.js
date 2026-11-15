@@ -3,7 +3,7 @@
 const SonoffBase = require('../sonoffbase');
 const { CLUSTER } = require('zigbee-clusters');
 const IASZoneHelper = require('../../lib/IASZoneHelper');
-const { AvailabilityManagerPassive } = require('../../lib/AvailabilityManager');
+const availability = require('../../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../../lib/constants');
 
 const OccupancySensing = CLUSTER.OCCUPANCY_SENSING;
@@ -59,8 +59,7 @@ class SonoffSNZB06P extends SonoffBase {
     // 52 min gap without any frame was seen), so the watchdog leans on an active
     // Basic-cluster poll. 90 min stays generous until it is confirmed that the
     // device answers that read and honours the occupancy reporting above.
-    this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_MEDIUM_MS });
-    await this._availability.install();
+    this._availability = await availability.install(this, { timeout: HEARTBEAT_MEDIUM_MS });
     this._startActivePoll();
 
     this.log(`[SNZB06P] initialized (firmware ${this.getSetting('zb_sw_build_id') || 'unknown'})`);

@@ -3,8 +3,8 @@
 /**
  * App Settings API.
  *
- * getMessageStats/resetMessageStats cover devices with an AvailabilityManager
- * installed (see lib/AvailabilityManager.js) - one row per physical Zigbee
+ * getMessageStats/resetMessageStats cover devices with availability monitoring
+ * installed (see lib/availability.js) - one row per physical Zigbee
  * node, since multi-gang drivers install it on the main/EP1 device only.
  * Battery sensors without a heartbeat (SNZB-04P, SNZB-03...) have none, so the
  * response also carries the total of installed physical devices to tell the
@@ -15,7 +15,7 @@
  * or neither, so these stay separate endpoints/tabs.
  *
  * getAvailabilitySetting/setAvailabilitySetting cover the app-wide on/off switch
- * (see lib/AvailabilityManager.js, "Global on/off switch") - turning it off also
+ * (see lib/availability.js, "Global switch") - turning it off also
  * force-restores every device that is currently unavailable, in the same pass.
  */
 const { AVAILABILITY_ENABLED_SETTING_KEY } = require('./lib/constants');

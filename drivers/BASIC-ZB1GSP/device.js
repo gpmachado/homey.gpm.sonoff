@@ -4,7 +4,7 @@ const SonoffBase = require('../sonoffbase');
 const SonoffCluster = require('../../lib/SonoffCluster');
 const { CLUSTER } = require('zigbee-clusters');
 const { SonoffTimeServerBoundCluster } = require('../../lib/TimeCluster');
-const { AvailabilityManagerPassive } = require('../../lib/AvailabilityManager');
+const availability = require('../../lib/availability');
 const { HEARTBEAT_FAST_MS } = require('../../lib/constants');
 const { writeAttributesVerbose } = require('../../lib/zclDebug');
 
@@ -158,8 +158,7 @@ class SonoffBasicZB1GSP extends SonoffBase {
 
     // Power/energy poll runs every 120s (see above), so activity is frequent;
     // 25 min gives a wide margin over both that poll and onOff reporting.
-    this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_FAST_MS });
-    await this._availability.install();
+    this._availability = await availability.install(this, { timeout: HEARTBEAT_FAST_MS });
 
     this.log('BASIC-ZB1GSP initialized');
   }

@@ -2,7 +2,7 @@
 
 const { CLUSTER } = require('zigbee-clusters');
 const SonoffBase = require('../sonoffbase');
-const { AvailabilityManagerPassive } = require('../../lib/AvailabilityManager');
+const availability = require('../../lib/availability');
 const { HEARTBEAT_FAST_MS } = require('../../lib/constants');
 
 class SonoffBASICZBR3 extends SonoffBase {
@@ -35,8 +35,7 @@ class SonoffBASICZBR3 extends SonoffBase {
     // either state, even though it rejects ZCL general commands. The passive frame hook
     // counts any inbound frame, so it works without the confirmation poll (which reads
     // Basic and is refused by this firmware). 25 min is 5x the report interval.
-    this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_FAST_MS });
-    await this._availability.install();
+    this._availability = await availability.install(this, { timeout: HEARTBEAT_FAST_MS });
 
     this.log('BASICZBR3 initialized');
   }

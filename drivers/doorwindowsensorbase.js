@@ -5,7 +5,7 @@ const SonoffCluster = require('../lib/SonoffCluster');
 const IASZoneHelper = require('../lib/IASZoneHelper');
 const { CLUSTER } = require('zigbee-clusters');
 const { bindPollControl } = require('../lib/pollControlHeartbeat');
-const { AvailabilityManagerCallback } = require('../lib/AvailabilityManager');
+const availability = require('../lib/availability');
 
 // Sniffer-confirmed (snzb04p-pareamento.pcapng, frames 313-315 & 372-374):
 // Sonoff's own iHost hub configures exactly the battery entries on
@@ -113,8 +113,7 @@ class DoorWindowSensor extends SonoffBase {
         // event, report and rejoin counts as activity through _markSeen().
         const availabilityTimeout = this.constructor.AVAILABILITY_TIMEOUT_MS;
         if (availabilityTimeout) {
-            this._availability = new AvailabilityManagerCallback(this, { timeout: availabilityTimeout });
-            await this._availability.install();
+            this._availability = await availability.install(this, { timeout: availabilityTimeout, passive: false });
         }
 
         this.log(`${this.driver.id} initialized`);

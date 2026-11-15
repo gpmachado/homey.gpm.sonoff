@@ -105,9 +105,8 @@ class SonoffBase extends ZigBeeDevice {
    * Periodically read the Basic cluster (zclVersion - universal, cheap) and
    * feed the result to this._availability as an explicit activity signal.
    * Use for devices with no other frequent traffic of their own (ZBMINIR2,
-   * dongles/repeaters) - see AvailabilityManagerPassive/Callback in
-   * lib/AvailabilityManager.js, which already covers devices that already
-   * poll something else on a short interval (energy meters).
+   * dongles/repeaters) - see lib/availability.js. Not needed by devices that
+   * already poll something else on a short interval (energy meters).
    */
   _startActivePoll(intervalMs = 20 * 60 * 1000) {
     this._activePoll ??= new ActivePoll(this, { intervalMs });

@@ -4,7 +4,7 @@ Thanks for keeping the fork going. I built my own Homey app for Sonoff Zigbee de
 
 My code is public and MIT-licensed: https://github.com/gpmachado/homey.gpm.sonoff. Files that match the items below (repository: https://github.com/gpmachado/homey.gpm.sonoff):
 - `lib/RejoinManager.js` and `drivers/ZBMINIR2/device.js` (power-cut detection, item 3)
-- `lib/AvailabilityManager.js`, `lib/constants.js` (availability tiers, item 1)
+- `lib/availability.js`, `lib/constants.js` (availability tiers, item 1)
 - `lib/SonoffPollControlCluster.js`, `lib/pollControlHeartbeat.js` (Poll Control, item 5)
 - `drivers/SNZB-04PR2/`, `drivers/MINI-ZB1GP/` (devices missing here, item 2)
 

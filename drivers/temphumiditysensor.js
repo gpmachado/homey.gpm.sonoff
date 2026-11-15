@@ -4,7 +4,7 @@ const SonoffBase = require('./sonoffbase');
 const { CLUSTER } = require('zigbee-clusters');
 const SonoffCluster = require('../lib/SonoffCluster');
 const { writeAttributesVerbose } = require('../lib/zclDebug');
-const { AvailabilityManagerCallback } = require('../lib/AvailabilityManager');
+const availability = require('../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../lib/constants');
 const { bindPollControl } = require('../lib/pollControlHeartbeat');
 
@@ -69,12 +69,11 @@ class TempHumiditySensor extends SonoffBase {
         // Heartbeat: a Device Announce every ~29 min (field log, 8 h: 1739-1743 s apart,
         // the device's checkInInterval) plus temperature reports, so 90 min = ~3 cycles.
         // Battery/sleepy end device - no handleFrame-based passive tracking
-        // (see AvailabilityManagerPassive's doc). notifyActivity is called
+        // (see lib/availability.js, callback mode). notifyActivity is called
         // explicitly from the temperature/humidity report handlers below and
         // from onEndDeviceAnnounce, since a temperature/humidity report is
         // the actual proof this device is alive and reporting normally.
-        this._availability = new AvailabilityManagerCallback(this, { timeout: HEARTBEAT_MEDIUM_MS });
-        await this._availability.install();
+        this._availability = await availability.install(this, { timeout: HEARTBEAT_MEDIUM_MS, passive: false });
 
         bindPollControl(this);
 

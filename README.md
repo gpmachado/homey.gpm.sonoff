@@ -86,7 +86,7 @@ user testing it does not own one). No availability tracking: SNZB-03 and SNZB-05
 
 The SNZB-04P is the weak case: its only periodic sign of life is the hourly announce, and a closed door sends nothing. If a re-paired SNZB-04P still shows no activity in the **Traffic** tab after a few hours, tracking for it should be removed.
 
-The tiers are in [lib/constants.js](lib/constants.js); the logic is in [lib/AvailabilityManager.js](lib/AvailabilityManager.js) and [lib/ActivePoll.js](lib/ActivePoll.js).
+The tiers are in [lib/constants.js](lib/constants.js); the logic is in [lib/availability.js](lib/availability.js) and [lib/ActivePoll.js](lib/ActivePoll.js).
 
 **Reporting re-sync.** Sleepy sensors announce every 29 to 60 minutes. Re-applying the whole reporting configuration at every announce is wasteful and fails while the sensor sleeps, so the thermometers and door sensors redo it at most once every 3 hours.
 
@@ -104,7 +104,7 @@ A switch above the tabs turns availability tracking on/off app-wide (`availabili
 `api.js`'s `getAvailabilitySetting`/`setAvailabilitySetting`). Off: no device is ever marked unavailable by the
 watchdog timeout or by a send failure, and any device currently unavailable is restored right away; Traffic and
 Rejoins statistics, and restoring a device on real activity, keep working unaffected either way. See
-[lib/AvailabilityManager.js](lib/AvailabilityManager.js), "Global on/off switch".
+[lib/availability.js](lib/availability.js), "Global switch".
 
 The settings page has two tabs:
 - **Traffic**: Zigbee frames per device, by source (current hour and last 24 h). A device with no activity here is not talking to the app.

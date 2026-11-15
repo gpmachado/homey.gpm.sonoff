@@ -1,7 +1,7 @@
 'use strict';
 
 const SonoffBase = require('../sonoffbase');
-const { AvailabilityManagerPassive } = require('../../lib/AvailabilityManager');
+const availability = require('../../lib/availability');
 const { HEARTBEAT_FASTEST_MS } = require('../../lib/constants');
 
 class SonoffZBMINI extends SonoffBase {
@@ -34,8 +34,7 @@ class SonoffZBMINI extends SonoffBase {
     // state (13 in a row while on, and again while off after a power-up), so the
     // passive frame hook alone is a reliable heartbeat - 10 min is ~2.5x that (a
     // missed report is absorbed by poll-before-offline) and no active poll is needed.
-    this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_FASTEST_MS });
-    await this._availability.install();
+    this._availability = await availability.install(this, { timeout: HEARTBEAT_FASTEST_MS });
 
     this.log('ZBMINI initialized');
   }

@@ -2,7 +2,7 @@
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
 const { installNamedLogging } = require('../../lib/zclDebug');
-const { AvailabilityManagerPassive } = require('../../lib/AvailabilityManager');
+const availability = require('../../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../../lib/constants');
 const ActivePoll = require('../../lib/ActivePoll');
 
@@ -17,8 +17,7 @@ class SonoffDongleDevice extends ZigBeeDevice {
     // never surfaces to this node's own handleFrame, so passive listening
     // alone would rarely see activity. The active poll below is the real
     // heartbeat here.
-    this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_MEDIUM_MS });
-    await this._availability.install();
+    this._availability = await availability.install(this, { timeout: HEARTBEAT_MEDIUM_MS });
 
     // No traffic of its own at all - an active poll every 5 min (reading the
     // universal Basic cluster) is the only way to actually confirm it's alive.

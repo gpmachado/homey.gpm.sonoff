@@ -4,7 +4,7 @@ const SonoffCluster = require('../../lib/SonoffCluster');
 const { CLUSTER, BoundCluster } = require('zigbee-clusters');
 const SonoffBase = require('../sonoffbase');
 const RejoinManager = require('../../lib/RejoinManager');
-const { AvailabilityManagerPassive } = require('../../lib/AvailabilityManager');
+const availability = require('../../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../../lib/constants');
 const { writeAttributesVerbose } = require('../../lib/zclDebug');
 const { getNodeDevices, updateSiblingNames } = require('../../lib/connectedDevices');
@@ -24,7 +24,7 @@ const { getNodeDevices, updateSiblingNames } = require('../../lib/connectedDevic
  * - see zigbee-herdsman-converters' MINI-ZB2GS definition.
  *
  * Availability, active poll and rejoin detection run on the main device only;
- * AvailabilityManager cascades availability to the second gang and
+ * lib/availability.js cascades availability to the second gang and
  * RejoinManager fires the rejoin card on both tiles.
  */
 
@@ -137,9 +137,8 @@ class SonoffMINIZB2GS extends SonoffBase {
         if (this._isMainDevice) {
             // Both gangs report onOff every <=30 min; 90 min gives 3x that as
             // buffer (medium tier, same as ZBMINIR2). The watchdog cascades to
-            // the second gang (AvailabilityManager#_getSiblings).
-            this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_MEDIUM_MS });
-            await this._availability.install();
+            // the second gang (lib/availability.js, sibling cascade).
+            this._availability = await availability.install(this, { timeout: HEARTBEAT_MEDIUM_MS });
             this._startActivePoll();
         } else {
             // Show the main gang's device-wide settings as read-only labels.

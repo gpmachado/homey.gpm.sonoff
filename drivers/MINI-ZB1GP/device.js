@@ -4,7 +4,7 @@ const SonoffBase = require('../sonoffbase');
 const SonoffCluster = require('../../lib/SonoffCluster');
 const { CLUSTER } = require('zigbee-clusters');
 const { SonoffTimeServerBoundCluster } = require('../../lib/TimeCluster');
-const { AvailabilityManagerPassive } = require('../../lib/AvailabilityManager');
+const availability = require('../../lib/availability');
 const RejoinManager = require('../../lib/RejoinManager');
 const { installRejoinDetection } = require('../../lib/rejoinDetection');
 const { HEARTBEAT_FAST_MS } = require('../../lib/constants');
@@ -85,8 +85,7 @@ class SonoffMINIZB1GP extends SonoffBase {
     this._reportingTimer = this.homey.setTimeout(() => this._configureReporting(), 25 * 1000);
 
     // Reports (every 300 s at the latest) and the 10 min poll keep a wide margin under 25 min.
-    this._availability = new AvailabilityManagerPassive(this, { timeout: HEARTBEAT_FAST_MS });
-    await this._availability.install();
+    this._availability = await availability.install(this, { timeout: HEARTBEAT_FAST_MS });
 
     this.log('[MINI-ZB1GP] energy meter driver ready');
   }
