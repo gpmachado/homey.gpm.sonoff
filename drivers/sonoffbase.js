@@ -5,6 +5,7 @@ const { CLUSTER } = require('zigbee-clusters');
 const { writeAttributesVerbose, installNamedLogging } = require('../lib/zclDebug');
 const { ZCL_DEBUG } = require('../lib/constants');
 const ActivePoll = require('../lib/ActivePoll');
+const { FrameMiddleware, FRAME_PRIORITY } = require('../lib/FrameMiddleware');
 
 /**
  * SonoffBase - shared base class for Sonoff Zigbee device drivers.
@@ -49,39 +50,38 @@ class SonoffBase extends ZigBeeDevice {
       }
     }
 
-    // Frame hooks: several layers wrap node.handleFrame (this Basic filter, the per-driver
-    // frame hooks of ZBMINIR2/MINI-ZBD/MINI-ZB2GS, _installClusterReportInterceptor and the
-    // availability manager). Order: this Basic filter first, then the driver's own hook, and
-    // the availability manager LAST. The availability manager restores the handler it found
-    // when it was installed, so it must be uninstalled first (it is, in _teardown); the
-    // others stay for the life of the node and guard against re-wrapping with a flag.
-    // Homey's own native Device Updates feature (>=13.2) polls basic.swBuildId
-    // directly over the shared Zigbee radio, bypassing our zclNode entirely.
-    // Our own 'basic' cluster instance still sees the response frame (shared
-    // radio traffic) but has no pending request matching it - no driver here
-    // ever reads from 'basic' itself - so it logs 'unknown_command_received'.
-    // Accurate (we really didn't ask), but noisy. Drop only frames with no
-    // matching _trxHandlers entry, so a genuine future read (ours or the
-    // framework's own) is never swallowed.
-    if (!this.node._basicReadResponseHookInstalled) {
-      this.node._basicReadResponseHookInstalled = true;
-      const _basicHook = this.node.handleFrame.bind(this.node);
-      this.node.handleFrame = (...args) => {
-        const [, clusterId, frame] = args;
-        if (clusterId === CLUSTER.BASIC.ID && Buffer.isBuffer(frame) && frame.length >= 3) {
-          const mfrSpecific = frame[0] & 0x04;
-          const cmdId = mfrSpecific ? (frame.length >= 5 ? frame[4] : -1) : frame[2];
-          if (cmdId === 0x01) { // readAttributes response (global)
-            const trxSeq = frame[mfrSpecific ? 3 : 1];
-            const basicCluster = this.zclNode.endpoints[1].clusters[CLUSTER.BASIC.NAME];
-            if (basicCluster && !basicCluster._trxHandlers[trxSeq]) {
-              return Promise.resolve();
-            }
-          }
-        }
-        return _basicHook(...args);
-      };
-    }
+    this._installBasicReadResponseFilter();
+  }
+
+  /**
+   * Homey's own native Device Updates feature (>=13.2) polls basic.swBuildId directly over the
+   * shared Zigbee radio, bypassing our zclNode entirely. Our own 'basic' cluster instance still
+   * sees the response frame but has no pending request matching it - no driver here ever reads
+   * from 'basic' itself - so it logs 'unknown_command_received'. Accurate (we really didn't ask),
+   * but noisy. Drop only responses with no matching _trxHandlers entry, so a genuine read (ours
+   * or the framework's own) is never swallowed.
+   *
+   * A FrameMiddleware handler (see lib/FrameMiddleware.js for the priority rule): registering
+   * again on re-init replaces it, and the handler reads the device from the node on every frame,
+   * so it always checks the current zclNode, never the one of the first instance. On a
+   * multi-gang node the last device to init owns it; any of them has the shared zclNode.
+   * `_trxHandlers` is private zigbee-clusters API: guarded, and a change there only stops the
+   * filtering (the frame is passed on).
+   */
+  _installBasicReadResponseFilter() {
+    const node = this.node;
+    node._sonoffBasicFilterDevice = this;
+    FrameMiddleware.for(node).register('basic-filter', FRAME_PRIORITY.BASIC_FILTER,
+      (endpointId, clusterId, frame) => {
+        if (clusterId !== CLUSTER.BASIC.ID || !Buffer.isBuffer(frame) || frame.length < 3) return;
+        const mfrSpecific = frame[0] & 0x04;
+        const cmdId = mfrSpecific ? (frame.length >= 5 ? frame[4] : -1) : frame[2];
+        if (cmdId !== 0x01) return; // readAttributes response (global)
+        const trxSeq = frame[mfrSpecific ? 3 : 1];
+        const device = node._sonoffBasicFilterDevice;
+        const handlers = device?.zclNode?.endpoints?.[1]?.clusters?.[CLUSTER.BASIC.NAME]?._trxHandlers;
+        if (handlers && !handlers[trxSeq]) return false;
+      });
   }
 
   // Feeds Homey's native "last seen" on real device activity, at most once per
@@ -213,68 +213,55 @@ class SonoffBase extends ZigBeeDevice {
   }
 
   /**
-   * Install a node-level `handleFrame` interceptor for a manufacturer-specific
+   * Register a frame handler for a manufacturer-specific
    * cluster whose reportAttributes frames the zigbee-clusters auto-parser
    * can't decode, and/or whose clusterSpecific commands have no BoundCluster
    * handler (causing "binding_unavailable" log spam).
    *
-   * The frame handed to handleFrame is the whole ZCL frame: frame control,
+   * The frame is the whole ZCL frame: frame control,
    * [manufacturer code (2) if bit 2 is set], sequence number, command id, payload.
    *
    * A global reportAttributes (cmdId 0x0A) is parsed with
    * {@link SonoffBase#_parseReportAttributes} and emits `attr.<name>` events on the
    * cluster instance. Any cluster-specific cmdId listed in `opts.suppressCmdIds`
    * is swallowed silently (global commands with the same id, such as
-   * readAttributesResponse 0x01, always reach the framework). Swallowed frames
-   * still count as activity: the availability manager and rejoin detection wrap
-   * handleFrame outside this hook.
+   * readAttributesResponse 0x01, always reach the framework).
    *
-   * Guarded against re-installing on re-init: `this.node` can be reused by the
-   * framework across an `onNodeInit` re-run, and wrapping `handleFrame` again
-   * on the same node would stack interceptors indefinitely.
+   * A FrameMiddleware handler at CLUSTER_REPORT, after the observers (availability, rejoin
+   * detection), which still see every frame it swallows. Registering again on re-init replaces
+   * it, and the handler reads the device from the node on every frame, so events go to the
+   * current cluster instance, never to the one of the first instance.
    */
   _installClusterReportInterceptor(cluster, { suppressCmdIds = [] } = {}) {
-    const endpoint = this.zclNode.endpoints[1];
-    const clusterInstance = endpoint.clusters[cluster.NAME];
-    if (!clusterInstance) return;
-
-    const installedFlag = `_${cluster.NAME}ReportInterceptorInstalled`;
-    if (this.node[installedFlag]) {
-      this.log(`[${cluster.NAME}] report interceptor already installed (shared node)`);
-      return;
-    }
+    const node = this.node;
+    node[`_${cluster.NAME}ReportDevice`] = this;
 
     const attrMap = {};
     for (const [name, def] of Object.entries(cluster.ATTRIBUTES)) {
       if (!attrMap[def.id]) attrMap[def.id] = { name, type: def.type };
     }
 
-    const hook = this.node.handleFrame.bind(this.node);
-    this.node.handleFrame = (...args) => {
-      const [endpointId, clusterId, frame] = args;
-      if (endpointId === 1 && clusterId === cluster.ID && Buffer.isBuffer(frame) && frame.length >= 3) {
+    FrameMiddleware.for(node).register(`cluster-report-${cluster.NAME}`, FRAME_PRIORITY.CLUSTER_REPORT,
+      (endpointId, clusterId, frame) => {
+        if (endpointId !== 1 || clusterId !== cluster.ID || !Buffer.isBuffer(frame) || frame.length < 3) return;
         const frameControl = frame[0];
         const clusterSpecific = (frameControl & 0x03) === 0x01;
         const headerLength = (frameControl & 0x04) ? 5 : 3;
-        if (frame.length >= headerLength) {
-          const cmdId = frame[headerLength - 1];
+        if (frame.length < headerLength) return;
+        const cmdId = frame[headerLength - 1];
 
-          if (!clusterSpecific && cmdId === 0x0A) { // reportAttributes
-            const { records, complete } = SonoffBase._parseReportAttributes(frame.slice(headerLength), attrMap);
-            for (const { name, value } of records) clusterInstance.emit(`attr.${name}`, value);
-            if (!complete) this.log(`[${cluster.NAME}] report parsed partially: ${frame.toString('hex')}`);
-            return Promise.resolve(); // skip framework auto-parser
-          }
-
-          if (clusterSpecific && suppressCmdIds.includes(cmdId)) {
-            return Promise.resolve();
-          }
+        if (!clusterSpecific && cmdId === 0x0A) { // reportAttributes
+          const device = node[`_${cluster.NAME}ReportDevice`];
+          const clusterInstance = device?.zclNode?.endpoints?.[1]?.clusters?.[cluster.NAME];
+          if (!clusterInstance) return; // let the framework handle it
+          const { records, complete } = SonoffBase._parseReportAttributes(frame.slice(headerLength), attrMap);
+          for (const { name, value } of records) clusterInstance.emit(`attr.${name}`, value);
+          if (!complete) device.log(`[${cluster.NAME}] report parsed partially: ${frame.toString('hex')}`);
+          return false; // skip framework auto-parser
         }
-      }
-      return hook(...args);
-    };
 
-    this.node[installedFlag] = true;
+        if (clusterSpecific && suppressCmdIds.includes(cmdId)) return false;
+      });
   }
 
   /**

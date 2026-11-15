@@ -90,11 +90,19 @@ the Time cluster (`localTime`, `time`, `timeStatus`...), so the Time bind stays.
 
 ## Frame hooks
 
-`SonoffBase`'s Basic filter and cluster-report interceptor still wrap `node.handleFrame` by hand (the
-interceptor is used by the MINI-ZB1GP). Decision 2026-09-27: no action; largest blast radius, no bug seen.
-Revisit only for a concrete bug or need. The priority rule and the handler id convention are documented in
-`lib/FrameMiddleware.js`; any new swallower must keep a number of 10 or more. If the Basic filter is
-touched, guard the private `basicCluster._trxHandlers` (see the audit list below).
+Every frame layer goes through `lib/FrameMiddleware.js` except the MINI-ZB2GS hook
+(`drivers/MINI-ZB2GS/device.js`, `_installFrameHook`), which still wraps `node.handleFrame` by hand.
+Not migrated because the driver can only be tested on a friend's unit. When it can be tested (power cut
+on and off, the rejoin trigger must still fire):
+- split it into the ACK 0x0B suppress (reuse the relays' `relay-switch-suppress-ack` handler) and a
+  boot-signature handler at `FRAME_PRIORITY.REJOIN` (EP1 0x4003 seq 0x02, then EP2 seq 0x04 within 500 ms);
+- keep `_bootEp1At` and the device on the node: today the closure holds the first main-gang instance, so
+  after a re-init it updates and notifies the old one;
+- since the Basic filter moved into the middleware, this hook wraps outside it and runs first, so the 0x0B
+  ACKs it drops no longer reach availability or the Traffic count (other frames still do).
+
+Swallowers keep a number of 10 or more (rule in `lib/FrameMiddleware.js`). The Basic filter still reads
+the private `basicCluster._trxHandlers` (guarded; see the audit list below).
 
 ## Poll Control
 

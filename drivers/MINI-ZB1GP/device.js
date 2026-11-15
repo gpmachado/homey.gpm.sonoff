@@ -22,7 +22,7 @@ const FAULT_BITS = {
  *
  * The device's SonoffCluster (0xFC11) reportAttributes frames use a wire format
  * the zigbee-clusters auto-parser can't decode (type mismatches), so this driver
- * intercepts raw frames at the node level and parses them manually - see
+ * handles raw frames at the node level (FrameMiddleware) and parses them manually - see
  * {@link SonoffBase#_installClusterReportInterceptor}.
  */
 class SonoffMINIZB1GP extends SonoffBase {
