@@ -219,10 +219,16 @@ class SonoffBase extends ZigBeeDevice {
    * can't decode, and/or whose clusterSpecific commands have no BoundCluster
    * handler (causing "binding_unavailable" log spam).
    *
-   * reportAttributes (cmdId 0x0A) is parsed manually against `cluster.ATTRIBUTES`
-   * and emits `attr.<name>` events on the cluster instance. Any cmdId listed in
-   * `opts.suppressCmdIds` is swallowed silently but still counts as activity for
-   * the availability watchdog.
+   * The frame handed to handleFrame is the whole ZCL frame: frame control,
+   * [manufacturer code (2) if bit 2 is set], sequence number, command id, payload.
+   *
+   * A global reportAttributes (cmdId 0x0A) is parsed with
+   * {@link SonoffBase#_parseReportAttributes} and emits `attr.<name>` events on the
+   * cluster instance. Any cluster-specific cmdId listed in `opts.suppressCmdIds`
+   * is swallowed silently (global commands with the same id, such as
+   * readAttributesResponse 0x01, always reach the framework). Swallowed frames
+   * still count as activity: the availability manager and rejoin detection wrap
+   * handleFrame outside this hook.
    *
    * Guarded against re-installing on re-init: `this.node` can be reused by the
    * framework across an `onNodeInit` re-run, and wrapping `handleFrame` again
@@ -239,67 +245,131 @@ class SonoffBase extends ZigBeeDevice {
       return;
     }
 
-    const ATTR_MAP = {};
+    const attrMap = {};
     for (const [name, def] of Object.entries(cluster.ATTRIBUTES)) {
-      if (!ATTR_MAP[def.id]) ATTR_MAP[def.id] = { name, type: def.type };
+      if (!attrMap[def.id]) attrMap[def.id] = { name, type: def.type };
     }
-
-    // Fallback sizes, used only for an attrId the device sends that isn't in
-    // cluster.ATTRIBUTES. Known attributes are sized from their own
-    // `type.length` instead of guessed from the wire type byte.
-    const TYPE_SIZES = {
-      0x10: 1, 0x18: 1, 0x20: 1, 0x21: 2, 0x23: 4,
-      0x28: 1, 0x29: 2, 0x2B: 4, 0x1B: 4,
-    };
-
-    const readValue = (buf, offset, typeId) => {
-      switch (typeId) {
-        case 0x10: return buf.readUInt8(offset) === 1;
-        case 0x20: return buf.readUInt8(offset);
-        case 0x21: return buf.readUInt16LE(offset);
-        case 0x23: return buf.readUInt32LE(offset);
-        case 0x28: return buf.readInt8(offset);
-        case 0x29: return buf.readInt16LE(offset);
-        case 0x2B: return buf.readInt32LE(offset);
-        case 0x18: return buf.readUInt8(offset);
-        case 0x1B: return buf.readUInt32LE(offset);
-        default:   return buf.readUInt16LE(offset);
-      }
-    };
 
     const hook = this.node.handleFrame.bind(this.node);
     this.node.handleFrame = (...args) => {
-      const [, clusterId, frame] = args;
-      if (clusterId === cluster.ID && Buffer.isBuffer(frame) && frame.length >= 2) {
-        const cmdId = frame[0];
+      const [endpointId, clusterId, frame] = args;
+      if (endpointId === 1 && clusterId === cluster.ID && Buffer.isBuffer(frame) && frame.length >= 3) {
+        const frameControl = frame[0];
+        const clusterSpecific = (frameControl & 0x03) === 0x01;
+        const headerLength = (frameControl & 0x04) ? 5 : 3;
+        if (frame.length >= headerLength) {
+          const cmdId = frame[headerLength - 1];
 
-        if (cmdId === 0x0A) { // reportAttributes
-          const data = frame.slice(1);
-          let offset = 0;
-          while (offset + 3 <= data.length) {
-            const attrId = data.readUInt16LE(offset);
-            offset += 2;
-            const typeId = data[offset++];
-            const attr = ATTR_MAP[attrId];
-            const size = (attr?.type?.length > 0) ? attr.type.length : (TYPE_SIZES[typeId] || 2);
-            if (offset + size > data.length) break;
-            if (attr) {
-              const value = readValue(data, offset, typeId);
-              clusterInstance.emit(`attr.${attr.name}`, value);
-            }
-            offset += size;
+          if (!clusterSpecific && cmdId === 0x0A) { // reportAttributes
+            const { records, complete } = SonoffBase._parseReportAttributes(frame.slice(headerLength), attrMap);
+            for (const { name, value } of records) clusterInstance.emit(`attr.${name}`, value);
+            if (!complete) this.log(`[${cluster.NAME}] report parsed partially: ${frame.toString('hex')}`);
+            return Promise.resolve(); // skip framework auto-parser
           }
-          return Promise.resolve(); // skip framework auto-parser
-        }
 
-        if (suppressCmdIds.includes(cmdId)) {
-          return Promise.resolve();
+          if (clusterSpecific && suppressCmdIds.includes(cmdId)) {
+            return Promise.resolve();
+          }
         }
       }
       return hook(...args);
     };
 
     this.node[installedFlag] = true;
+  }
+
+  /**
+   * Parse a reportAttributes payload (records of attrId u16, type u8, value).
+   * Each value is sized from its wire type byte, so a record whose wire type
+   * differs from the declared one cannot desync the records after it. A known
+   * attribute whose wire type matches its declared one is decoded with that
+   * type (the same value the auto-parser would give); a fixed-size number
+   * sent with another fixed-size type is decoded generically, and any other
+   * mismatch is skipped. Unknown attributes are skipped too. Parsing stops at a type it cannot
+   * size (`complete: false`), keeping the records decoded before it.
+   *
+   * @param {Buffer} data payload after the ZCL header
+   * @param {Object<number, {name: string, type: object}>} attrMap
+   * @returns {{records: Array<{name: string, value: *}>, complete: boolean}}
+   */
+  static _parseReportAttributes(data, attrMap) {
+    const records = [];
+    let offset = 0;
+    while (offset + 3 <= data.length) {
+      const attrId = data.readUInt16LE(offset);
+      const typeId = data[offset + 2];
+      offset += 3;
+      const size = SonoffBase._zclValueSize(data, offset, typeId);
+      if (size === null || offset + size > data.length) return { records, complete: false };
+      const attr = attrMap[attrId];
+      if (attr) {
+        const value = SonoffBase._decodeZclValue(data, offset, size, typeId, attr.type);
+        if (value !== undefined) records.push({ name: attr.name, value });
+      }
+      offset += size;
+    }
+    return { records, complete: offset === data.length };
+  }
+
+  // Bytes taken by a value of ZCL type `typeId` at `offset`, or null when it can't be sized.
+  static _zclValueSize(buf, offset, typeId) {
+    const fixed = SonoffBase._zclFixedSize(typeId);
+    if (fixed !== null) return fixed;
+    switch (typeId) {
+      case 0x41: case 0x42: // octet / character string, 1-byte length
+        return offset + 1 <= buf.length ? 1 + buf[offset] : null;
+      case 0x43: case 0x44: // long octet / character string, 2-byte length
+        return offset + 2 <= buf.length ? 2 + buf.readUInt16LE(offset) : null;
+      case 0x48: case 0x50: case 0x51: { // array / set / bag: element type, u16 count, elements
+        if (offset + 3 > buf.length) return null;
+        const elementSize = SonoffBase._zclFixedSize(buf[offset]);
+        return elementSize === null ? null : 3 + elementSize * buf.readUInt16LE(offset + 1);
+      }
+      default:
+        return null;
+    }
+  }
+
+  static _zclFixedSize(typeId) {
+    if (typeId >= 0x08 && typeId <= 0x0F) return typeId - 0x07; // data8..data64
+    if (typeId === 0x10) return 1; // bool
+    if (typeId >= 0x18 && typeId <= 0x1F) return typeId - 0x17; // bitmap8..64
+    if (typeId >= 0x20 && typeId <= 0x27) return typeId - 0x1F; // uint8..64
+    if (typeId >= 0x28 && typeId <= 0x2F) return typeId - 0x27; // int8..64
+    const sizes = {
+      0x30: 1, 0x31: 2, 0x38: 2, 0x39: 4, 0x3A: 8, // enums, floats
+      0xE0: 4, 0xE1: 4, 0xE2: 4, 0xE8: 2, 0xE9: 2, 0xEA: 4, 0xF0: 8, 0xF1: 16,
+    };
+    return sizes[typeId] ?? null;
+  }
+
+  static _decodeZclValue(buf, offset, size, typeId, declaredType) {
+    if (declaredType && declaredType.id === typeId) {
+      try {
+        if (declaredType.length > 0 && declaredType.length === size) return declaredType.fromBuffer(buf, offset);
+        if (!(declaredType.length > 0)) {
+          const parsed = declaredType.fromBuffer(buf.slice(0, offset + size), offset, true);
+          if (parsed && parsed.length === size) return parsed.result;
+        }
+      } catch (err) {
+        // fall through to the generic decoding below
+      }
+    }
+    // Wire type differs from the declared one (or the declared type couldn't decode it).
+    const declaredFixed = declaredType?.length > 0;
+    const wireFixed = SonoffBase._zclFixedSize(typeId) !== null;
+    if (typeId === 0x10) return buf[offset] === 1;
+    if (wireFixed && declaredFixed && size <= 6 && typeId < 0x38) {
+      const signed = typeId >= 0x28 && typeId <= 0x2F;
+      return signed ? buf.readIntLE(offset, size) : buf.readUIntLE(offset, size);
+    }
+    // Variable-size declared type with no type id of its own (ZCLDataTypes.buffer): raw bytes.
+    if (!wireFixed && declaredType && !declaredFixed && Number.isNaN(declaredType.id)) {
+      return buf.slice(offset, offset + size);
+    }
+    // e.g. 0x7002 declared uint32 but sent as a character string: skip rather than hand a
+    // listener a value of the wrong kind.
+    return undefined;
   }
 
   // onUninit fires on re-init/restart (onDeleted only on user removal).

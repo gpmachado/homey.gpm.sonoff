@@ -13,6 +13,8 @@ const ActivePoll = require('../../lib/ActivePoll');
 // gets no such configuration from the iHost and is only polled.
 const HEARTBEAT_REPORTING = { zclVersion: { minInterval: 0, maxInterval: 3600 } };
 const REPORTING_STORE_KEY = 'reporting_configured_basic';
+// Interview: the Dongle P has no endpoint 1 - Basic and Identify are on endpoint 8 (Green Power
+// on 242). ActivePoll.basicCluster picks it for both the heartbeat and the active poll.
 
 class SonoffDongleDevice extends ZigBeeDevice {
 
@@ -44,7 +46,9 @@ class SonoffDongleDevice extends ZigBeeDevice {
     if (this.getStoreValue(REPORTING_STORE_KEY) || this._configuringReporting) return;
     this._configuringReporting = true;
     try {
-      await this.zclNode.endpoints[1].clusters.basic.configureReporting(HEARTBEAT_REPORTING);
+      const basic = ActivePoll.basicCluster(this.zclNode);
+      if (!basic) throw new Error('no endpoint with a Basic cluster');
+      await basic.configureReporting(HEARTBEAT_REPORTING);
       await this.setStoreValue(REPORTING_STORE_KEY, true).catch(() => {});
       this.log('[Reporting] Basic zclVersion heartbeat configured (max 3600 s)');
     } catch (err) {

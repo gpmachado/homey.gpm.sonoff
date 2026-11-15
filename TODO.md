@@ -4,6 +4,16 @@ Only what is still open. Finished work (the lean availability model, the SNZB-02
 Poll Control and init-read changes, the shared relay base, the FrameMiddleware migration of the relays,
 the SNZB-05P restore, the settings page split) is in the git history and in `docs/DEVELOPMENT.md`.
 
+## MINI-ZB1GP report interceptor and DONGLE-P endpoint - fixed, hardware test pending
+
+- `_installClusterReportInterceptor` read the command id from `frame[0]` (the frame control), so it never
+  parsed a report and never suppressed anything. Now: header of 3 or 5 bytes, only cluster-specific
+  commands are suppressed (a global 0x01 is a readAttributes response), and values are sized by their wire
+  type (strings, arrays). Check with `ZCL_DEBUG=true` and a load on the MINI-ZB1GP: power/energy arrive by
+  report and no `Invalid Type` / `binding_unavailable` lines for `SonoffCluster`.
+- DONGLE-P has no endpoint 1 (interview: 242 and 8). Poll and heartbeat now use the endpoint that has
+  Basic (`ActivePoll.basicCluster`). Check on a paired unit: "Basic zclVersion heartbeat configured".
+
 ## BASIC-ZB1GSP (under analysis, tested at a distance by a friend)
 
 Driver restored from the removed MINI-ZB1GSP and aligned with the zigbee-herdsman-converters definition
