@@ -4,11 +4,6 @@ Only what is still open. Finished work (the lean availability model, the SNZB-02
 Poll Control and init-read changes, the shared relay base, the FrameMiddleware migration of the relays,
 the SNZB-05P restore, the settings page split) is in the git history and in `docs/DEVELOPMENT.md`.
 
-## DONGLE-P endpoint - fixed, hardware test pending
-
-- DONGLE-P has no endpoint 1 (interview: 242 and 8). Poll and heartbeat now use the endpoint that has
-  Basic (`ActivePoll.basicCluster`). Check on a paired unit: "Basic zclVersion heartbeat configured".
-
 ## BASIC-ZB1GSP (under analysis, tested at a distance by a friend)
 
 Driver restored from the removed MINI-ZB1GSP and aligned with the zigbee-herdsman-converters definition
