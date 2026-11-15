@@ -33,7 +33,10 @@ the Time cluster (`localTime`, `time`, `timeStatus`...), so the Time bind stays.
    Confirm after the re-pair that adds cluster 1794, and whether firmware 1.3.3 (Koenkk OTA index, fileVersion
    4867) fills `0x701E`. The friend updates through the Sonoff hub first; offering the OTA in Homey can wait.
    Also pending: the "Protection tripped" flows did not run on 2026-10-15 although the card fired; a
-   runListener log line was added, and he used a Critical Alert on Android.
+   runListener log line was added (`[Protection] flow card limit=... causes=... -> run/skip`), and he used a
+   Critical Alert on Android. A card filtered by limit skips when `causes` is empty; `causes` comes from the
+   raw readings in `_readings`, which the onOff handler does not zero, so an empty list means the readings had
+   not arrived yet or no enabled limit was crossed. No log of a trip with that line yet.
 6. Not done on purpose: export energy and the consumption history (firmware 1.3.0 or later; this unit is
    1.0.5), `energyYesterday` (no standard capability).
 
@@ -62,7 +65,8 @@ the Time cluster (`localTime`, `time`, `timeStatus`...), so the Time bind stays.
   cluster, which this unit always answers with "no value" (`65535`, `-1`; two units, with a 1.5 kW load).
   The real values come on `0xFC11`, which the device reports on its own. Test one freshly paired unit with
   only the `0xFC11` listeners; if the reports still flow, drop the three registrations and their repeated
-  comments (about 60 lines, three reads and three report configs per start).
+  comments (about 60 lines, three reads and three report configs per start). Still open: the 2026-11-15 runs
+  (155 `0xFC11` reports under 1.5 kW) had the three registrations in place.
 - **Poll.** Every 10 min, kept for `fault_code` (never seen reported on its own in any log) and as a
   safety net. Voltage and current are now reported by the device after our `configureReporting`.
 
@@ -112,6 +116,15 @@ compare the increase (before: 58% TX errors on a SNZB-02LD, 49% on a SNZB-04PR2)
 Known limit of the lean availability model: nothing is persisted, so a dead device shows as available
 after every app restart until 90 min of silence or 5 failed sends.
 
+## DONGLE-P does not rejoin after a power cut
+
+Test of 2026-11-15: after a power cut the dongle never answers again ("Could not reach device" for 15+ min,
+no frame and no announce), while the DONGLE-E answers every poll. Availability itself works (unavailable
+after the timeout, offline probes 1 min later with backoff to 15 min). Next: sniff the Homey channel while
+it is power-cycled (`00:12:4b:00:2b:5f:58:64`): only Beacon Requests means it forgot the network (reflash
+the router firmware with a full erase); NWK frames with its old short address means route or radio. The
+iHost capture in `_reference/sniffers/Dongle_P_E/` has no power cycle of it.
+
 ## To verify on a real Homey
 
 - The settings page now loads `settings.css` and `settings.js` next to `index.html`; the old and new page
@@ -121,16 +134,13 @@ after every app restart until 90 min of silence or 5 failed sends.
 ## Audit follow-ups (2026-10-11, `/ponytail:ponytail-audit`)
 
 Should fix:
-- Guard and pin the private zigbee-clusters use: `basicCluster?._trxHandlers?.[trxSeq]` in
-  `drivers/sonoffbase.js`, exact versions in `package.json`.
+- Pin exact versions in `package.json` (`^2.2.17` / `^3.2.1`; the lock has homey-zigbeedriver 2.3.0 and
+  zigbee-clusters 3.9.2): the Basic filter in `drivers/sonoffbase.js` reads the private `_trxHandlers`
+  (already guarded).
 - Await the settings writes of the relays and the MINI-ZB2GS (`relaySwitchBase.js`, `MINI-ZB2GS/device.js`):
   the page says "saved" even when the device did not get it.
 - Tests in the repo: move `01-three-signals.test.js` and `run.js` from `~/HomeyApp/_testes/disponibilidade-leve`
   into `test/` and add an npm `test` script (its default path still names the old folder).
-- Docs and comments that describe removed code: `SUPPORTED_DEVICES.md` mentions an npm script that does not
-  exist; "poll-before-offline" in
-  `lib/constants.js` and `drivers/ZBMINI/device.js`; "every 5 min"
-  in the two dongle drivers (the poll is 20 min).
 
 Lean (about -450 lines):
 - `lib/IASZoneHelper.js`: the CIE address path (`configureCieAddress`, `writeCieAddress`,
@@ -157,7 +167,8 @@ Nice to have:
   with `ZCL_DEBUG`, one line per inbound frame with its device id.
 - Post the notes for the upstream fork owner (macmonty): issues are disabled there, so use the e-mail. Put the
   notes in a gist or `docs/` and link them.
-- Before the next build goes to the store (non-public, not certified): it is at 1.0.8; the next one is 1.0.10 (1.0.9 was never published, its text is
-  merged into the 1.0.10 entry of `.homeychangelog.json`, which is also the text the store will show: check it).
-  `ZCL_DEBUG` back to `false` in `lib/constants.js` (it is `true` on `main` on purpose while the remote tests run).
-  Decide whether the BASIC-ZB1GSP goes in this release: it is still under analysis.
+- Before the next build goes to the store (non-public, not certified): the store has 1.0.8; `app.json` and
+  `package.json` are already at 1.0.10 (1.0.9 was never published, its text is merged into the 1.0.10 entry of
+  `.homeychangelog.json`, which is also the text the store will show: check it). `ZCL_DEBUG` is `false`;
+  check it again before the build. Decide whether the BASIC-ZB1GSP goes in this release: it is still under
+  analysis.

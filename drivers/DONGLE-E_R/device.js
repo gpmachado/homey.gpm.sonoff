@@ -19,8 +19,8 @@ class SonoffDongleDevice extends ZigBeeDevice {
     // heartbeat here.
     this._availability = await availability.install(this, { timeout: HEARTBEAT_MEDIUM_MS });
 
-    // No traffic of its own at all - an active poll every 5 min (reading the
-    // universal Basic cluster) is the only way to actually confirm it's alive.
+    // No traffic of its own at all - an active poll every 20 min (reading the
+    // universal Basic cluster, every 1 to 15 min while unavailable) is the only way to actually confirm it's alive.
     this._activePoll = new ActivePoll(this);
     this._activePoll.start();
   }

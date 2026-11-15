@@ -32,8 +32,8 @@ class SonoffZBMINI extends SonoffBase {
 
     // Field-confirmed: the firmware sends an onOff report every ~239 s in either
     // state (13 in a row while on, and again while off after a power-up), so the
-    // passive frame hook alone is a reliable heartbeat - 10 min is ~2.5x that (a
-    // missed report is absorbed by poll-before-offline) and no active poll is needed.
+    // passive frame hook alone is a reliable heartbeat - 10 min is ~2.5x that (two
+    // missed reports in a row are tolerated) and no active poll is needed.
     this._availability = await availability.install(this, { timeout: HEARTBEAT_FASTEST_MS });
 
     this.log('ZBMINI initialized');
