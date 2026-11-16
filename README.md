@@ -78,7 +78,8 @@ Heartbeats seen in logs (hours of capture per model):
 | ZBMINI | onOff report about every 4 min | 10 min |
 | BASICZBR3 | onOff report every 5 min (300 s) | 25 min |
 | MINI-ZB1GP | onOff / metering reports | 25 min |
-| ZBMINIR2, MINI-ZB2GS, SNZB-06P, dongles | periodic reports / manufacturer frames | 90 min |
+| ZBMINIR2, MINI-ZB2GS, SNZB-06P, DONGLE-E | periodic reports / manufacturer frames | 90 min |
+| DONGLE-P | Basic report every 10 min, no polling (re-pair a unit paired before 1.0.10: the report needs the Basic binding) | 25 min |
 | MINI-ZBD | same firmware as the ZBMINIR2 (z2m lists it as a white-label of that device) | 90 min |
 
 MINI-ZBD's tracking is new and not yet confirmed with hours of real-hardware logs on a unit of that model (the

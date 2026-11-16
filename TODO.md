@@ -116,14 +116,19 @@ compare the increase (before: 58% TX errors on a SNZB-02LD, 49% on a SNZB-04PR2)
 Known limit of the lean availability model: nothing is persisted, so a dead device shows as available
 after every app restart until 90 min of silence or 5 failed sends.
 
-## DONGLE-P does not rejoin after a power cut
+## DONGLE-P after a power cut (closed 2026-11-16)
 
-Test of 2026-11-15: after a power cut the dongle never answers again ("Could not reach device" for 15+ min,
-no frame and no announce), while the DONGLE-E answers every poll. Availability itself works (unavailable
-after the timeout, offline probes 1 min later with backoff to 15 min). Next: sniff the Homey channel while
-it is power-cycled (`00:12:4b:00:2b:5f:58:64`): only Beacon Requests means it forgot the network (reflash
-the router firmware with a full erase); NWK frames with its old short address means route or radio. The
-iHost capture in `_reference/sniffers/Dongle_P_E/` has no power cycle of it.
+No polling any more: a Basic `zclVersion` report every 600 s (binding in the manifest) and a 25 min
+timeout; details and the test at 119 s are in the comment of `drivers/DONGLE-P/device.js`. Earlier the same
+day, with polling: a 7 min cut, unavailable after 5 failed sends, restored by the first offline probe. The
+failures of 2026-11-15 were that unit's old pairing / radio link. Still to see with the 600 s value: the
+first report after a power cut (about twice the interval at 119 s) arrives within the 25 min timeout.
+In one cut at 119 s the dongle went on reporting but frames ZCL seq 0x01-0x0b never reached the app (about
+10 min) before 0x0c did: the radio path to the Homey is unstable for a while after a power cut. A sniffer
+right after a power cut would show where they are lost.
+The Dongle E stays on the active poll: it reports `zclVersion` (discovery says reportable) only with the
+Basic binding too, and the unit here was paired before it; add `"bindings": [0]` on endpoint 1 when it
+can be paired again, and test.
 
 ## To verify on a real Homey
 

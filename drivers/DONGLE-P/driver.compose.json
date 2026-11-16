@@ -12,7 +12,7 @@
     "manufacturerName": ["TexasInstruments"],
     "productId": ["ti.router"],
     "endpoints": {
-      "8": { "clusters": [0, 3] }
+      "8": { "clusters": [0, 3], "bindings": [0] }
     },
     "learnmode": {
       "image": "{{driverAssetsPath}}/icon.svg",

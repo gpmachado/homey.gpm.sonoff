@@ -3,18 +3,28 @@
 const { ZigBeeDevice } = require('homey-zigbeedriver');
 const { installNamedLogging } = require('../../lib/zclDebug');
 const availability = require('../../lib/availability');
-const { HEARTBEAT_MEDIUM_MS } = require('../../lib/constants');
+const { HEARTBEAT_FAST_MS } = require('../../lib/constants');
 const ActivePoll = require('../../lib/ActivePoll');
 
-// Sniffer-confirmed (Dongle_P_E/sonoff-repeater -E e P no ihost.pcapng): the iHost
-// configures Basic.zclVersion to report at max 3600 s on the Dongle P, which answers
-// Success and then reports at exactly that interval. That gives the dongle a native
-// hourly heartbeat for the passive frame hook (90 min timeout = 1.5x). The Dongle E
-// gets no such configuration from the iHost and is only polled.
-const HEARTBEAT_REPORTING = { zclVersion: { minInterval: 0, maxInterval: 3600 } };
-const REPORTING_STORE_KEY = 'reporting_configured_basic';
+// No polling: the dongle reports Basic.zclVersion on its own every 10 min, and any frame from it
+// keeps it available (25 min timeout) or brings it back. Tested on a paired unit (2026-11-16, at
+// 119 s): reports every 119 s; after a power cut the first report came on its own (ZCL seq 0) and
+// restored it, so the reporting configuration survives a power cut. The first report after a
+// configuration or a boot took about twice the interval, still under the timeout at 600 s.
+// That report is the only way back: on boot the router firmware (ti.router, swBuildId 20250403)
+// sends no Device_annce, only a 180 s Mgmt_Permit_Joining_req and link status (sniffer,
+// donglep/), and Homey hands neither to the app.
+// The report needs the Basic binding of the manifest (endpoint 8 -> coordinator), which Homey
+// creates only when pairing: a Dongle P paired before it must be removed and paired again.
+// The Dongle E keeps the active poll: it reports only with the binding too, and a unit paired
+// before has none (tested 2026-11-16).
+const HEARTBEAT_MAX_S = 600;
+const HEARTBEAT_REPORTING = { zclVersion: { minInterval: 0, maxInterval: HEARTBEAT_MAX_S } };
+// Named with the interval: a unit configured at another interval is configured again once.
+const REPORTING_STORE_KEY = `reporting_configured_basic_${HEARTBEAT_MAX_S}`;
+const CONFIGURE_RETRY_MS = 5 * 60 * 1000;
 // Interview: the Dongle P has no endpoint 1 - Basic and Identify are on endpoint 8 (Green Power
-// on 242). ActivePoll.basicCluster picks it for both the heartbeat and the active poll.
+// on 242). ActivePoll.basicCluster picks it.
 
 class SonoffDongleDevice extends ZigBeeDevice {
 
@@ -23,35 +33,30 @@ class SonoffDongleDevice extends ZigBeeDevice {
     this.log('Sonoff Zigbee Dongle P initialized - acts as a Zigbee router to extend network range');
     this.printNode();
 
-    // Routers relay other devices' mesh traffic at the MAC layer - that
-    // never surfaces to this node's own handleFrame, so passive listening
-    // alone would rarely see activity. The active poll below is the real
-    // heartbeat here.
-    this._availability = await availability.install(this, { timeout: HEARTBEAT_MEDIUM_MS });
-
-    // No traffic of its own at all - an active poll every 20 min (reading the
-    // universal Basic cluster, every 1 to 15 min while unavailable) is the only way to actually confirm it's alive.
-    this._activePoll = new ActivePoll(this);
-    this._activePoll.start();
-
+    this._availability = await availability.install(this, { timeout: HEARTBEAT_FAST_MS });
     this._configureHeartbeat();
   }
 
-  // Sent straight through the cluster (not configureAttributeReporting, which resends
-  // and prints an [err] per failure). The config lives on the device, so once accepted
-  // it is not resent on later starts; it is retried after a rejoin/announce and when the
-  // device comes back from unavailable.
+  // Sent straight through the cluster (not configureAttributeReporting, which resends and prints
+  // an [err] per failure). Once accepted it is not resent on later starts. Until then it is
+  // retried every 5 min: without it the dongle sends nothing and could never come back.
   async _configureHeartbeat() {
-    if (this.getStoreValue(REPORTING_STORE_KEY) || this._configuringReporting) return;
+    if (this.getStoreValue(REPORTING_STORE_KEY) || this._configuringReporting || this._deleted) return;
     this._configuringReporting = true;
     try {
       const basic = ActivePoll.basicCluster(this.zclNode);
       if (!basic) throw new Error('no endpoint with a Basic cluster');
       await basic.configureReporting(HEARTBEAT_REPORTING);
       await this.setStoreValue(REPORTING_STORE_KEY, true).catch(() => {});
-      this.log('[Reporting] Basic zclVersion heartbeat configured (max 3600 s)');
+      this.log(`[Reporting] Basic zclVersion heartbeat configured (max ${HEARTBEAT_MAX_S} s)`);
     } catch (err) {
-      this.log('[Reporting] Basic heartbeat configureReporting failed, will retry later:', err.message);
+      this.log('[Reporting] Basic heartbeat configureReporting failed, retry in 5 min:', err.message);
+      if (!this._configureRetry && !this._deleted) {
+        this._configureRetry = this.homey.setTimeout(() => {
+          this._configureRetry = null;
+          this._configureHeartbeat();
+        }, CONFIGURE_RETRY_MS);
+      }
     } finally {
       this._configuringReporting = false;
     }
@@ -62,7 +67,9 @@ class SonoffDongleDevice extends ZigBeeDevice {
   }
 
   async _teardown() {
-    this._activePoll?.stop();
+    this._deleted = true;
+    if (this._configureRetry) this.homey.clearTimeout(this._configureRetry);
+    this._configureRetry = null;
     await this._availability?.uninstall().catch(() => {});
   }
 
