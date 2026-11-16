@@ -6,3 +6,8 @@
 .DS_Store
 **/.DS_Store
 homey-app-debug*
+
+# Local notes from other assistants, not part of the repository
+/docs/AVAILABILITY-LIB.md
+/docs/INTERCEPTOR-FIX.md
+/docs/INTERVIEWS.md
