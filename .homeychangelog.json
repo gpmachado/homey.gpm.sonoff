@@ -28,5 +28,8 @@
   },
   "1.0.10": {
     "en": "MINI-ZB1GP: voltage and current now reach the app on their own, the periodic reads are ten times less frequent (every 10 minutes instead of 2), and the energy counters roll over at local midnight instead of 21:00 (UTC). New device: Sonoff Basic DIN Rail switch BASIC-ZB1GSP (relay with power and energy monitoring; relay, readings and overload protection tested on a real unit, still being tested). Zigbee Dongle P: no more polling, it now reports every 10 minutes by itself; remove it and pair it again so it can."
+  },
+  "1.0.11": {
+    "en": "MINI-ZB1GP: power, voltage and current reports from the device are now read correctly (they were dropped before), voltage and current arrive on their own, the periodic reads are ten times less frequent (every 10 minutes instead of 2), and the energy counters roll over at local midnight instead of 21:00 (UTC). New device: Sonoff Basic DIN Rail switch BASIC-ZB1GSP (relay with power and energy monitoring; relay, readings and overload protection tested on a real unit, still being tested). Zigbee Dongle P: no more polling, it reports every 10 minutes by itself; remove it and pair it again. Availability: a device that went unavailable is checked again after 1 minute, so it comes back sooner. MINI-ZB2GS: better detection of a power cut."
   }
 }
