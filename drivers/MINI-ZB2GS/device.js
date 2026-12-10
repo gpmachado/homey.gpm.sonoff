@@ -191,12 +191,11 @@ class SonoffMINIZB2GS extends SonoffBase {
     async onSettings({ newSettings, changedKeys }) {
         const ep = this.zclNode.endpoints[this._endpointId];
 
+        const writes = [];
+
         if (changedKeys.includes('power_on_behavior')) {
-            try {
-                await writeAttributesVerbose(this, ep.clusters.onOff, { powerOnBehavior: newSettings.power_on_behavior });
-            } catch (error) {
-                this.log('Error updating the power on behavior:', error.message);
-            }
+            writes.push(['power-on behavior', () => writeAttributesVerbose(this, ep.clusters.onOff,
+                { powerOnBehavior: newSettings.power_on_behavior })]);
         }
 
         // Per-gang SonoffCluster attributes, on this gang's endpoint.
@@ -207,7 +206,7 @@ class SonoffMINIZB2GS extends SonoffBase {
         if (changedKeys.includes('power_on_delay_time')) gangWrite.power_on_delay_time = Math.round(newSettings.power_on_delay_time * 2);
         if (changedKeys.includes('switch_mode')) gangWrite.switch_mode = Number(newSettings.switch_mode);
         if (Object.keys(gangWrite).length) {
-            this.writeAttributes(SonoffCluster, gangWrite).catch(this.error);
+            writes.push([Object.keys(gangWrite).join(', '), () => this.writeAttributes(SonoffCluster, gangWrite)]);
         }
 
         // Device-wide settings - only the main device has them.
@@ -216,34 +215,25 @@ class SonoffMINIZB2GS extends SonoffBase {
         if (changedKeys.includes('TurboMode')) mainWrite.TurboMode = newSettings.TurboMode ? 20 : 9;
         if (changedKeys.includes('network_led')) mainWrite.network_led = Boolean(newSettings.network_led);
         if (Object.keys(mainWrite).length) {
-            this.writeAttributes(SonoffCluster, mainWrite).catch(this.error);
-            // onSettings runs before the new values are stored.
-            setImmediate(() => this._propagateGlobalLabels(newSettings));
+            writes.push([Object.keys(mainWrite).join(', '), () => this.writeAttributes(SonoffCluster, mainWrite)]);
         }
 
         if (changedKeys.includes('detach_mode')) {
-            await this._setDetachRelay(Boolean(newSettings.detach_mode));
+            writes.push(['detach mode', () => this._setDetachRelay(Boolean(newSettings.detach_mode))]);
         }
 
         const inchingKeys = ['inching_enabled', 'inching_mode', 'inching_time'];
         if (changedKeys.some(key => inchingKeys.includes(key))) {
-            try {
-                await this.setInching(
-                    newSettings.inching_enabled,
-                    newSettings.inching_time,
-                    newSettings.inching_mode
-                );
-                this.log('Inching settings updated:', {
-                    gang: this._endpointId,
-                    enabled: newSettings.inching_enabled,
-                    mode: newSettings.inching_mode,
-                    time: newSettings.inching_time
-                });
-            } catch (error) {
-                this.error('Error updating inching settings:', error);
-                throw new Error('Failed to update inching settings');
-            }
+            writes.push(['inching', () => this.setInching(
+                newSettings.inching_enabled,
+                newSettings.inching_time,
+                newSettings.inching_mode
+            )]);
         }
+
+        await this._runSettingWrites(writes);
+        // onSettings runs before the new values are stored.
+        if (Object.keys(mainWrite).length) setImmediate(() => this._propagateGlobalLabels(newSettings));
     }
 
     /**
@@ -269,7 +259,7 @@ class SonoffMINIZB2GS extends SonoffBase {
         }
         const value = enabled ? (current | myBit) : (current & ~myBit);
         this.log(`[detach_mode] gang ${this._endpointId} -> ${enabled} (bitmap 0x${current.toString(16)} -> 0x${value.toString(16)})`);
-        await writeAttributesVerbose(this, cluster, { detach_relay_mode2: value });
+        return writeAttributesVerbose(this, cluster, { detach_relay_mode2: value });
     }
 
     /**

@@ -190,6 +190,28 @@ class SonoffBase extends ZigBeeDevice {
     }
   }
 
+  /**
+   * Run the device writes of an onSettings() call, all of them even when one fails, then throw
+   * naming the ones that failed: Homey shows the error instead of keeping values the device never
+   * got. A write the device answers with an error status counts as failed too.
+   * @param {Array<[string, () => Promise<*>]>} writes - [label shown to the user, write]
+   * @throws {Error} when at least one write failed
+   */
+  async _runSettingWrites(writes) {
+    const failed = [];
+    for (const [label, write] of writes) {
+      try {
+        const response = await write();
+        const rejected = response?.attributes?.find?.(entry => entry.status !== 'SUCCESS');
+        if (rejected) throw new Error(rejected.status);
+      } catch (err) {
+        this.error(`[Settings] ${label} write failed:`, err.message);
+        failed.push(label);
+      }
+    }
+    if (failed.length) throw new Error(`The device did not confirm: ${failed.join(', ')}`);
+  }
+
   // zigbee-clusters' Cluster#configureReporting throws `new Error(status)` where
   // status is the raw ZCL status string returned by the device. Some of those
   // are definitive ("this attribute/cluster will never support that config")

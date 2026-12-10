@@ -278,47 +278,35 @@ class SonoffBasicZB1GSP extends SonoffBase {
   }
 
   async onSettings({ newSettings, changedKeys }) {
-    if (changedKeys.includes('power_on_behavior')) {
-      try {
-        await writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters.onOff, {
-          powerOnBehavior: newSettings.power_on_behavior,
-        });
-      } catch (error) {
-        this.error('Error updating power on behavior:', error.message);
-      }
-    }
+    const sonoffCluster = this.zclNode.endpoints[1].clusters[SonoffCluster.NAME];
+    const writes = [];
 
-    const sonoffSettings = {};
+    if (changedKeys.includes('power_on_behavior')) {
+      writes.push(['power-on behavior', () => writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters.onOff, {
+        powerOnBehavior: newSettings.power_on_behavior,
+      })]);
+    }
 
     if (changedKeys.includes('network_indicator')) {
-      sonoffSettings.network_led = !!newSettings.network_indicator;
-    }
-    if (Object.keys(sonoffSettings).length > 0) {
-      try {
-        await writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters[SonoffCluster.NAME], sonoffSettings);
-        this.log('SonoffCluster attributes written:', sonoffSettings);
-      } catch (err) {
-        this.error('Error writing SonoffCluster settings:', err.message);
-      }
+      writes.push(['network indicator', () => writeAttributesVerbose(this, sonoffCluster, {
+        network_led: !!newSettings.network_indicator,
+      })]);
     }
 
     if (changedKeys.includes('inching_control') || changedKeys.includes('inching_mode') || changedKeys.includes('inching_time')) {
-      await this.setInching(
+      writes.push(['inching', () => this.setInching(
         newSettings.inching_control,
         newSettings.inching_time,
         newSettings.inching_mode,
-      ).catch(err => this.error('Error updating inching settings:', err));
+      )]);
     }
 
-    if (['min_current_enabled', 'min_current_protect', 'min_voltage_enabled', 'min_voltage_protect'].some(k => changedKeys.includes(k))) {
-      try {
-        await writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters[SonoffCluster.NAME], {
-          limits_of_threshold_value: buildLimitsBlock(newSettings),
-        });
-        this._logProtection('after write');
-      } catch (error) {
-        this.error('Error writing the minimum limits:', error.message || error);
-      }
+    const changesMinimum = ['min_current_enabled', 'min_current_protect', 'min_voltage_enabled', 'min_voltage_protect']
+      .some(k => changedKeys.includes(k));
+    if (changesMinimum) {
+      writes.push(['minimum limits', () => writeAttributesVerbose(this, sonoffCluster, {
+        limits_of_threshold_value: buildLimitsBlock(newSettings),
+      })]);
     }
 
     const PROTECTION = {
@@ -333,14 +321,16 @@ class SonoffBasicZB1GSP extends SonoffBase {
     for (const key of changedKeys) {
       if (PROTECTION[key]) protection[PROTECTION[key][0]] = PROTECTION[key][1](newSettings[key]);
     }
-    if (Object.keys(protection).length > 0) {
-      try {
-        await writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters[SonoffCluster.NAME], protection);
-        this.log('Overload protection written:', protection);
-        this._logProtection('after write');
-      } catch (error) {
-        this.error('Error writing overload protection:', error.message || error);
-      }
+    const changesMaximum = Object.keys(protection).length > 0;
+    if (changesMaximum) {
+      writes.push(['overload protection', () => writeAttributesVerbose(this, sonoffCluster, protection)]);
+    }
+
+    try {
+      await this._runSettingWrites(writes);
+    } finally {
+      // Also after a failure: the log then shows the limits the device really holds.
+      if (changesMinimum || changesMaximum) this._logProtection('after write');
     }
   }
 

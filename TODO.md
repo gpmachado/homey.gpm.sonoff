@@ -26,9 +26,7 @@ the Time cluster (`localTime`, `time`, `timeStatus`...), so the Time bind stays.
    Remote Unlock: candidate `outlet_control_protect` (`0x7007`, reads 0); confirm with a capture first.
 3. **Maximum current and power are always on in the hub** ("default protection is enabled", no switch; only
    the voltage has one). Remove the two "Enable" checkboxes and write enable `1` with the value.
-4. **A failed write of a protection limit must show as an error.** `onSettings` catches and only logs; the
-   page then says "saved" while the device keeps the old limit. Let the error go (the MINI-ZB1GP already does).
-5. **Total energy from Metering `0x0702`.** Firmware 1.0.5 leaves `0x701E` at 0 (56 reads); `meter_power` now
+4. **Total energy from Metering `0x0702`.** Firmware 1.0.5 leaves `0x701E` at 0 (56 reads); `meter_power` now
    reads `currentSummationDelivered` (Wh, divisor 1000), as z2m did up to 2.13.0 (Koenkk/zigbee2mqtt#33044).
    Confirm after the re-pair that adds cluster 1794, and whether firmware 1.3.3 (Koenkk OTA index, fileVersion
    4867) fills `0x701E`. The friend updates through the Sonoff hub first; offering the OTA in Homey can wait.
@@ -37,7 +35,7 @@ the Time cluster (`localTime`, `time`, `timeStatus`...), so the Time bind stays.
    Critical Alert on Android. A card filtered by limit skips when `causes` is empty; `causes` comes from the
    raw readings in `_readings`, which the onOff handler does not zero, so an empty list means the readings had
    not arrived yet or no enabled limit was crossed. No log of a trip with that line yet.
-6. Not done on purpose: export energy and the consumption history (firmware 1.3.0 or later; this unit is
+5. Not done on purpose: export energy and the consumption history (firmware 1.3.0 or later; this unit is
    1.0.5), `energyYesterday` (no standard capability).
 
 ## MINI-ZB1GP
@@ -142,8 +140,6 @@ Should fix:
 - Pin exact versions in `package.json` (`^2.2.17` / `^3.2.1`; the lock has homey-zigbeedriver 2.3.0 and
   zigbee-clusters 3.9.2): the Basic filter in `drivers/sonoffbase.js` reads the private `_trxHandlers`
   (already guarded).
-- Await the settings writes of the relays and the MINI-ZB2GS (`relaySwitchBase.js`, `MINI-ZB2GS/device.js`):
-  the page says "saved" even when the device did not get it.
 - Tests in the repo: move `01-three-signals.test.js` and `run.js` from `~/HomeyApp/_testes/disponibilidade-leve`
   into `test/` and add an npm `test` script (its default path still names the old folder).
 

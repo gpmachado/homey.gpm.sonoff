@@ -143,7 +143,7 @@ class RelaySwitchBase extends SonoffBase {
 
         // Drop Sonoff manufacturer ACK (cmdId 0x0B) that zigbee-clusters cannot route via
         // BoundCluster (inching ACK on 0xFC11, stray defaultResponse on OnOff) - prevents
-        // unknown_command_received log spam. Installed once per node (shared by re-init).
+        // unknown_command_received log spam (see SonoffBase).
         this._installAckSuppressHandler();
 
         // Read initial data so the settings UI reflects the device's actual
@@ -171,12 +171,10 @@ class RelaySwitchBase extends SonoffBase {
     }
 
     async onSettings({ oldSettings, newSettings, changedKeys }) {
+        const writes = [];
         if (changedKeys.includes('power_on_behavior')) {
-            try {
-                await writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters.onOff, { powerOnBehavior: newSettings.power_on_behavior });
-            } catch (error) {
-                this.log('Error updating the power on behavior:', error.message);
-            }
+            writes.push(['power-on behavior', () => writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters.onOff,
+                { powerOnBehavior: newSettings.power_on_behavior })]);
         }
 
         // Convert TurboMode boolean checkbox -> int16 expected by device (20=on, 9=off)
@@ -193,29 +191,27 @@ class RelaySwitchBase extends SonoffBase {
             settingsToWrite.switch_mode = Number(settingsToWrite.switch_mode);
         }
         this._lastSonoffWriteAt = Date.now();
-        this.writeAttributes(SonoffCluster, settingsToWrite, changedKeys).catch(this.error);
+        const sonoffKeys = changedKeys.filter(key => SonoffClusterAttributes.includes(key));
+        if (sonoffKeys.length) {
+            writes.push([sonoffKeys.join(', '), () => {
+                // Again here: a power-on write that timed out may have used 10 s of the rejoin guard.
+                this._lastSonoffWriteAt = Date.now();
+                return this.writeAttributes(SonoffCluster, settingsToWrite, sonoffKeys);
+            }]);
+        }
 
         // Handle inching settings changes
         const inchingKeys = ['inching_enabled', 'inching_mode', 'inching_time'];
         const inchingChanged = changedKeys.some(key => inchingKeys.includes(key));
 
         if (inchingChanged) {
-            try {
-                await this.setInching(
-                    newSettings.inching_enabled,
-                    newSettings.inching_time,
-                    newSettings.inching_mode,
-                );
-                this.log('Inching settings updated:', {
-                    enabled: newSettings.inching_enabled,
-                    mode: newSettings.inching_mode,
-                    time: newSettings.inching_time,
-                });
-            } catch (error) {
-                this.error('Error updating inching settings:', error);
-                throw new Error('Failed to update inching settings');
-            }
+            writes.push(['inching', () => this.setInching(
+                newSettings.inching_enabled,
+                newSettings.inching_time,
+                newSettings.inching_mode,
+            )]);
         }
+        await this._runSettingWrites(writes);
     }
 
     /**
