@@ -11,7 +11,6 @@ class SonoffDongleDevice extends ZigBeeDevice {
   async onNodeInit() {
     installNamedLogging(this);
     this.log('Sonoff Zigbee Dongle E initialized - acts as a Zigbee router to extend network range');
-    this.printNode();
 
     // Routers relay other devices' mesh traffic at the MAC layer - that
     // never surfaces to this node's own handleFrame, so passive listening

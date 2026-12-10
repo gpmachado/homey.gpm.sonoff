@@ -31,7 +31,6 @@ class SonoffDongleDevice extends ZigBeeDevice {
   async onNodeInit() {
     installNamedLogging(this);
     this.log('Sonoff Zigbee Dongle P initialized - acts as a Zigbee router to extend network range');
-    this.printNode();
 
     this._availability = await availability.install(this, { timeout: HEARTBEAT_FAST_MS });
     this._configureHeartbeat();

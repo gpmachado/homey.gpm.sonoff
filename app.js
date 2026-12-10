@@ -1,11 +1,12 @@
 'use strict';
 
 const Homey = require('homey');
-const { Cluster, TimeCluster, debug } = require('zigbee-clusters');
+const { Cluster, TimeCluster } = require('zigbee-clusters');
 const SonoffCluster = require('./lib/SonoffCluster');
 const SonoffOnOffCluster = require('./lib/SonoffOnOffCluster');
 const SonoffPollControlCluster = require('./lib/SonoffPollControlCluster');
 const { ZCL_DEBUG } = require('./lib/constants');
+const { setupZclDebug } = require('./lib/zclDebug');
 
 module.exports = class MyApp extends Homey.App {
 
@@ -14,7 +15,7 @@ module.exports = class MyApp extends Homey.App {
    */
   async onInit() {
     // zigbee-clusters frame dumps follow the single ZCL_DEBUG switch in lib/constants.js.
-    debug(ZCL_DEBUG);
+    setupZclDebug(ZCL_DEBUG);
 
     // First line of every log: which build is running (and whether frame dumps are on).
     this.log(`My Sonoff Devices v${this.homey.manifest?.version ?? "?"} started (ZCL_DEBUG ${ZCL_DEBUG ? 'on' : 'off'})`);
