@@ -8,6 +8,7 @@ const availability = require('../../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../../lib/constants');
 const { writeAttributesVerbose } = require('../../lib/zclDebug');
 const { getNodeDevices, updateSiblingNames } = require('../../lib/connectedDevices');
+const { FrameMiddleware, FRAME_PRIORITY } = require('../../lib/FrameMiddleware');
 
 /**
  * SonoffMINIZB2GS - MINI-ZB2GS (DUO) 2-gang switch, one Homey device per gang.
@@ -128,7 +129,11 @@ class SonoffMINIZB2GS extends SonoffBase {
 
         this.zclNode.endpoints[this._endpointId].bind(CLUSTER.ON_OFF.NAME, new MyOnOffBoundCluster(this));
 
-        if (this._isMainDevice) this._installFrameHook();
+        // The node is shared by both gangs: its frame handlers belong to the main device.
+        if (this._isMainDevice) {
+            this._installAckSuppressHandler();
+            this._installBootSignatureHandler();
+        }
 
         // Read initial data so the settings UI reflects the device's actual
         // configuration rather than Homey's stored defaults.
@@ -153,39 +158,25 @@ class SonoffMINIZB2GS extends SonoffBase {
     }
 
     /**
-     * Node-level handleFrame hook (main device only - the node is shared):
-     *   1. Drop Sonoff manufacturer ACK frames (cmdId 0x0B) that zigbee-clusters
-     *      can't route via BoundCluster (inching ACK, stray defaultResponse on onOff).
-     *   2. Rejoin detection: on power-up both endpoints report onOff 0x4003
-     *      (startUpOnOff) with the ZCL sequence restarted - EP1 seq 0x02, then
-     *      EP2 seq 0x04 within ~80 ms (field logs 2026-10-22/23: 11 power cuts,
-     *      no false hit among 45 0x4003 reports; a settings write reports one
-     *      endpoint with a high seq). The ZBMINIR2 pattern (0xFC11 within 200 ms
-     *      of an onOff report) never matches here: this unit dumps every 500 ms.
-     *      No End Device Announce is sent.
+     * Power-cut detection: on power-up both endpoints report onOff 0x4003 (startUpOnOff) with the
+     * ZCL sequence restarted - EP1 seq 0x02, then EP2 seq 0x04 within ~80 ms (field logs
+     * 2026-10-22/23: 11 power cuts, no false hit among 49 0x4003 reports; a settings write reports
+     * one endpoint with a high seq). The ZBMINIR2 pattern (0xFC11 within 200 ms of an onOff
+     * report, lib/rejoinDetection.js) never matches here: this unit dumps every 500 ms.
+     * No End Device Announce is sent.
+     *
+     * Only observes. A re-init registers the same id again, so the new instance takes over.
      */
-    _installFrameHook() {
-        this._bootEp1At = -Infinity;
-        if (this.node._zb2gsFrameHookInstalled) {
-            this.log('[MINI-ZB2GS] handleFrame hook already installed (shared node)');
-            return;
-        }
-        this.node._zb2gsFrameHookInstalled = true;
-        const _hook = this.node.handleFrame.bind(this.node);
-        this.node.handleFrame = (...args) => {
-            const [endpointId, clusterId, frame] = args;
-            if (Buffer.isBuffer(frame) && frame.length >= 3) {
-                const mfrSpecific = frame[0] & 0x04;
-                const cmdId = mfrSpecific ? (frame.length >= 5 ? frame[4] : -1) : frame[2];
-                if (cmdId === 0x0B && (clusterId === SonoffCluster.ID || clusterId === 6)) return Promise.resolve();
-                if (clusterId === 6 && cmdId === 0x0A && !mfrSpecific && frame.length >= 5 && frame.readUInt16LE(3) === 0x4003) {
-                    const seq = frame[1];
-                    if (endpointId === 1 && seq === 0x02) this._bootEp1At = Date.now();
-                    else if (endpointId === 2 && seq === 0x04 && Date.now() - this._bootEp1At < 500) this._notifyRejoin();
-                }
-            }
-            return _hook(...args);
-        };
+    _installBootSignatureHandler() {
+        let bootEp1At = -Infinity;
+        FrameMiddleware.for(this.node).register('rejoin', FRAME_PRIORITY.REJOIN, (endpointId, clusterId, frame) => {
+            if (clusterId !== CLUSTER.ON_OFF.ID || !Buffer.isBuffer(frame) || frame.length < 5) return;
+            const mfrSpecific = (frame[0] & 0x04) !== 0;
+            if (mfrSpecific || frame[2] !== 0x0A || frame.readUInt16LE(3) !== 0x4003) return;
+            const seq = frame[1];
+            if (endpointId === 1 && seq === 0x02) bootEp1At = Date.now();
+            else if (endpointId === 2 && seq === 0x04 && Date.now() - bootEp1At < 500) this._notifyRejoin();
+        });
     }
 
     async onSettings({ newSettings, changedKeys }) {

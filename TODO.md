@@ -78,11 +78,6 @@ the Time cluster (`localTime`, `time`, `timeStatus`...), so the Time bind stays.
   2026-10-22/23, zero triggers). Now detected by its boot signature, onOff 0x4003 reported by EP1 with
   seq 0x02 then EP2 with seq 0x04 (no false hit among 45 0x4003 reports); confirm on the device. Still
   to do: **the power-on delay** (never written) and whether inching really switches the relay off.
-- **Then:** move its hand-made frame hook onto `installRejoinDetection` plus the ACK-suppress handler of
-  `relaySwitchBase.js`. It needs the write guard as a node-scoped option (the two gangs share the node) and
-  keeps the 30 s cooldown (both gangs dump on boot within milliseconds). The hook keeps `this` of the first
-  main device forever; `rejoinDetection.js` points at the device through the node instead. Repeat the same
-  test afterwards and compare.
 - **Then:** fold it into a shared multi-gang base. Reference: `~/HomeyApp/com.gpm.novadigital/lib/TuyaZclBase.js`
   (generic endpoint list, siblings through `getNodeDevices()`, availability on the main sibling, a
   reporting loop over the endpoints). A different protocol, so only the shape carries over.
@@ -92,16 +87,9 @@ the Time cluster (`localTime`, `time`, `timeStatus`...), so the Time bind stays.
 
 ## Frame hooks
 
-Every frame layer goes through `lib/FrameMiddleware.js` except the MINI-ZB2GS hook
-(`drivers/MINI-ZB2GS/device.js`, `_installFrameHook`), which still wraps `node.handleFrame` by hand.
-Not migrated because the driver can only be tested on a friend's unit. When it can be tested (power cut
-on and off, the rejoin trigger must still fire):
-- split it into the ACK 0x0B suppress (reuse the relays' `relay-switch-suppress-ack` handler) and a
-  boot-signature handler at `FRAME_PRIORITY.REJOIN` (EP1 0x4003 seq 0x02, then EP2 seq 0x04 within 500 ms);
-- keep `_bootEp1At` and the device on the node: today the closure holds the first main-gang instance, so
-  after a re-init it updates and notifies the old one;
-- since the Basic filter moved into the middleware, this hook wraps outside it and runs first, so the 0x0B
-  ACKs it drops no longer reach availability or the Traffic count (other frames still do).
+Every frame layer goes through `lib/FrameMiddleware.js`. The MINI-ZB2GS was the last one to move: its
+boot-signature handler was checked against the raw frames of the friend's logs (11 power cuts). Still to
+confirm on his unit: a power cut fires the rejoin card on both gangs.
 
 Swallowers keep a number of 10 or more (rule in `lib/FrameMiddleware.js`). The Basic filter still reads
 the private `basicCluster._trxHandlers` (guarded; see the audit list below).

@@ -5,6 +5,7 @@ const { CLUSTER } = require('zigbee-clusters');
 const { writeAttributesVerbose, installNamedLogging } = require('../lib/zclDebug');
 const { ZCL_DEBUG } = require('../lib/constants');
 const ActivePoll = require('../lib/ActivePoll');
+const SonoffCluster = require('../lib/SonoffCluster');
 const { FrameMiddleware, FRAME_PRIORITY } = require('../lib/FrameMiddleware');
 
 /**
@@ -81,6 +82,23 @@ class SonoffBase extends ZigBeeDevice {
         const device = node._sonoffBasicFilterDevice;
         const handlers = device?.zclNode?.endpoints?.[1]?.clusters?.[CLUSTER.BASIC.NAME]?._trxHandlers;
         if (handlers && !handlers[trxSeq]) return false;
+      });
+  }
+
+  /**
+   * Swallow the default responses (cmdId 0x0B) the relays send on OnOff and 0xFC11, e.g. the
+   * inching ACK: zigbee-clusters has no pending request for them and logs
+   * unknown_command_received. Keeps no device state, so one per node is enough: registering the
+   * same id again (re-init) replaces it.
+   */
+  _installAckSuppressHandler() {
+    if (!this.node) return;
+    FrameMiddleware.for(this.node).register('suppress-ack', FRAME_PRIORITY.CLUSTER_REPORT,
+      (endpointId, clusterId, frame) => {
+        if (!Buffer.isBuffer(frame) || frame.length < 3) return;
+        const mfrSpecific = (frame[0] & 0x04) !== 0;
+        const cmdId = mfrSpecific ? (frame.length >= 5 ? frame[4] : -1) : frame[2];
+        if (cmdId === 0x0B && (clusterId === SonoffCluster.ID || clusterId === CLUSTER.ON_OFF.ID)) return false;
       });
   }
 

@@ -6,7 +6,6 @@ const SonoffBase = require('./sonoffbase');
 const RejoinManager = require('../lib/RejoinManager');
 const { writeAttributesVerbose } = require('../lib/zclDebug');
 const { installRejoinDetection } = require('../lib/rejoinDetection');
-const { FrameMiddleware, FRAME_PRIORITY } = require('../lib/FrameMiddleware');
 const availability = require('../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../lib/constants');
 
@@ -261,33 +260,6 @@ class RelaySwitchBase extends SonoffBase {
         let checksum = 0x00;
         for (let i = 0; i < length; i++) checksum ^= payload[i];
         return checksum;
-    }
-
-    /**
-     * Swallow manufacturer / OnOff ACK frames (cmdId 0x0B) that would log unknown_command_received.
-     * Registered once per Zigbee node (see the node-level flag - a multi-device node would
-     * otherwise get one duplicate handler per device instance calling onNodeInit). The handler id
-     * and flag name are shared by every driver using this base: they only ever apply to the node
-     * of the physical device that installed them, never across drivers.
-     */
-    _installAckSuppressHandler() {
-        const node = this.node;
-        if (!node) return;
-        if (node._relaySwitchAckSuppressInstalled) {
-            this.log(`[${this.driver.id}] ACK suppress handler already installed (shared node)`);
-            return;
-        }
-        node._relaySwitchAckSuppressInstalled = true;
-        FrameMiddleware.for(node).register(
-            'relay-switch-suppress-ack',
-            FRAME_PRIORITY.CLUSTER_REPORT,
-            (endpointId, clusterId, frame) => {
-                if (!Buffer.isBuffer(frame) || frame.length < 3) return;
-                const mfrSpecific = (frame[0] & 0x04) !== 0;
-                const cmdId = mfrSpecific ? (frame.length >= 5 ? frame[4] : -1) : frame[2];
-                if (cmdId === 0x0B && (clusterId === SonoffCluster.ID || clusterId === 6)) return false;
-            },
-        );
     }
 
     /**
