@@ -140,9 +140,7 @@ class RelaySwitchBase extends SonoffBase {
             getLastWriteAt: () => this._lastSonoffWriteAt ?? 0,
         });
 
-        // Drop Sonoff manufacturer ACK (cmdId 0x0B) that zigbee-clusters cannot route via
-        // BoundCluster (inching ACK on 0xFC11, stray defaultResponse on OnOff) - prevents
-        // unknown_command_received log spam (see SonoffBase).
+        // Drop the Sonoff cluster's own 0x0B reply (inching); ZCL default responses pass (see SonoffBase).
         this._installAckSuppressHandler();
 
         // Read initial data so the settings UI reflects the device's actual

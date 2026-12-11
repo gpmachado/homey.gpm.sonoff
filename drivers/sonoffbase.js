@@ -85,19 +85,22 @@ class SonoffBase extends ZigBeeDevice {
   }
 
   /**
-   * Swallow the default responses (cmdId 0x0B) the relays send on OnOff and 0xFC11, e.g. the
-   * inching ACK: zigbee-clusters has no pending request for them and logs
-   * unknown_command_received. Keeps no device state, so one per node is enough: registering the
-   * same id again (re-init) replaces it.
+   * Swallow the Sonoff cluster's own command 0x0B (protocolDataResponse, the inching reply):
+   * nothing waits for it and zigbee-clusters would answer it with an error.
+   *
+   * Only the cluster-specific command. The ZCL Default Response has the same id but is a global
+   * one, and must get through: it resolves (or rejects) a command or a settings write waiting for
+   * its answer, and since 3.9.2 zigbee-clusters ignores the ones nothing waits for.
+   * Keeps no device state: registering the same id again (re-init) replaces it.
    */
   _installAckSuppressHandler() {
     if (!this.node) return;
     FrameMiddleware.for(this.node).register('suppress-ack', FRAME_PRIORITY.CLUSTER_REPORT,
       (endpointId, clusterId, frame) => {
-        if (!Buffer.isBuffer(frame) || frame.length < 3) return;
-        const mfrSpecific = (frame[0] & 0x04) !== 0;
-        const cmdId = mfrSpecific ? (frame.length >= 5 ? frame[4] : -1) : frame[2];
-        if (cmdId === 0x0B && (clusterId === SonoffCluster.ID || clusterId === CLUSTER.ON_OFF.ID)) return false;
+        if (clusterId !== SonoffCluster.ID || !Buffer.isBuffer(frame) || frame.length < 3) return;
+        if ((frame[0] & 0x03) !== 0x01) return; // not cluster-specific
+        const cmdId = (frame[0] & 0x04) ? frame[4] : frame[2];
+        if (cmdId === 0x0B) return false;
       });
   }
 
