@@ -34,5 +34,8 @@
   },
   "1.0.12": {
     "en": "BASIC-ZB1GSP, ZBMINIR2, MINI-ZBD and MINI-ZB2GS: a setting the device did not accept, including the overload protection limits, now shows an error instead of looking saved. MINI-ZB2GS: the detection of a power cut keeps working after the device restarts in the app."
+  },
+  "1.0.13": {
+    "en": "ZBMINIR2, MINI-ZBD and MINI-ZB2GS: a setting the device accepted or refused with only a short reply is no longer reported as a device that did not answer."
   }
 }
