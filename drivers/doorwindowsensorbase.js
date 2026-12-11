@@ -63,9 +63,7 @@ class DoorWindowSensor extends SonoffBase {
         // the device happens to send an unsolicited report on its own,
         // which can take hours. Read it once on pairing instead.
         this.readAttribute(CLUSTER.POWER_CONFIGURATION, ['batteryPercentageRemaining'], (data) => {
-            if (data?.batteryPercentageRemaining !== undefined) {
-                this.setCapabilityValue('measure_battery', data.batteryPercentageRemaining / 2).catch(this.error);
-            }
+            this._applyBatteryPercentage(data?.batteryPercentageRemaining);
         }, 0); // one attempt: the sensor is asleep, a retry chain only costs TX (see TODO.md, Poll Control)
 
         // This is a sleepy end-device: a configureReporting request sent right now
@@ -129,7 +127,7 @@ class DoorWindowSensor extends SonoffBase {
     }
 
     _zoneStatusChangeNotification(zoneStatus) {
-        const contact = IASZoneHelper.hasAlarm(zoneStatus);
+        const contact = IASZoneHelper.hasAlarm1(zoneStatus);
         this.log(`[${this.driver.id}] IAS zoneStatus:`, zoneStatus, '-> contact:', contact);
         this.setCapabilityValue('alarm_contact', contact).catch(this.error);
     }

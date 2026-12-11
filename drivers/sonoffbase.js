@@ -41,8 +41,7 @@ class SonoffBase extends ZigBeeDevice {
         // again on a reused cluster object (node reuse happens on re-init).
         this._onBatteryReport ??= (value) => {
           this._markSeen();
-          this.log(`[Battery] ${value / 2}%`);
-          this.setCapabilityValue('measure_battery', value / 2).catch(this.error);
+          this._applyBatteryPercentage(value);
         };
         const pc = this.zclNode.endpoints[1].clusters[CLUSTER.POWER_CONFIGURATION.NAME];
         pc.removeListener('attr.batteryPercentageRemaining', this._onBatteryReport);
@@ -51,6 +50,16 @@ class SonoffBase extends ZigBeeDevice {
     }
 
     this._installBasicReadResponseFilter();
+  }
+
+  /**
+   * Show a ZCL batteryPercentageRemaining (half percents, 0-200). 0xFF means "unknown" and is
+   * ignored, so the last known level stays.
+   */
+  _applyBatteryPercentage(value) {
+    if (typeof value !== 'number' || value > 200) return;
+    this.log(`[Battery] ${value / 2}%`);
+    this.setCapabilityValue('measure_battery', value / 2).catch(this.error);
   }
 
   /**

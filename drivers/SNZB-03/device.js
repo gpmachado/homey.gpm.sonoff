@@ -32,6 +32,7 @@ class SonoffSNZB03 extends SonoffBase {
             this._absorbLateGlobalResponses(powerConfig);
             this._onBatteryPercentage ??= value => {
                 this._markSeen();
+                if (typeof value !== 'number' || value > 200) return; // 0xFF = unknown
                 const pct = Math.round(value / 2);
                 this.log(`[Battery] ${pct}% (raw=${value})`);
                 this.setCapabilityValue('measure_battery', pct).catch(this.error);
@@ -79,7 +80,7 @@ class SonoffSNZB03 extends SonoffBase {
     }
 
     zoneStatusChangeNotification(zoneStatus) {
-        const motion = IASZoneHelper.hasAlarm(zoneStatus);
+        const motion = IASZoneHelper.hasAlarm1(zoneStatus);
         this.setCapabilityValue('alarm_motion', motion).catch(this.error);
     }
 
@@ -106,7 +107,7 @@ class SonoffSNZB03 extends SonoffBase {
         if (powerConfig) {
             powerConfig.readAttributes(['batteryPercentageRemaining'])
                 .then(attrs => {
-                    if (attrs.batteryPercentageRemaining !== undefined) {
+                    if (attrs.batteryPercentageRemaining <= 200) { // 0xFF = unknown
                         const pct = Math.round(attrs.batteryPercentageRemaining / 2);
                         this.log(`[Battery] Rejoin: ${pct}% (raw=${attrs.batteryPercentageRemaining})`);
                         this.setCapabilityValue('measure_battery', pct).catch(this.error);
