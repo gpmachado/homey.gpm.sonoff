@@ -33,9 +33,6 @@
     "en": "MINI-ZB1GP: power, voltage and current reports from the device are now read correctly (they were dropped before), voltage and current arrive on their own, the periodic reads are ten times less frequent (every 10 minutes instead of 2), and the energy counters roll over at local midnight instead of 21:00 (UTC). New device: Sonoff Basic DIN Rail switch BASIC-ZB1GSP (relay with power and energy monitoring; relay, readings and overload protection tested on a real unit, still being tested). Zigbee Dongle P: no more polling, it reports every 10 minutes by itself; remove it and pair it again. Availability: a device that went unavailable is checked again after 1 minute, so it comes back sooner. MINI-ZB2GS: better detection of a power cut."
   },
   "1.0.12": {
-    "en": "BASIC-ZB1GSP, ZBMINIR2, MINI-ZBD and MINI-ZB2GS: a setting the device did not accept, including the overload protection limits, now shows an error instead of looking saved. MINI-ZB2GS: the detection of a power cut keeps working after the device restarts in the app."
-  },
-  "1.0.13": {
     "en": "BASIC-ZB1GSP, ZBMINIR2, MINI-ZBD and MINI-ZB2GS: a setting the device did not accept, including the overload protection limits, now shows an error instead of looking saved. MINI-ZB2GS: the detection of a power cut keeps working after the device restarts in the app. The same devices no longer report a setting as not answered when the device accepted or refused it with only a short reply. Contact and motion sensors: only the main alarm bit counts as an alarm, and an unknown battery level is ignored."
   }
 }
