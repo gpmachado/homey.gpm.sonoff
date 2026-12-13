@@ -3,9 +3,9 @@
 Thanks for keeping the fork going. I built my own Homey app for Sonoff Zigbee devices (internal use only, not published, since the store already has a Sonoff app) using your fork as a starting point, together with the ZBMINIR2 / MINI-ZB2GS work from Simone Di Maio's commits (they are in your history). I kept the original Tarra AB copyright in my LICENSE.
 
 My code is public and MIT-licensed: https://github.com/gpmachado/homey.gpm.sonoff. Files that match the items below (repository: https://github.com/gpmachado/homey.gpm.sonoff):
-- `lib/RejoinManager.js` and `drivers/ZBMINIR2/device.js` (power-cut detection, item 3)
+- `lib/rejoin.js` and `drivers/relaySwitchBase.js` (power-cut detection, item 3)
 - `lib/availability.js`, `lib/constants.js` (availability tiers, item 1)
-- `lib/SonoffPollControlCluster.js`, `lib/pollControlHeartbeat.js` (Poll Control, item 5)
+- `lib/pollControl.js` (Poll Control, item 5)
 - `drivers/SNZB-04PR2/`, `drivers/MINI-ZB1GP/` (devices missing here, item 2)
 
 **Transparency:** I use Claude (Anthropic's AI) to analyse the pcapng captures and the device logs, and to write and review the code. I do the hardware testing, pairing and verification myself. I would rather say this upfront so you can decide how much weight to give the notes below.

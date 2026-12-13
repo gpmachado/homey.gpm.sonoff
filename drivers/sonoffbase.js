@@ -185,38 +185,27 @@ class SonoffBase extends ZigBeeDevice {
     }
   }
 
-  // Write a single attribute.
+  /** Write one attribute; see writeAttributes. */
   async writeAttribute(cluster, attr, value) {
-    const data = {};
-    data[attr] = value;
-    return this.writeAttributes(cluster, data);
+    return this.writeAttributes(cluster, { [attr]: value });
   }
 
-  // Write multiple attributes, silently dropping any key the cluster doesn't
-  // declare (and any key not in `filter`, when given).
-  async writeAttributes(cluster, attribs, filter = null) {
-    let items = {};
-    try {
-      if ('NAME' in cluster) cluster = cluster.NAME;
-      const clust = this.zclNode.endpoints[this._endpointId ?? 1].clusters[cluster];
-      items = {};
-      for (const key in attribs) {
-        if (filter && !filter.includes(key)) continue;
-        if (!(key in clust.constructor.attributes)) continue;
-        items[key] = attribs[key];
-      }
-
-      if (!Object.keys(items).length) {
-        this.log('Write attribute', {});
-        return undefined;
-      }
-
-      this.log('Write attribute', items);
-      return await writeAttributesVerbose(this, clust, items);
-    } catch (error) {
-      this.error('Error write attr', items, error);
-      throw error;
-    }
+  /**
+   * Write attributes on this device's endpoint. Names the cluster does not declare are left out
+   * (a driver may pass a whole settings object); nothing is sent when none is left.
+   * @param {object|string} cluster - cluster class or name
+   * @param {object} attribs - attribute name -> value
+   */
+  async writeAttributes(cluster, attribs) {
+    const target = this.zclNode.endpoints[this._endpointId ?? 1].clusters[cluster.NAME ?? cluster];
+    const declared = target.constructor.attributes;
+    const items = Object.fromEntries(Object.entries(attribs).filter(([name]) => name in declared));
+    if (Object.keys(items).length === 0) return undefined;
+    this.log('Write attribute', items);
+    return writeAttributesVerbose(this, target, items).catch(err => {
+      this.error('Error write attr', items, err);
+      throw err;
+    });
   }
 
   /**

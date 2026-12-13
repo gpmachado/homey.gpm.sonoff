@@ -4,7 +4,7 @@ const Homey = require('homey');
 const { Cluster, TimeCluster } = require('zigbee-clusters');
 const SonoffCluster = require('./lib/SonoffCluster');
 const SonoffOnOffCluster = require('./lib/SonoffOnOffCluster');
-const SonoffPollControlCluster = require('./lib/SonoffPollControlCluster');
+const { SonoffPollControlCluster } = require('./lib/pollControl');
 const { ZCL_DEBUG } = require('./lib/constants');
 const { setupZclDebug } = require('./lib/zclDebug');
 
@@ -45,15 +45,9 @@ module.exports = class MyApp extends Homey.App {
     // command - used to correct the displayed state on devices where
     // detach_mode decouples the physical switch from the relay.
     this.homey.flow.getActionCard('set_ui_onoff')
-      .registerRunListener(async (args) => {
-        let newValue;
-        if (args.status === 'toggle') {
-          newValue = !args.device.getCapabilityValue('onoff');
-        } else {
-          newValue = args.status === 'on';
-        }
-        await args.device.setCapabilityValue('onoff', newValue);
-        return true;
+      .registerRunListener(async ({ device, status }) => {
+        const shown = status === 'toggle' ? !device.getCapabilityValue('onoff') : status === 'on';
+        await device.setCapabilityValue('onoff', shown);
       });
 
   }

@@ -4,7 +4,7 @@ const SonoffBase = require('./sonoffbase');
 const SonoffCluster = require('../lib/SonoffCluster');
 const IASZoneHelper = require('../lib/IASZoneHelper');
 const { CLUSTER } = require('zigbee-clusters');
-const { bindPollControl } = require('../lib/pollControlHeartbeat');
+const { bindPollControl } = require('../lib/pollControl');
 const availability = require('../lib/availability');
 
 // Sniffer-confirmed (snzb04p-pareamento.pcapng, frames 313-315 & 372-374):
@@ -25,10 +25,11 @@ const availability = require('../lib/availability');
 // that wrapper resends twice and prints an [err] stack trace on every failure,
 // which for a sleeping device is just noise.
 //
-// Percentage and voltage are separate groups: the SNZB-04PR2 (field log) accepts the
-// percentage but answers UNSUPPORTED_ATTRIBUTE for batteryVoltage, and in one request
-// that rejection would fail the whole group although the percentage was applied. The
-// percentage report is the heartbeat: ~1616 s apart on the SNZB-04PR2 (1620 s min).
+// Percentage and voltage are separate groups, so a driver can leave the voltage out:
+// the SNZB-04PR2 answers UNSUPPORTED_ATTRIBUTE for batteryVoltage (field log), and
+// zigbee-herdsman-converters does not configure it on that model either
+// (voltageReportingConfig: false). The percentage report is the heartbeat: ~1616 s apart
+// on the SNZB-04PR2 (1620 s min).
 const REPORTING = {
     battery: {
         cluster: CLUSTER.POWER_CONFIGURATION.NAME,
@@ -55,6 +56,9 @@ const REPORTING_RESET_MIN_INTERVAL_MS = 3 * 60 * 60 * 1000;
  */
 class DoorWindowSensor extends SonoffBase {
 
+    // Configure batteryVoltage reporting; a driver whose model rejects it sets this to false.
+    static BATTERY_VOLTAGE_REPORTING = true;
+
     async onNodeInit({ zclNode }) {
         await super.onNodeInit({ zclNode });
 
@@ -78,6 +82,7 @@ class DoorWindowSensor extends SonoffBase {
         // device); it is redone after a rejoin (onEndDeviceAnnounce).
         this._reporting = {};
         for (const key of Object.keys(REPORTING)) {
+            if (key === 'battery_voltage' && !this.constructor.BATTERY_VOLTAGE_REPORTING) continue;
             this._reporting[key] = { pending: !this.getStoreValue(`reporting_configured_${key}`), busy: false };
         }
 
@@ -159,7 +164,7 @@ class DoorWindowSensor extends SonoffBase {
     }
 
     _retryPendingReporting() {
-        for (const key of Object.keys(REPORTING)) this._tryConfigureReporting(key);
+        for (const key of Object.keys(this._reporting ?? {})) this._tryConfigureReporting(key);
     }
 
     onEndDeviceAnnounce() {
@@ -174,8 +179,8 @@ class DoorWindowSensor extends SonoffBase {
         }
         this._reportingResetAt = Date.now();
         this.log(`[${this.driver.id}] Device rejoined network (End Device Announce)`);
-        for (const key of Object.keys(REPORTING)) {
-            if (this._reporting?.[key]) this._reporting[key].pending = true;
+        for (const key of Object.keys(this._reporting ?? {})) {
+            this._reporting[key].pending = true;
             this.setStoreValue(`reporting_configured_${key}`, false).catch(() => {});
         }
         this._retryPendingReporting();

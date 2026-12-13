@@ -3,11 +3,13 @@
 const SonoffCluster = require('../lib/SonoffCluster');
 const { CLUSTER, BoundCluster } = require('zigbee-clusters');
 const SonoffBase = require('./sonoffbase');
-const RejoinManager = require('../lib/RejoinManager');
 const { writeAttributesVerbose } = require('../lib/zclDebug');
-const { installRejoinDetection } = require('../lib/rejoinDetection');
+const { installRejoinDetection, triggerRejoin } = require('../lib/rejoin');
 const availability = require('../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../lib/constants');
+const {
+    RELAY_SETTINGS, INCHING_KEYS, attributesForSettings, settingsFromAttributes, inchingFrame,
+} = require('../lib/sonoffRelaySettings');
 
 /**
  * @file relaySwitchBase.js
@@ -30,23 +32,8 @@ const { HEARTBEAT_MEDIUM_MS } = require('../lib/constants');
  * the strings the two original files had hardcoded (`ZBMINIR2`, `MINI-ZBD`).
  */
 
-const INCHING_PROTOCOL = {
-    CMD:             0x01,
-    SUBCMD_INCHING:  0x17,
-    PAYLOAD_LENGTH:  0x07,
-    SEQ_NUM:         0x80,
-    FLAG_ENABLE:     0x80,
-    FLAG_MODE_ON:    0x01,
-};
-
-const SonoffClusterAttributes = [
-    'TurboMode',
-    'network_led',
-    'power_on_delay_state',
-    'power_on_delay_time',
-    'switch_mode',
-    'detach_mode',
-];
+// Settings kept on the Sonoff cluster (see lib/sonoffRelaySettings.js for the conversions).
+const RELAY_SETTING_KEYS = ['TurboMode', 'network_led', 'power_on_delay_state', 'power_on_delay_time', 'switch_mode', 'detach_mode'];
 
 // Handles external switch commands (detach_mode) sent directly to the hub
 class MyOnOffBoundCluster extends BoundCluster {
@@ -174,34 +161,17 @@ class RelaySwitchBase extends SonoffBase {
                 { powerOnBehavior: newSettings.power_on_behavior })]);
         }
 
-        // Convert TurboMode boolean checkbox -> int16 expected by device (20=on, 9=off)
-        // Convert power_on_delay_time from seconds (UI) to 0.5s units for wire (scale: 2)
-        const settingsToWrite = { ...newSettings };
-        if (settingsToWrite.TurboMode !== undefined) {
-            settingsToWrite.TurboMode = settingsToWrite.TurboMode ? 20 : 9;
-        }
-        if (settingsToWrite.power_on_delay_time !== undefined) {
-            settingsToWrite.power_on_delay_time = Math.round(settingsToWrite.power_on_delay_time * 2);
-        }
-        // switch_mode is stored as string (dropdown) but firmware expects integer
-        if (settingsToWrite.switch_mode !== undefined) {
-            settingsToWrite.switch_mode = Number(settingsToWrite.switch_mode);
-        }
+        const sonoffWrite = attributesForSettings(RELAY_SETTING_KEYS, newSettings, changedKeys);
         this._lastSonoffWriteAt = Date.now();
-        const sonoffKeys = changedKeys.filter(key => SonoffClusterAttributes.includes(key));
-        if (sonoffKeys.length) {
-            writes.push([sonoffKeys.join(', '), () => {
+        if (Object.keys(sonoffWrite).length) {
+            writes.push([Object.keys(sonoffWrite).join(', '), () => {
                 // Again here: a power-on write that timed out may have used 10 s of the rejoin guard.
                 this._lastSonoffWriteAt = Date.now();
-                return this.writeAttributes(SonoffCluster, settingsToWrite, sonoffKeys);
+                return this.writeAttributes(SonoffCluster, sonoffWrite);
             }]);
         }
 
-        // Handle inching settings changes
-        const inchingKeys = ['inching_enabled', 'inching_mode', 'inching_time'];
-        const inchingChanged = changedKeys.some(key => inchingKeys.includes(key));
-
-        if (inchingChanged) {
+        if (changedKeys.some(key => INCHING_KEYS.includes(key))) {
             writes.push(['inching', () => this.setInching(
                 newSettings.inching_enabled,
                 newSettings.inching_time,
@@ -212,68 +182,24 @@ class RelaySwitchBase extends SonoffBase {
     }
 
     /**
-     * Set inching (auto-off/on) configuration
-     * @param {boolean} enabled - Enable or disable inching
-     * @param {number} time - Time in seconds (0.1-3600)
-     * @param {string} mode - 'on' (turn ON then OFF) or 'off' (turn OFF then ON)
+     * Set inching: the relay turns itself back after `time` seconds.
+     * @param {boolean} enabled
+     * @param {number} time - seconds, 0.5 s steps
+     * @param {'on'|'off'} mode - 'on' (Auto-On) turns back on after the time, 'off' (Auto-Off) turns back off
      */
     async setInching(enabled = false, time = 1, mode = 'on') {
-        if (typeof enabled !== 'boolean') throw new TypeError(`enabled must be boolean, got ${typeof enabled}`);
-        if (typeof time !== 'number' || time < 0 || time > 32767.5) throw new RangeError(`time must be 0-32767.5 s, got ${time}`);
-        if (!['on', 'off'].includes(mode)) throw new TypeError(`mode must be "on" or "off", got "${mode}"`);
-
-        try {
-            const tmpTime = Math.min(Math.max(Math.round(time * 2000 / 1000), 1), 0xffff);
-
-            const payloadValue = [
-                INCHING_PROTOCOL.CMD,
-                INCHING_PROTOCOL.SUBCMD_INCHING,
-                INCHING_PROTOCOL.PAYLOAD_LENGTH,
-                INCHING_PROTOCOL.SEQ_NUM,
-                (enabled ? INCHING_PROTOCOL.FLAG_ENABLE : 0) | (mode === 'on' ? INCHING_PROTOCOL.FLAG_MODE_ON : 0),
-                0x00,
-                tmpTime & 0xff,
-                (tmpTime >> 8) & 0xff,
-                0x00,
-                0x00,
-                0x00,
-            ];
-            payloadValue[10] = this._calculateChecksum(payloadValue, INCHING_PROTOCOL.PAYLOAD_LENGTH + 3);
-
-            this.log('Sending inching command:', { enabled, mode, time_s: time, time_half_s: tmpTime });
-
-            const cluster = this.zclNode.endpoints[1].clusters.SonoffCluster;
-            await cluster.protocolData(
-                { data: Buffer.from(payloadValue) },
-                { disableDefaultResponse: true, waitForResponse: false },
-            );
-            this.log('Inching command sent successfully');
-        } catch (error) {
-            this.error('Failed to set inching:', error);
-            throw error;
-        }
+        const data = inchingFrame({ enabled, seconds: time, mode });
+        this.log('inching ->', { enabled, mode, seconds: time });
+        await this.zclNode.endpoints[1].clusters.SonoffCluster
+            .protocolData({ data }, { disableDefaultResponse: true, waitForResponse: false })
+            .catch(err => { this.error('inching write failed:', err.message); throw err; });
     }
 
-    _calculateChecksum(payload, length) {
-        let checksum = 0x00;
-        for (let i = 0; i < length; i++) checksum ^= payload[i];
-        return checksum;
-    }
-
-    /**
-     * Fires the device_rejoined flow trigger.
-     * Guard: 30s cooldown deduplicates burst reports from the same rejoin event.
-     */
+    // Called by the rejoin detection (lib/rejoin.js), whose 30 s cooldown already merges the
+    // reports of one boot.
     _notifyRejoin() {
-        const now = Date.now();
-        if ((now - (this._lastRejoinTs ?? 0)) < 30_000) return; // burst cooldown
-        this._lastRejoinTs = now;
-        this.onDeviceRejoin();
-    }
-
-    onDeviceRejoin() {
         this.log('Device rejoined');
-        RejoinManager.triggerRejoin(this);
+        triggerRejoin(this);
     }
 
     // Rejoin is detected from the SonoffCluster boot dump (installRejoinDetection above),
@@ -285,19 +211,10 @@ class RelaySwitchBase extends SonoffBase {
             this.setSettings({ power_on_behavior: data.powerOnBehavior }).catch(this.error);
         });
 
-        this.readAttribute(SonoffCluster, SonoffClusterAttributes, (data) => {
-            if (!data) return;
-            const settingsData = {};
-            if (data.TurboMode !== undefined)          settingsData.TurboMode            = data.TurboMode === 20;
-            if (data.network_led !== undefined)        settingsData.network_led          = Boolean(data.network_led);
-            if (data.power_on_delay_state !== undefined) settingsData.power_on_delay_state = Boolean(data.power_on_delay_state);
-            // Clamp to the settings schema's min (0.5) - the device reports 0
-            // when the delay is disabled, which is below the field's allowed
-            // range and would otherwise leave the number field empty/invalid.
-            if (data.power_on_delay_time !== undefined) settingsData.power_on_delay_time  = Math.max(0.5, data.power_on_delay_time / 2);
-            if (data.switch_mode !== undefined)        settingsData.switch_mode          = String(data.switch_mode);
-            if (data.detach_mode !== undefined)        settingsData.detach_mode          = Boolean(data.detach_mode);
-            if (Object.keys(settingsData).length) this.setSettings(settingsData).catch(this.error);
+        const attributes = RELAY_SETTING_KEYS.map(key => RELAY_SETTINGS[key].attribute);
+        this.readAttribute(SonoffCluster, attributes, (data) => {
+            const patch = settingsFromAttributes(RELAY_SETTING_KEYS, data);
+            if (Object.keys(patch).length) this.setSettings(patch).catch(this.error);
         });
     }
 

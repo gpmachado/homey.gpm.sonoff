@@ -2,6 +2,7 @@
 
 const SonoffBase = require('../sonoffbase');
 const SonoffCluster = require('../../lib/SonoffCluster');
+const { inchingFrame } = require('../../lib/sonoffRelaySettings');
 const { CLUSTER } = require('zigbee-clusters');
 const { SonoffTimeServerBoundCluster } = require('../../lib/TimeCluster');
 const availability = require('../../lib/availability');
@@ -18,15 +19,6 @@ const { writeAttributesVerbose } = require('../../lib/zclDebug');
 // shows neither alarm for this model and they were never seen (2026-10-16).
 const FAULT_BITS = {
   alarm_generic: 0b100, // overload protection
-};
-
-const INCHING_PROTOCOL = {
-  CMD: 0x01,
-  SUBCMD_INCHING: 0x17,
-  PAYLOAD_LENGTH: 0x07,
-  SEQ_NUM: 0x80,
-  FLAG_ENABLE: 0x80,
-  FLAG_MODE_ON: 0x01,
 };
 
 const PROTECTION_ATTRIBUTES = [
@@ -100,8 +92,8 @@ class SonoffBasicZB1GSP extends SonoffBase {
 
     const sonoffCluster = zclNode.endpoints[1].clusters[SonoffCluster.NAME];
     if (sonoffCluster) {
-      sonoffCluster.on('attr.fault_code', (value) => this.handleFaultCode(value));
-      sonoffCluster.on('attr.network_led', (value) => {
+      sonoffCluster.on('attr.faultCode', (value) => this.handleFaultCode(value));
+      sonoffCluster.on('attr.networkLed', (value) => {
         if (this.getSetting('network_indicator') !== !!value) {
           this.setSettings({ network_indicator: !!value }).catch(this.error);
         }
@@ -252,7 +244,7 @@ class SonoffBasicZB1GSP extends SonoffBase {
     const faultValue = tlv & 0xffff;
     const tripped = (faultValue & FAULT_BITS.alarm_generic) !== 0;
     if (tripped && this.getCapabilityValue('alarm_generic') !== true) {
-      // The trip frame lists fault_code before the readings: let them land first.
+      // The trip frame lists faultCode before the readings: let them land first.
       setImmediate(() => {
         const { current = 0, voltage = 0, power = 0 } = this._readings ?? {};
         // The fault code is the same for every limit: infer the cause from the enabled ones.
@@ -289,7 +281,7 @@ class SonoffBasicZB1GSP extends SonoffBase {
 
     if (changedKeys.includes('network_indicator')) {
       writes.push(['network indicator', () => writeAttributesVerbose(this, sonoffCluster, {
-        network_led: !!newSettings.network_indicator,
+        networkLed: !!newSettings.network_indicator,
       })]);
     }
 
@@ -335,40 +327,16 @@ class SonoffBasicZB1GSP extends SonoffBase {
   }
 
   /**
-   * Set inching (auto-off/on) configuration. Same protocol as ZBMINIR2's
-   * setInching - see that driver for the payload format breakdown.
+   * Set inching: the relay turns itself back after `time` seconds (frame in lib/sonoffRelaySettings.js).
+   * @param {boolean} enabled
+   * @param {number} time - seconds, 0.5 s steps
+   * @param {'on'|'off'} mode - 'on' (Auto-On) turns back on after the time, 'off' (Auto-Off) turns back off
    */
   async setInching(enabled = false, time = 1, mode = 'on') {
-    const tmpTime = Math.min(Math.max(Math.round(time * 2000 / 1000), 1), 0xffff);
-
-    const payloadValue = [
-      INCHING_PROTOCOL.CMD,
-      INCHING_PROTOCOL.SUBCMD_INCHING,
-      INCHING_PROTOCOL.PAYLOAD_LENGTH,
-      INCHING_PROTOCOL.SEQ_NUM,
-      (enabled ? INCHING_PROTOCOL.FLAG_ENABLE : 0) | (mode === 'on' ? INCHING_PROTOCOL.FLAG_MODE_ON : 0),
-      0x00,
-      tmpTime & 0xff,
-      (tmpTime >> 8) & 0xff,
-      0x00,
-      0x00,
-      0x00,
-    ];
-    payloadValue[10] = this._calculateChecksum(payloadValue, INCHING_PROTOCOL.PAYLOAD_LENGTH + 3);
-
-    this.log('Sending inching command:', { enabled, mode, time_s: time, time_half_s: tmpTime });
-
-    const cluster = this.zclNode.endpoints[1].clusters[SonoffCluster.NAME];
-    await cluster.protocolData(
-      { data: Buffer.from(payloadValue) },
-      { disableDefaultResponse: true, waitForResponse: false },
-    );
-  }
-
-  _calculateChecksum(payload, length) {
-    let checksum = 0x00;
-    for (let i = 0; i < length; i++) checksum ^= payload[i];
-    return checksum;
+    const data = inchingFrame({ enabled, seconds: time, mode });
+    this.log('inching ->', { enabled, mode, seconds: time });
+    await this.zclNode.endpoints[1].clusters[SonoffCluster.NAME]
+      .protocolData({ data }, { disableDefaultResponse: true, waitForResponse: false });
   }
 
   async checkAttributes(attempt = 1) {
@@ -386,8 +354,8 @@ class SonoffBasicZB1GSP extends SonoffBase {
     try {
       const cluster = this.zclNode.endpoints[1].clusters[SonoffCluster.NAME];
       const data = await cluster.readAttributes([
-        'network_led',
-        'fault_code',
+        'networkLed',
+        'faultCode',
         'acCurrentMaxOverloadEnable', 'acCurrentMaxOverload',
         'acVoltageMaxOverloadEnable', 'acVoltageMaxOverload',
         'acPowerMaxOverloadEnable', 'acPowerMaxOverload',
@@ -395,7 +363,7 @@ class SonoffBasicZB1GSP extends SonoffBase {
       if (!data) return;
 
       const settingsData = {};
-      if (data.network_led !== undefined) settingsData.network_indicator = !!data.network_led;
+      if (data.networkLed !== undefined) settingsData.network_indicator = !!data.networkLed;
       const limit = v => (this._isValidReading(v) ? v / 1000 : undefined);
       const protection = {
         current_protect_enabled: data.acCurrentMaxOverloadEnable === undefined ? undefined : !!data.acCurrentMaxOverloadEnable,
@@ -413,8 +381,8 @@ class SonoffBasicZB1GSP extends SonoffBase {
         await this.setSettings(settingsData);
       }
 
-      if (data.fault_code !== undefined) {
-        this.handleFaultCode(data.fault_code);
+      if (data.faultCode !== undefined) {
+        this.handleFaultCode(data.faultCode);
       }
       this._logProtection('at start');
     } catch (e) {
@@ -445,9 +413,9 @@ class SonoffBasicZB1GSP extends SonoffBase {
     try {
       const limits = await cluster.readAttributes(PROTECTION_ATTRIBUTES, opts);
       this.log(`[Protection] ${reason}:`, JSON.stringify(limits));
-      const extra = await cluster.readAttributes(['limits_of_threshold_value', 'outlet_control_protect', 'fault_code'], opts);
+      const extra = await cluster.readAttributes(['limits_of_threshold_value', 'outlet_control_protect', 'faultCode'], opts);
       const block = extra.limits_of_threshold_value;
-      this.log(`[Protection] ${reason}: limits block 0x${block ? block.toString('hex') : '-'}, outlet_control_protect=${extra.outlet_control_protect}, fault_code=0x${(extra.fault_code >>> 0).toString(16)}`);
+      this.log(`[Protection] ${reason}: limits block 0x${block ? block.toString('hex') : '-'}, outlet_control_protect=${extra.outlet_control_protect}, faultCode=0x${(extra.faultCode >>> 0).toString(16)}`);
     } catch (err) {
       this.log(`[Protection] ${reason} read failed:`, err.message);
     }

@@ -11,7 +11,7 @@
  * two counts apart: { devices: [...rows], totalDevices }.
  *
  * getRejoinStats/resetRejoinStats cover devices with rejoin detection
- * (see lib/RejoinManager.js) independently - a device can have one, both,
+ * (see lib/rejoin.js) independently - a device can have one, both,
  * or neither, so these stay separate endpoints/tabs.
  *
  * getAvailabilitySetting/setAvailabilitySetting cover the app-wide on/off switch

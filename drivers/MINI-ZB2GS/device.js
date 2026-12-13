@@ -1,9 +1,12 @@
 'use strict';
 
 const SonoffCluster = require('../../lib/SonoffCluster');
+const {
+    RELAY_SETTINGS, INCHING_KEYS, attributesForSettings, settingsFromAttributes, inchingFrame,
+} = require('../../lib/sonoffRelaySettings');
 const { CLUSTER, BoundCluster } = require('zigbee-clusters');
 const SonoffBase = require('../sonoffbase');
-const RejoinManager = require('../../lib/RejoinManager');
+const { triggerRejoin } = require('../../lib/rejoin');
 const availability = require('../../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../../lib/constants');
 const { writeAttributesVerbose } = require('../../lib/zclDebug');
@@ -21,12 +24,12 @@ const { FrameMiddleware, FRAME_PRIORITY } = require('../../lib/FrameMiddleware')
  * Both endpoints carry onOff (0x0006) and SonoffCluster (0xFC11), so per-gang
  * settings (switch mode, power-on behaviour/delay, inching) live on the gang's
  * own endpoint. Device-wide settings (turbo mode, network LED) and the detach
- * relay bitmap (detach_relay_mode2, bit0 = ch1, bit1 = ch2) live on endpoint 1
+ * relay bitmap (detachRelayMode2, bit0 = ch1, bit1 = ch2) live on endpoint 1
  * - see zigbee-herdsman-converters' MINI-ZB2GS definition.
  *
  * Availability, active poll and rejoin detection run on the main device only;
  * lib/availability.js cascades availability to the second gang and
- * RejoinManager fires the rejoin card on both tiles.
+ * triggerRejoin (lib/rejoin.js) fires the rejoin card on both tiles.
  */
 
 const GANG_ENDPOINT = {
@@ -61,27 +64,10 @@ class MyOnOffBoundCluster extends BoundCluster {
     }
 }
 
-// Per-gang SonoffCluster attributes, read from the gang's own endpoint.
-const GANG_ATTRIBUTES = [
-    'power_on_delay_state',
-    'power_on_delay_time',
-    'switch_mode',
-];
-
-// Device-wide SonoffCluster attributes, endpoint 1 only.
-const MAIN_ATTRIBUTES = [
-    'TurboMode',
-    'network_led',
-];
-
-const INCHING_PROTOCOL = {
-    CMD:             0x01,
-    SUBCMD_INCHING:  0x17,
-    PAYLOAD_LENGTH:  0x07,
-    SEQ_NUM:         0x80,
-    FLAG_ENABLE:     0x80,
-    FLAG_MODE_ON:    0x01,
-};
+// Sonoff-cluster settings per gang (on the gang's own endpoint) and for the whole device (endpoint 1,
+// main device only). Conversions in lib/sonoffRelaySettings.js.
+const GANG_SETTING_KEYS = ['power_on_delay_state', 'power_on_delay_time', 'switch_mode'];
+const MAIN_SETTING_KEYS = ['TurboMode', 'network_led'];
 
 class SonoffMINIZB2GS extends SonoffBase {
 
@@ -162,7 +148,7 @@ class SonoffMINIZB2GS extends SonoffBase {
      * ZCL sequence restarted - EP1 seq 0x02, then EP2 seq 0x04 within ~80 ms (field logs
      * 2026-10-22/23: 11 power cuts, no false hit among 49 0x4003 reports; a settings write reports
      * one endpoint with a high seq). The ZBMINIR2 pattern (0xFC11 within 200 ms of an onOff
-     * report, lib/rejoinDetection.js) never matches here: this unit dumps every 500 ms.
+     * report, lib/rejoin.js) never matches here: this unit dumps every 500 ms.
      * No End Device Announce is sent.
      *
      * Only observes. A re-init registers the same id again, so the new instance takes over.
@@ -189,22 +175,12 @@ class SonoffMINIZB2GS extends SonoffBase {
                 { powerOnBehavior: newSettings.power_on_behavior })]);
         }
 
-        // Per-gang SonoffCluster attributes, on this gang's endpoint.
-        // power_on_delay_time: seconds in the UI, 0.5 s units on the wire.
-        // switch_mode: stored as string (dropdown), firmware expects an integer.
-        const gangWrite = {};
-        if (changedKeys.includes('power_on_delay_state')) gangWrite.power_on_delay_state = Boolean(newSettings.power_on_delay_state);
-        if (changedKeys.includes('power_on_delay_time')) gangWrite.power_on_delay_time = Math.round(newSettings.power_on_delay_time * 2);
-        if (changedKeys.includes('switch_mode')) gangWrite.switch_mode = Number(newSettings.switch_mode);
+        const gangWrite = attributesForSettings(GANG_SETTING_KEYS, newSettings, changedKeys);
         if (Object.keys(gangWrite).length) {
             writes.push([Object.keys(gangWrite).join(', '), () => this.writeAttributes(SonoffCluster, gangWrite)]);
         }
 
-        // Device-wide settings - only the main device has them.
-        // TurboMode: boolean checkbox -> int16 expected by device (20=on, 9=off).
-        const mainWrite = {};
-        if (changedKeys.includes('TurboMode')) mainWrite.TurboMode = newSettings.TurboMode ? 20 : 9;
-        if (changedKeys.includes('network_led')) mainWrite.network_led = Boolean(newSettings.network_led);
+        const mainWrite = attributesForSettings(MAIN_SETTING_KEYS, newSettings, changedKeys);
         if (Object.keys(mainWrite).length) {
             writes.push([Object.keys(mainWrite).join(', '), () => this.writeAttributes(SonoffCluster, mainWrite)]);
         }
@@ -213,8 +189,7 @@ class SonoffMINIZB2GS extends SonoffBase {
             writes.push(['detach mode', () => this._setDetachRelay(Boolean(newSettings.detach_mode))]);
         }
 
-        const inchingKeys = ['inching_enabled', 'inching_mode', 'inching_time'];
-        if (changedKeys.some(key => inchingKeys.includes(key))) {
+        if (changedKeys.some(key => INCHING_KEYS.includes(key))) {
             writes.push(['inching', () => this.setInching(
                 newSettings.inching_enabled,
                 newSettings.inching_time,
@@ -228,7 +203,7 @@ class SonoffMINIZB2GS extends SonoffBase {
     }
 
     /**
-     * Detach relay is one bitmap for the whole device (detach_relay_mode2 on
+     * Detach relay is one bitmap for the whole device (detachRelayMode2 on
      * endpoint 1, bit0 = channel 1, bit1 = channel 2) - read-modify-write so
      * changing one gang leaves the other untouched. Falls back to the other
      * gang's stored setting if the read fails.
@@ -238,7 +213,7 @@ class SonoffMINIZB2GS extends SonoffBase {
         const myBit = 1 << (this._endpointId - 1);
         let current;
         try {
-            ({ detach_relay_mode2: current } = await cluster.readAttributes(['detach_relay_mode2']));
+            ({ detachRelayMode2: current } = await cluster.readAttributes(['detachRelayMode2']));
         } catch (err) {
             this.log('[detach_mode] bitmap read failed, using stored settings:', err.message);
         }
@@ -250,62 +225,26 @@ class SonoffMINIZB2GS extends SonoffBase {
         }
         const value = enabled ? (current | myBit) : (current & ~myBit);
         this.log(`[detach_mode] gang ${this._endpointId} -> ${enabled} (bitmap 0x${current.toString(16)} -> 0x${value.toString(16)})`);
-        return writeAttributesVerbose(this, cluster, { detach_relay_mode2: value });
+        return writeAttributesVerbose(this, cluster, { detachRelayMode2: value });
     }
 
     /**
-     * Set inching (auto-off/on) configuration for this gang.
-     * Same protocolData frame as ZBMINIR2, with the channel byte set and sent
-     * to the gang's own endpoint (as zigbee-herdsman-converters does).
-     * @param {boolean} enabled - Enable or disable inching
-     * @param {number} time - Time in seconds (0.5-3599.5)
-     * @param {string} mode - 'on' (turn ON then OFF) or 'off' (turn OFF then ON)
+     * Set inching for this gang: the same frame as the ZBMINIR2 with the channel byte set, sent to the
+     * gang's own endpoint.
+     * @param {boolean} enabled
+     * @param {number} time - seconds, 0.5 s steps
+     * @param {'on'|'off'} mode - 'on' (Auto-On) turns back on after the time, 'off' (Auto-Off) turns back off
      */
     async setInching(enabled = false, time = 1, mode = 'on') {
-        if (typeof enabled !== 'boolean') throw new TypeError(`enabled must be boolean, got ${typeof enabled}`);
-        if (typeof time !== 'number' || time < 0 || time > 32767.5) throw new RangeError(`time must be 0-32767.5 s, got ${time}`);
-        if (!['on', 'off'].includes(mode)) throw new TypeError(`mode must be "on" or "off", got "${mode}"`);
-
-        try {
-            const tmpTime = Math.min(Math.max(Math.round(time * 2), 1), 0xffff);
-
-            const payloadValue = [
-                INCHING_PROTOCOL.CMD,
-                INCHING_PROTOCOL.SUBCMD_INCHING,
-                INCHING_PROTOCOL.PAYLOAD_LENGTH,
-                INCHING_PROTOCOL.SEQ_NUM,
-                (enabled ? INCHING_PROTOCOL.FLAG_ENABLE : 0) | (mode === 'on' ? INCHING_PROTOCOL.FLAG_MODE_ON : 0),
-                this._endpointId - 1, // channel: 0x00 = ch1, 0x01 = ch2
-                tmpTime & 0xff,
-                (tmpTime >> 8) & 0xff,
-                0x00,
-                0x00,
-                0x00,
-            ];
-            payloadValue[10] = this._calculateChecksum(payloadValue, INCHING_PROTOCOL.PAYLOAD_LENGTH + 3);
-
-            this.log('Sending inching command:', { gang: this._endpointId, enabled, mode, time_s: time, time_half_s: tmpTime });
-
-            const cluster = this.zclNode.endpoints[this._endpointId].clusters[SonoffCluster.NAME];
-            await cluster.protocolData(
-                { data: Buffer.from(payloadValue) },
-                { disableDefaultResponse: true, waitForResponse: false }
-            );
-            this.log('Inching command sent successfully');
-        } catch (error) {
-            this.error('Failed to set inching:', error);
-            throw error;
-        }
-    }
-
-    _calculateChecksum(payload, length) {
-        let checksum = 0x00;
-        for (let i = 0; i < length; i++) checksum ^= payload[i];
-        return checksum;
+        const data = inchingFrame({ enabled, seconds: time, mode, channel: this._endpointId - 1 });
+        this.log('inching ->', { gang: this._endpointId, enabled, mode, seconds: time });
+        await this.zclNode.endpoints[this._endpointId].clusters[SonoffCluster.NAME]
+            .protocolData({ data }, { disableDefaultResponse: true, waitForResponse: false })
+            .catch(err => { this.error('inching write failed:', err.message); throw err; });
     }
 
     /**
-     * Fires the device_rejoined flow trigger (main device; RejoinManager
+     * Fires the device_rejoined flow trigger (main device; triggerRejoin
      * cascades the card to the second gang).
      * Guard: 5 s cooldown. The signature matches once per boot (the second dump
      * ~11 s later has other sequence numbers); the field test cut power twice
@@ -315,12 +254,8 @@ class SonoffMINIZB2GS extends SonoffBase {
         const now = Date.now();
         if ((now - (this._lastRejoinTs ?? 0)) < 5_000) return;
         this._lastRejoinTs = now;
-        this.onDeviceRejoin();
-    }
-
-    onDeviceRejoin() {
         this.log('Device rejoined');
-        RejoinManager.triggerRejoin(this);
+        triggerRejoin(this);
     }
 
     async checkAttributes() {
@@ -328,28 +263,19 @@ class SonoffMINIZB2GS extends SonoffBase {
             this.setSettings({ power_on_behavior: data.powerOnBehavior }).catch(this.error);
         });
 
-        const attributes = this._isMainDevice ? [...GANG_ATTRIBUTES, ...MAIN_ATTRIBUTES] : GANG_ATTRIBUTES;
-        this.readAttribute(SonoffCluster, attributes, (data) => {
-            if (!data) return;
-            const settingsData = {};
-            if (data.TurboMode !== undefined)            settingsData.TurboMode            = data.TurboMode === 20;
-            if (data.network_led !== undefined)          settingsData.network_led          = Boolean(data.network_led);
-            if (data.power_on_delay_state !== undefined) settingsData.power_on_delay_state = Boolean(data.power_on_delay_state);
-            // Clamp to the settings schema's min (0.5) - the device reports 0
-            // when the delay is disabled.
-            if (data.power_on_delay_time !== undefined)  settingsData.power_on_delay_time  = Math.max(0.5, data.power_on_delay_time / 2);
-            if (data.switch_mode !== undefined)          settingsData.switch_mode          = String(data.switch_mode);
-            if (Object.keys(settingsData).length) {
-                this.setSettings(settingsData)
-                    .then(() => { if (this._isMainDevice) this._propagateGlobalLabels(); })
-                    .catch(this.error);
-            }
+        const keys = this._isMainDevice ? [...GANG_SETTING_KEYS, ...MAIN_SETTING_KEYS] : GANG_SETTING_KEYS;
+        this.readAttribute(SonoffCluster, keys.map(key => RELAY_SETTINGS[key].attribute), (data) => {
+            const patch = settingsFromAttributes(keys, data);
+            if (!Object.keys(patch).length) return;
+            this.setSettings(patch)
+                .then(() => { if (this._isMainDevice) this._propagateGlobalLabels(); })
+                .catch(this.error);
         });
 
         // Detach relay bitmap lives on endpoint 1 for both gangs.
         try {
-            const { detach_relay_mode2: bitmap } = await this.zclNode.endpoints[1].clusters[SonoffCluster.NAME]
-                .readAttributes(['detach_relay_mode2']);
+            const { detachRelayMode2: bitmap } = await this.zclNode.endpoints[1].clusters[SonoffCluster.NAME]
+                .readAttributes(['detachRelayMode2']);
             if (typeof bitmap === 'number') {
                 this.setSettings({ detach_mode: Boolean(bitmap & (1 << (this._endpointId - 1))) }).catch(this.error);
             }

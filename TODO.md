@@ -96,7 +96,7 @@ the private `basicCluster._trxHandlers` (guarded; see the audit list below).
 
 ## Poll Control
 
-`lib/pollControlHeartbeat.js` sends nothing to the sleeping sensors any more. To measure the effect: note
+`lib/pollControl.js` sends nothing to the sleeping sensors any more. To measure the effect: note
 TX and TX Error of the SNZB sensors in the Developer Tools, leave the app running 24 h without a restart,
 compare the increase (before: 58% TX errors on a SNZB-02LD, 49% on a SNZB-04PR2). Not run yet.
 Known limit of the lean availability model: nothing is persisted, so a dead device shows as available
@@ -140,13 +140,11 @@ Lean (about -450 lines):
   `_calculateChecksum`) in three, the external-switch BoundCluster in two. One helper each in `SonoffBase`.
 - `DONGLE-P` extends `DONGLE-E_R`; one shared `_isValidReading` and the same power listeners for the
   MINI-ZB1GP and the BASIC-ZB1GSP (the MINI rejects a real 65535 mW reading).
-- `lib/rejoinDetection.js`: the manufacturer-specific branch of `commandId` is computed and then ignored.
 
 Nice to have:
 - `markUnavailable` swallows a failing `setUnavailable` of a sibling; a frame arriving during that await skips
   the restore until the next frame.
-- `FrameMiddleware.listHandlers()` is unused; `RejoinManager.triggerRejoin(gapMs)` always logs `gap 0s`;
-  `SNZB-03` has an empty `catch {}`.
+- `FrameMiddleware.listHandlers()` is unused; `SNZB-03` has an empty `catch {}`.
 
 ## Small
 

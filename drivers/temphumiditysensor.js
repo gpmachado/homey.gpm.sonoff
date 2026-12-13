@@ -6,7 +6,7 @@ const SonoffCluster = require('../lib/SonoffCluster');
 const { writeAttributesVerbose } = require('../lib/zclDebug');
 const availability = require('../lib/availability');
 const { HEARTBEAT_MEDIUM_MS } = require('../lib/constants');
-const { bindPollControl } = require('../lib/pollControlHeartbeat');
+const { bindPollControl } = require('../lib/pollControl');
 
 /**
  * Shared base for the SNZB-02LD (temperature only) and SNZB-02WD

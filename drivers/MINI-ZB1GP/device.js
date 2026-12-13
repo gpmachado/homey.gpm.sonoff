@@ -2,11 +2,11 @@
 
 const SonoffBase = require('../sonoffbase');
 const SonoffCluster = require('../../lib/SonoffCluster');
+const { RELAY_SETTINGS, attributesForSettings, settingsFromAttributes } = require('../../lib/sonoffRelaySettings');
 const { CLUSTER } = require('zigbee-clusters');
 const { SonoffTimeServerBoundCluster } = require('../../lib/TimeCluster');
 const availability = require('../../lib/availability');
-const RejoinManager = require('../../lib/RejoinManager');
-const { installRejoinDetection } = require('../../lib/rejoinDetection');
+const { installRejoinDetection, triggerRejoin } = require('../../lib/rejoin');
 const { HEARTBEAT_FAST_MS } = require('../../lib/constants');
 
 const ENERGY_POLL_MS = 10 * 60 * 1000;
@@ -305,7 +305,7 @@ class SonoffMINIZB1GP extends SonoffBase {
       this.setSettings({ network_led: Boolean(value) }).catch(() => {});
     };
     this._onTurboMode ??= value => {
-      this.setSettings({ TurboMode: Number(value) === 20 }).catch(() => {});
+      this.setSettings({ TurboMode: RELAY_SETTINGS.TurboMode.fromDevice(value) }).catch(() => {});
     };
     this._onAcVoltage ??= value => {
       if (this._isValidReading(value)) this.setCapabilityValue('measure_voltage', value / 1000).catch(this.error);
@@ -338,12 +338,12 @@ class SonoffMINIZB1GP extends SonoffBase {
 
     this._onFaultCode ??= value => this._handleFaultCode(value);
 
-    cluster.removeListener('attr.network_led', this._onNetworkLed);
-    cluster.removeListener('attr.fault_code', this._onFaultCode);
-    cluster.on('attr.fault_code', this._onFaultCode);
-    cluster.on('attr.network_led', this._onNetworkLed);
-    cluster.removeListener('attr.TurboMode', this._onTurboMode);
-    cluster.on('attr.TurboMode', this._onTurboMode);
+    cluster.removeListener('attr.networkLed', this._onNetworkLed);
+    cluster.removeListener('attr.faultCode', this._onFaultCode);
+    cluster.on('attr.faultCode', this._onFaultCode);
+    cluster.on('attr.networkLed', this._onNetworkLed);
+    cluster.removeListener('attr.radioPower', this._onTurboMode);
+    cluster.on('attr.radioPower', this._onTurboMode);
     cluster.removeListener('attr.acCurrentVoltageValue', this._onAcVoltage);
     cluster.on('attr.acCurrentVoltageValue', this._onAcVoltage);
     cluster.removeListener('attr.acCurrentPowerValue', this._onAcPower);
@@ -371,13 +371,10 @@ class SonoffMINIZB1GP extends SonoffBase {
   // the 120 s energy poll. Doing it every 2 min doubled the requests sent to this device.
   async _readSettings() {
     await this.readAttribute(SonoffCluster, [
-      'network_led',
-      'TurboMode',
+      RELAY_SETTINGS.network_led.attribute,
+      RELAY_SETTINGS.TurboMode.attribute,
     ], (data) => {
-      if (!data) return;
-      const settings = {};
-      if (data.network_led !== undefined) settings.network_led = Boolean(data.network_led);
-      if (data.TurboMode !== undefined) settings.TurboMode = Number(data.TurboMode) === 20;
+      const settings = settingsFromAttributes(['network_led', 'TurboMode'], data);
       if (Object.keys(settings).length) this.setSettings(settings).catch(this.error);
     });
     await this._readElectricalMonitoring();
@@ -428,12 +425,12 @@ class SonoffMINIZB1GP extends SonoffBase {
           [
             'acCurrentVoltageValue', 'acCurrentPowerValue', 'acCurrentCurrentValue',
             'energyToday', 'energyMonth', 'totalEnergyConsumption',
-            'totalOutputEnergyConsumption', 'fault_code',
+            'totalOutputEnergyConsumption', 'faultCode',
           ],
           { manufacturerCode: 0x1286 }
         );
         this.log('[MINI-ZB1GP] SonoffCluster energy (mfr):', energy);
-        if (energy.fault_code !== undefined) this._handleFaultCode(energy.fault_code);
+        if (energy.faultCode !== undefined) this._handleFaultCode(energy.faultCode);
         if (energy.acCurrentVoltageValue !== undefined && this._isValidReading(energy.acCurrentVoltageValue)) {
           this.setCapabilityValue('measure_voltage', energy.acCurrentVoltageValue / 1000).catch(() => {});
         }
@@ -464,15 +461,7 @@ class SonoffMINIZB1GP extends SonoffBase {
   }
 
   async onSettings({ newSettings, changedKeys }) {
-    const toWrite = {};
-
-    if (changedKeys.includes('network_led')) {
-      toWrite.network_led = Boolean(newSettings.network_led);
-    }
-
-    if (changedKeys.includes('TurboMode')) {
-      toWrite.TurboMode = newSettings.TurboMode ? 20 : 9;
-    }
+    const toWrite = attributesForSettings(['network_led', 'TurboMode'], newSettings, changedKeys);
 
     if (Object.keys(toWrite).length > 0) {
       await this.writeAttributes(SonoffCluster, toWrite);
@@ -520,10 +509,10 @@ class SonoffMINIZB1GP extends SonoffBase {
     }
   }
 
-  // Called by the rejoin detection (lib/rejoinDetection.js).
+  // Called by the rejoin detection (lib/rejoin.js).
   _notifyRejoin() {
     this.log('[MINI-ZB1GP] Power-up signature (OnOff + 0xFC11 report): device rejoined');
-    RejoinManager.triggerRejoin(this);
+    triggerRejoin(this);
   }
 
   async _teardown() {
