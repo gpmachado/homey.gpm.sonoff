@@ -30,9 +30,10 @@ class SonoffBase extends ZigBeeDevice {
     if (ZCL_DEBUG) {
       this.enableDebug();
     }
-    // The node's address next to the device id of every log line: ties a Zigbee frame, a
-    // sniffer capture or a "binding_unavailable" to the device it came from.
-    this.log(`[Node] ieee=${this.getData()?.ieeeAddress ?? '-'} nwk=${this.node?.networkAddress ?? '-'}`);
+    // The node's IEEE address next to the device id of every log line: ties a Zigbee frame, a
+    // sniffer capture or a "binding_unavailable" to the device it came from. Only the node object
+    // has it: the device data holds just a token and the app gets no zb_* settings.
+    this.log(`[Node] ieee=${this.node?.ieeeAddress ?? '-'}`);
 
     if (options.noAttribCheck !== true) {
       if ('powerConfiguration' in zclNode.endpoints[1].clusters) {
