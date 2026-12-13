@@ -1,6 +1,5 @@
 'use strict';
 
-const { CLUSTER } = require('zigbee-clusters');
 const SonoffBase = require('../sonoffbase');
 const availability = require('../../lib/availability');
 const { HEARTBEAT_FAST_MS } = require('../../lib/constants');

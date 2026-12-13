@@ -167,7 +167,7 @@ class RelaySwitchBase extends SonoffBase {
         await this._availability?.uninstall().catch(() => {});
     }
 
-    async onSettings({ oldSettings, newSettings, changedKeys }) {
+    async onSettings({ newSettings, changedKeys }) {
         const writes = [];
         if (changedKeys.includes('power_on_behavior')) {
             writes.push(['power-on behavior', () => writeAttributesVerbose(this, this.zclNode.endpoints[1].clusters.onOff,

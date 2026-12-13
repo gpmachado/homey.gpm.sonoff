@@ -163,7 +163,7 @@ class SonoffBase extends ZigBeeDevice {
         this.log('Ask attribute', attr);
         value = await this.zclNode.endpoints[this._endpointId ?? 1].clusters[cluster].readAttributes(attr);
         this.log('Got attr', attr, value);
-      } catch (e) {
+      } catch {
         if (attempt < maxRetries) {
           const delay = baseDelay * Math.pow(2, attempt) * (0.5 + Math.random()); // jitter +/-50%
           this.log(`Retry read attr ${attr} in ${Math.round(delay / 1000)}s (attempt ${attempt + 1}/${maxRetries})`);
@@ -388,7 +388,7 @@ class SonoffBase extends ZigBeeDevice {
           const parsed = declaredType.fromBuffer(buf.slice(0, offset + size), offset, true);
           if (parsed && parsed.length === size) return parsed.result;
         }
-      } catch (err) {
+      } catch {
         // fall through to the generic decoding below
       }
     }

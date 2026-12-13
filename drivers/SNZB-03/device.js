@@ -15,7 +15,7 @@ class SonoffSNZB03 extends SonoffBase {
             if (zclNode.endpoints[1]?.clusters?.basic) {
                 zclNode.endpoints[1].bind('basic', new BasicSilentBoundCluster()); 
             }
-        } catch {}
+        } catch { /* best-effort: only silences binding_unavailable logs */ }
 
         // Fix upgrade from older versions that used alarm_contact
         if (this.hasCapability('alarm_contact') === true) {
@@ -46,7 +46,7 @@ class SonoffSNZB03 extends SonoffBase {
             zoneId: 1,
             sendEnrollOnInit: false,  // Defer to when device wakes up
             readInitialState: false,  // Defer to when device wakes up
-            onActivity: source => this._handleWakeActivity(source),
+            onActivity: () => this._handleWakeActivity(),
             onStatus: zoneStatus => this.zoneStatusChangeNotification(zoneStatus),
         });
         await this._iasZone.init(zclNode);
@@ -72,7 +72,7 @@ class SonoffSNZB03 extends SonoffBase {
         }
     }
 
-    _handleWakeActivity(source) {
+    _handleWakeActivity() {
         this._markSeen();
         this._retryEnrollAndRead().catch(err => {
             this.log('[IAS] Wake enrollment retry failed:', err.message);
