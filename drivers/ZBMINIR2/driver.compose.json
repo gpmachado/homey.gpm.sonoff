@@ -7,7 +7,10 @@
     "no": "ZBMINI-R2-bryter",
     "es": "Interruptor ZBMINI-R2",
     "it": "Interruttore ZBMINI-R2",
-    "de": "ZBMINI-R2 Schalter"
+    "de": "ZBMINI-R2 Schalter",
+    "fr": "Interrupteur ZBMINI-R2",
+    "da": "ZBMINI-R2 afbryder",
+    "pl": "Włącznik ZBMINI-R2"
   },
   "class": "socket",
   "capabilities": [
@@ -46,7 +49,10 @@
         "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt.",
         "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente.",
         "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente.",
-        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt."
+        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt.",
+        "fr": "Appuyez sur le bouton du dessus pendant environ 10 secondes jusqu'à ce que la LED verte clignote rapidement.",
+        "da": "Hold knappen på toppen inde i ca. 10 sekunder, til den grønne LED blinker hurtigt.",
+        "pl": "Przytrzymaj przycisk na górze przez około 10 sekund, aż zielona dioda zacznie szybko migać."
       }
     }
   },

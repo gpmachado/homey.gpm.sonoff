@@ -7,17 +7,41 @@
     "no": "Bevegelsessensor SNZB-03",
     "es": "Sensor de movimiento SNZB-03",
     "it": "Sensore di movimento SNZB-03",
-    "de": "Bewegungssensor SNZB-03"
+    "de": "Bewegungssensor SNZB-03",
+    "fr": "Détecteur de mouvement SNZB-03",
+    "da": "Bevægelsessensor SNZB-03",
+    "pl": "Czujnik ruchu SNZB-03"
   },
   "class": "sensor",
-  "capabilities": ["alarm_motion", "measure_battery"],
-  "energy": { "batteries": ["CR2450"] },
+  "capabilities": [
+    "alarm_motion",
+    "measure_battery"
+  ],
+  "energy": {
+    "batteries": [
+      "CR2450"
+    ]
+  },
   "icon": "{{driverAssetsPath}}/icon.svg",
   "zigbee": {
-    "manufacturerName": ["eWeLink"],
-    "productId": ["MS01"],
+    "manufacturerName": [
+      "eWeLink"
+    ],
+    "productId": [
+      "MS01"
+    ],
     "endpoints": {
-      "1": { "clusters": [0, 1, 1280], "bindings": [1, 1280] }
+      "1": {
+        "clusters": [
+          0,
+          1,
+          1280
+        ],
+        "bindings": [
+          1,
+          1280
+        ]
+      }
     },
     "learnmode": {
       "image": "{{driverAssetsPath}}/icon.svg",
@@ -28,9 +52,14 @@
         "no": "Trykk på tilbakestillingsknappen på undersiden med en nål i ca. 10 sekunder til den røde lysdioden blinker raskt.",
         "es": "Pulsa el botón de reinicio de la parte inferior con un alfiler durante aprox. 10 segundos hasta que el LED rojo parpadee rápidamente.",
         "it": "Premi il reset nella parte inferiore con un ago per circa 10 secondi fino a quando il LED rosso lampeggia rapidamente.",
-        "de": "Reset-Taste unten mit einer Nadel ca. 10 Sekunden drücken, bis die rote LED schnell blinkt."
+        "de": "Reset-Taste unten mit einer Nadel ca. 10 Sekunden drücken, bis die rote LED schnell blinkt.",
+        "fr": "Appuyez sur reset en dessous avec une épingle environ 10 secondes jusqu'à ce que la LED rouge clignote rapidement.",
+        "da": "Tryk på reset i bunden med en nål i ca. 10 sekunder, til den røde LED blinker hurtigt.",
+        "pl": "Wciśnij szpilką reset na spodzie na około 10 sekund, aż czerwona dioda zacznie szybko migać."
       }
     }
   },
-  "$extends": ["zigbee-local"]
+  "$extends": [
+    "zigbee-local"
+  ]
 }

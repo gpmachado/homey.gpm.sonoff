@@ -9,7 +9,10 @@
         "no": "Vernet løste ut",
         "de": "Schutz ausgelöst",
         "es": "Protección disparada",
-        "it": "Protezione intervenuta"
+        "it": "Protezione intervenuta",
+        "fr": "Protection déclenchée",
+        "da": "Beskyttelse udløst",
+        "pl": "Zadziałało zabezpieczenie"
       },
       "hint": {
         "en": "The relay opened because a limit was crossed. The device does not say which one: the app compares the readings of the trip with the limits enabled in the settings.",
@@ -18,7 +21,10 @@
         "no": "Reléet åpnet fordi en grenseverdi ble passert. Enheten sier ikke hvilken: appen sammenligner målingene ved utløsningen med grenseverdiene som er aktivert i innstillingene.",
         "de": "Das Relais hat geöffnet, weil ein Limit überschritten wurde. Das Gerät sagt nicht welches: die App vergleicht die Messwerte beim Auslösen mit den aktivierten Limits.",
         "es": "El relé se abrió porque se superó un límite. El dispositivo no indica cuál: la app compara las lecturas del disparo con los límites activados en los ajustes.",
-        "it": "Il relè si è aperto perché è stato superato un limite. Il dispositivo non dice quale: l'app confronta le letture dell'intervento con i limiti attivi nelle impostazioni."
+        "it": "Il relè si è aperto perché è stato superato un limite. Il dispositivo non dice quale: l'app confronta le letture dell'intervento con i limiti attivi nelle impostazioni.",
+        "fr": "Le relais s'est ouvert parce qu'une limite a été franchie. L'appareil ne dit pas laquelle : l'app compare les mesures du déclenchement aux limites activées dans les réglages.",
+        "da": "Relæet åbnede, fordi en grænse blev overskredet. Enheden oplyser ikke hvilken: appen sammenligner målingerne ved udløsningen med de grænser, der er slået til i indstillingerne.",
+        "pl": "Przekaźnik się otworzył, bo przekroczono limit. Urządzenie nie podaje który: aplikacja porównuje odczyty z chwili zadziałania z limitami włączonymi w ustawieniach."
       },
       "tokens": [
         {
@@ -31,7 +37,10 @@
             "no": "Strøm ved utløsning (A)",
             "de": "Strom bei Auslösung (A)",
             "es": "Corriente al disparar (A)",
-            "it": "Corrente all'intervento (A)"
+            "it": "Corrente all'intervento (A)",
+            "fr": "Courant au déclenchement (A)",
+            "da": "Strøm ved udløsning (A)",
+            "pl": "Prąd przy zadziałaniu (A)"
           },
           "example": 16.2
         },
@@ -45,7 +54,10 @@
             "no": "Spenning ved utløsning (V)",
             "de": "Spannung bei Auslösung (V)",
             "es": "Tensión al disparar (V)",
-            "it": "Tensione all'intervento (V)"
+            "it": "Tensione all'intervento (V)",
+            "fr": "Tension au déclenchement (V)",
+            "da": "Spænding ved udløsning (V)",
+            "pl": "Napięcie przy zadziałaniu (V)"
           },
           "example": 231
         },
@@ -59,7 +71,10 @@
             "no": "Effekt ved utløsning (W)",
             "de": "Leistung bei Auslösung (W)",
             "es": "Potencia al disparar (W)",
-            "it": "Potenza all'intervento (W)"
+            "it": "Potenza all'intervento (W)",
+            "fr": "Puissance au déclenchement (W)",
+            "da": "Effekt ved udløsning (W)",
+            "pl": "Moc przy zadziałaniu (W)"
           },
           "example": 3800
         }
@@ -71,7 +86,10 @@
         "no": "Vernet løste ut av [[limit]]",
         "de": "Schutz ausgelöst durch [[limit]]",
         "es": "Protección disparada por [[limit]]",
-        "it": "Protezione intervenuta per [[limit]]"
+        "it": "Protezione intervenuta per [[limit]]",
+        "fr": "Protection déclenchée par [[limit]]",
+        "da": "Beskyttelse udløst af [[limit]]",
+        "pl": "Zabezpieczenie zadziałało przez [[limit]]"
       },
       "args": [
         {
@@ -87,7 +105,10 @@
                 "no": "en grenseverdi",
                 "de": "beliebiges Limit",
                 "es": "cualquier límite",
-                "it": "qualsiasi limite"
+                "it": "qualsiasi limite",
+                "fr": "n'importe quelle limite",
+                "da": "en vilkårlig grænse",
+                "pl": "dowolny limit"
               }
             },
             {
@@ -99,7 +120,10 @@
                 "no": "strøm",
                 "de": "Strom",
                 "es": "corriente",
-                "it": "corrente"
+                "it": "corrente",
+                "fr": "courant",
+                "da": "strøm",
+                "pl": "prąd"
               }
             },
             {
@@ -111,7 +135,10 @@
                 "no": "spenning",
                 "de": "Spannung",
                 "es": "tensión",
-                "it": "tensione"
+                "it": "tensione",
+                "fr": "tension",
+                "da": "spænding",
+                "pl": "napięcie"
               }
             },
             {
@@ -123,7 +150,10 @@
                 "no": "effekt",
                 "de": "Leistung",
                 "es": "potencia",
-                "it": "potenza"
+                "it": "potenza",
+                "fr": "puissance",
+                "da": "effekt",
+                "pl": "moc"
               }
             }
           ]

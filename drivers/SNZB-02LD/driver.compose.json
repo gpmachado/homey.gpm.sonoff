@@ -7,17 +7,45 @@
     "no": "Termometer SNZB-02LD",
     "es": "Termómetro SNZB-02LD",
     "it": "Termometro SNZB-02LD",
-    "de": "Thermometer SNZB-02LD"
+    "de": "Thermometer SNZB-02LD",
+    "fr": "Thermomètre SNZB-02LD",
+    "da": "Termometer SNZB-02LD",
+    "pl": "Termometr SNZB-02LD"
   },
   "class": "sensor",
-  "capabilities": ["measure_temperature", "measure_battery"],
-  "energy": { "batteries": ["CR2450"] },
+  "capabilities": [
+    "measure_temperature",
+    "measure_battery"
+  ],
+  "energy": {
+    "batteries": [
+      "CR2450"
+    ]
+  },
   "icon": "{{driverAssetsPath}}/icon.svg",
   "zigbee": {
-    "manufacturerName": ["SONOFF"],
-    "productId": ["SNZB-02LD"],
+    "manufacturerName": [
+      "SONOFF"
+    ],
+    "productId": [
+      "SNZB-02LD"
+    ],
     "endpoints": {
-      "1": { "clusters": [0, 1, 32, 1026, 64529], "bindings": [0, 1, 32, 1026] }
+      "1": {
+        "clusters": [
+          0,
+          1,
+          32,
+          1026,
+          64529
+        ],
+        "bindings": [
+          0,
+          1,
+          32,
+          1026
+        ]
+      }
     },
     "learnmode": {
       "instruction": {
@@ -27,9 +55,14 @@
         "no": "Trykk på knappen på siden i ca. 10 sekunder til den røde lysdioden blinker raskt.",
         "es": "Pulsa el botón lateral durante aprox. 10 segundos hasta que el LED rojo parpadee rápidamente.",
         "it": "Premi il pulsante laterale per circa 10 secondi fino a quando il LED rosso lampeggia rapidamente.",
-        "de": "Seitliche Taste ca. 10 Sekunden drücken, bis die rote LED schnell blinkt."
+        "de": "Seitliche Taste ca. 10 Sekunden drücken, bis die rote LED schnell blinkt.",
+        "fr": "Appuyez sur le bouton latéral environ 10 secondes jusqu'à ce que la LED rouge clignote rapidement.",
+        "da": "Hold knappen på siden inde i ca. 10 sekunder, til den røde LED blinker hurtigt.",
+        "pl": "Przytrzymaj przycisk z boku przez około 10 sekund, aż czerwona dioda zacznie szybko migać."
       }
     }
   },
-  "$extends": ["zigbee-local"]
+  "$extends": [
+    "zigbee-local"
+  ]
 }

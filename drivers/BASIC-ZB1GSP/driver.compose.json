@@ -7,7 +7,10 @@
     "no": "Sonoff Basic DIN-skinnebryter ZB1GSP (med effektmåling)",
     "es": "Interruptor Sonoff Basic DIN Rail ZB1GSP (con medición de energía)",
     "it": "Interruttore Sonoff Basic DIN Rail ZB1GSP (con misurazione di potenza)",
-    "de": "Sonoff Basic DIN Rail Schalter ZB1GSP (mit Leistungsmessung)"
+    "de": "Sonoff Basic DIN Rail Schalter ZB1GSP (mit Leistungsmessung)",
+    "fr": "Interrupteur rail DIN Sonoff Basic ZB1GSP (avec mesure de puissance)",
+    "da": "Sonoff Basic DIN-skinne-afbryder ZB1GSP (med effektmåling)",
+    "pl": "Włącznik na szynę DIN Sonoff Basic ZB1GSP (z pomiarem mocy)"
   },
   "class": "socket",
   "capabilities": [
@@ -29,7 +32,10 @@
         "no": "Energi i dag",
         "de": "Energie heute",
         "es": "Energía hoy",
-        "it": "Energia oggi"
+        "it": "Energia oggi",
+        "fr": "Énergie aujourd'hui",
+        "da": "Energi i dag",
+        "pl": "Energia dzisiaj"
       }
     },
     "meter_power.month": {
@@ -40,7 +46,10 @@
         "no": "Energi denne måneden",
         "de": "Energie diesen Monat",
         "es": "Energía este mes",
-        "it": "Energia questo mese"
+        "it": "Energia questo mese",
+        "fr": "Énergie ce mois-ci",
+        "da": "Energi denne måned",
+        "pl": "Energia w tym miesiącu"
       }
     },
     "alarm_generic": {
@@ -51,7 +60,10 @@
         "no": "Overbelastningsvern",
         "de": "Überlastschutz",
         "es": "Protección contra sobrecarga",
-        "it": "Protezione da sovraccarico"
+        "it": "Protezione da sovraccarico",
+        "fr": "Protection contre les surcharges",
+        "da": "Overbelastningsbeskyttelse",
+        "pl": "Ochrona przed przeciążeniem"
       }
     }
   },
@@ -90,7 +102,10 @@
         "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt.",
         "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente.",
         "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente.",
-        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt."
+        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt.",
+        "fr": "Appuyez sur le bouton du dessus pendant environ 10 secondes jusqu'à ce que la LED verte clignote rapidement.",
+        "da": "Hold knappen på toppen inde i ca. 10 sekunder, til den grønne LED blinker hurtigt.",
+        "pl": "Przytrzymaj przycisk na górze przez około 10 sekund, aż zielona dioda zacznie szybko migać."
       }
     }
   },
@@ -105,7 +120,10 @@
         "no": "Nettverks-LED",
         "de": "Netzwerk-LED",
         "es": "LED indicador de red",
-        "it": "LED indicatore di rete"
+        "it": "LED indicatore di rete",
+        "fr": "LED d'état réseau",
+        "da": "LED for netværksindikator",
+        "pl": "Dioda wskaźnika sieci"
       },
       "value": true,
       "hint": {
@@ -115,7 +133,10 @@
         "no": "Slå den blå lysdioden for nettverksstatus av eller på.",
         "de": "Schaltet die blaue Netzwerkstatus-LED ein oder aus.",
         "es": "Enciende o apaga el LED azul de estado de red.",
-        "it": "Accende o spegne il LED blu di stato della rete."
+        "it": "Accende o spegne il LED blu di stato della rete.",
+        "fr": "Allume ou éteint la LED bleue d'état réseau.",
+        "da": "Tænd eller sluk den blå LED for netværksstatus.",
+        "pl": "Włącza lub wyłącza niebieską diodę stanu sieci."
       }
     },
     {
@@ -128,7 +149,10 @@
         "no": "Oppførsel ved påslag",
         "de": "Einschaltverhalten",
         "es": "Comportamiento al encender",
-        "it": "Comportamento all'accensione"
+        "it": "Comportamento all'accensione",
+        "fr": "Comportement à la mise sous tension",
+        "da": "Adfærd ved opstart",
+        "pl": "Zachowanie po włączeniu zasilania"
       },
       "value": "off",
       "values": [
@@ -141,7 +165,10 @@
             "no": "Av",
             "de": "Aus",
             "es": "Apagado",
-            "it": "Spento"
+            "it": "Spento",
+            "fr": "Éteint",
+            "da": "Fra",
+            "pl": "Wyłączone"
           }
         },
         {
@@ -153,7 +180,10 @@
             "no": "På",
             "de": "Ein",
             "es": "Encendido",
-            "it": "Acceso"
+            "it": "Acceso",
+            "fr": "Allumé",
+            "da": "Til",
+            "pl": "Włączone"
           }
         },
         {
@@ -165,7 +195,10 @@
             "no": "Siste tilstand",
             "de": "Letzter Zustand",
             "es": "Último estado",
-            "it": "Ultimo stato"
+            "it": "Ultimo stato",
+            "fr": "Dernier état",
+            "da": "Seneste tilstand",
+            "pl": "Ostatni stan"
           }
         }
       ]
@@ -179,7 +212,10 @@
         "no": "Inching",
         "de": "Inching",
         "es": "Inching",
-        "it": "Inching"
+        "it": "Inching",
+        "fr": "Inching",
+        "da": "Inching",
+        "pl": "Inching"
       },
       "children": [
         {
@@ -192,7 +228,10 @@
             "no": "Aktiver",
             "de": "Aktivieren",
             "es": "Activar",
-            "it": "Abilita"
+            "it": "Abilita",
+            "fr": "Activer",
+            "da": "Aktivér",
+            "pl": "Włącz"
           },
           "hint": {
             "en": "Automatically turn off/on after a specified time",
@@ -201,7 +240,10 @@
             "no": "Slå av/på automatisk etter en angitt tid",
             "de": "Nach einer festgelegten Zeit automatisch aus-/einschalten",
             "es": "Apagar/encender automáticamente tras un tiempo definido",
-            "it": "Spegne/accende automaticamente dopo un tempo stabilito"
+            "it": "Spegne/accende automaticamente dopo un tempo stabilito",
+            "fr": "Éteindre/allumer automatiquement après un délai défini",
+            "da": "Sluk/tænd automatisk efter en angivet tid",
+            "pl": "Automatycznie wyłącz/włącz po określonym czasie"
           },
           "value": false
         },
@@ -215,7 +257,10 @@
             "no": "Handling",
             "de": "Aktion",
             "es": "Acción",
-            "it": "Azione"
+            "it": "Azione",
+            "fr": "Action",
+            "da": "Handling",
+            "pl": "Akcja"
           },
           "hint": {
             "en": "Turn off after turning on, or turn on after turning off",
@@ -224,7 +269,10 @@
             "no": "Slå av etter påslag, eller slå på etter avslag",
             "de": "Nach dem Einschalten ausschalten oder nach dem Ausschalten einschalten",
             "es": "Apagar después de encender, o encender después de apagar",
-            "it": "Spegne dopo l'accensione, oppure accende dopo lo spegnimento"
+            "it": "Spegne dopo l'accensione, oppure accende dopo lo spegnimento",
+            "fr": "Éteindre après l'allumage, ou allumer après l'extinction",
+            "da": "Sluk efter at have tændt, eller tænd efter at have slukket",
+            "pl": "Wyłącz po włączeniu albo włącz po wyłączeniu"
           },
           "value": "off",
           "values": [
@@ -237,7 +285,10 @@
                 "no": "Av etter på",
                 "de": "Nach Ein ausschalten",
                 "es": "Apagar tras encender",
-                "it": "Spegni dopo l'accensione"
+                "it": "Spegni dopo l'accensione",
+                "fr": "Éteindre après allumage",
+                "da": "Sluk efter tænd",
+                "pl": "Wyłącz po włączeniu"
               }
             },
             {
@@ -249,7 +300,10 @@
                 "no": "På etter av",
                 "de": "Nach Aus einschalten",
                 "es": "Encender tras apagar",
-                "it": "Accendi dopo lo spegnimento"
+                "it": "Accendi dopo lo spegnimento",
+                "fr": "Allumer après extinction",
+                "da": "Tænd efter sluk",
+                "pl": "Włącz po wyłączeniu"
               }
             }
           ]
@@ -264,7 +318,10 @@
             "no": "Tid (sekunder)",
             "de": "Zeit (Sekunden)",
             "es": "Tiempo (segundos)",
-            "it": "Tempo (secondi)"
+            "it": "Tempo (secondi)",
+            "fr": "Durée (secondes)",
+            "da": "Tid (sekunder)",
+            "pl": "Czas (sekundy)"
           },
           "hint": {
             "en": "Time before automatic action (0.5 - 3599.5 seconds)",
@@ -273,7 +330,10 @@
             "no": "Tid før automatisk handling (0,5 - 3599,5 sekunder)",
             "de": "Zeit bis zur automatischen Aktion (0,5 - 3599,5 Sekunden)",
             "es": "Tiempo antes de la acción automática (0,5 - 3599,5 segundos)",
-            "it": "Tempo prima dell'azione automatica (0,5 - 3599,5 secondi)"
+            "it": "Tempo prima dell'azione automatica (0,5 - 3599,5 secondi)",
+            "fr": "Délai avant l'action automatique (0,5 - 3599,5 secondes)",
+            "da": "Tid før automatisk handling (0,5 - 3599,5 sekunder)",
+            "pl": "Czas do automatycznej akcji (0,5 - 3599,5 sekundy)"
           },
           "value": 1,
           "min": 0.5,
@@ -291,7 +351,10 @@
         "no": "Overbelastningsvern",
         "de": "Überlastschutz",
         "es": "Protección contra sobrecarga",
-        "it": "Protezione da sovraccarico"
+        "it": "Protezione da sovraccarico",
+        "fr": "Protection contre les surcharges",
+        "da": "Overbelastningsbeskyttelse",
+        "pl": "Ochrona przed przeciążeniem"
       },
       "children": [
         {
@@ -304,7 +367,10 @@
             "no": "Aktiver overstrømsvern",
             "de": "Überstromschutz aktivieren",
             "es": "Activar protección contra sobrecorriente",
-            "it": "Abilita protezione da sovracorrente"
+            "it": "Abilita protezione da sovracorrente",
+            "fr": "Activer la protection contre les surintensités",
+            "da": "Aktivér overstrømsbeskyttelse",
+            "pl": "Włącz ochronę nadprądową"
           },
           "value": false
         },
@@ -318,7 +384,10 @@
             "no": "Maks. strøm (A)",
             "de": "Max. Strom (A)",
             "es": "Corriente máx. (A)",
-            "it": "Corrente max (A)"
+            "it": "Corrente max (A)",
+            "fr": "Courant max. (A)",
+            "da": "Maks. strøm (A)",
+            "pl": "Maks. prąd (A)"
           },
           "value": 32,
           "min": 0.1,
@@ -331,7 +400,10 @@
             "no": "Enheten kobler ut utgangen når en grenseverdi overskrides.",
             "de": "Das Gerät schaltet den Ausgang ab, wenn ein Grenzwert überschritten wird.",
             "es": "El dispositivo corta la salida cuando se supera un límite.",
-            "it": "Il dispositivo interrompe l'uscita quando un limite viene superato."
+            "it": "Il dispositivo interrompe l'uscita quando un limite viene superato.",
+            "fr": "L'appareil coupe la sortie quand une limite est dépassée.",
+            "da": "Enheden afbryder udgangen, når en grænse overskrides.",
+            "pl": "Urządzenie odcina wyjście po przekroczeniu limitu."
           }
         },
         {
@@ -344,7 +416,10 @@
             "no": "Aktiver overspenningsvern",
             "de": "Überspannungsschutz aktivieren",
             "es": "Activar protección contra sobretensión",
-            "it": "Abilita protezione da sovratensione"
+            "it": "Abilita protezione da sovratensione",
+            "fr": "Activer la protection contre les surtensions",
+            "da": "Aktivér overspændingsbeskyttelse",
+            "pl": "Włącz ochronę przed przepięciem"
           },
           "value": false
         },
@@ -358,7 +433,10 @@
             "no": "Maks. spenning (V)",
             "de": "Max. Spannung (V)",
             "es": "Tensión máx. (V)",
-            "it": "Tensione max (V)"
+            "it": "Tensione max (V)",
+            "fr": "Tension max. (V)",
+            "da": "Maks. spænding (V)",
+            "pl": "Maks. napięcie (V)"
           },
           "value": 277,
           "min": 85,
@@ -375,7 +453,10 @@
             "no": "Aktiver overeffektvern",
             "de": "Überlastleistungsschutz aktivieren",
             "es": "Activar protección contra sobrepotencia",
-            "it": "Abilita protezione da sovrapotenza"
+            "it": "Abilita protezione da sovrapotenza",
+            "fr": "Activer la protection contre la surpuissance",
+            "da": "Aktivér beskyttelse mod for høj effekt",
+            "pl": "Włącz ochronę przed nadmierną mocą"
           },
           "value": false
         },
@@ -389,7 +470,10 @@
             "no": "Maks. effekt (W)",
             "de": "Max. Leistung (W)",
             "es": "Potencia máx. (W)",
-            "it": "Potenza max (W)"
+            "it": "Potenza max (W)",
+            "fr": "Puissance max. (W)",
+            "da": "Maks. effekt (W)",
+            "pl": "Maks. moc (W)"
           },
           "value": 7680,
           "min": 10,
@@ -406,7 +490,10 @@
             "no": "Aktiver minimumsstrøm",
             "de": "Mindeststrom aktivieren",
             "es": "Activar corriente mínima",
-            "it": "Abilita corrente minima"
+            "it": "Abilita corrente minima",
+            "fr": "Activer le courant minimum",
+            "da": "Aktivér minimumsstrøm",
+            "pl": "Włącz prąd minimalny"
           },
           "value": false
         },
@@ -420,7 +507,10 @@
             "no": "Min. strøm (A)",
             "de": "Min. Strom (A)",
             "es": "Corriente mín. (A)",
-            "it": "Corrente min (A)"
+            "it": "Corrente min (A)",
+            "fr": "Courant min. (A)",
+            "da": "Min. strøm (A)",
+            "pl": "Min. prąd (A)"
           },
           "value": 0.1,
           "min": 0.1,
@@ -433,7 +523,10 @@
             "no": "Enheten kobler ut utgangen når målingen faller under minimumsverdien.",
             "de": "Das Gerät schaltet den Ausgang ab, wenn der Messwert unter das Minimum fällt.",
             "es": "El dispositivo corta la salida cuando la lectura cae por debajo del mínimo.",
-            "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo."
+            "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo.",
+            "fr": "L'appareil coupe la sortie quand la mesure passe sous le minimum.",
+            "da": "Enheden afbryder udgangen, når målingen falder under minimum.",
+            "pl": "Urządzenie odcina wyjście, gdy odczyt spadnie poniżej minimum."
           }
         },
         {
@@ -446,7 +539,10 @@
             "no": "Aktiver minimumsspenning",
             "de": "Mindestspannung aktivieren",
             "es": "Activar tensión mínima",
-            "it": "Abilita tensione minima"
+            "it": "Abilita tensione minima",
+            "fr": "Activer la tension minimum",
+            "da": "Aktivér minimumsspænding",
+            "pl": "Włącz napięcie minimalne"
           },
           "value": false
         },
@@ -460,7 +556,10 @@
             "no": "Min. spenning (V)",
             "de": "Min. Spannung (V)",
             "es": "Tensión mín. (V)",
-            "it": "Tensione min (V)"
+            "it": "Tensione min (V)",
+            "fr": "Tension min. (V)",
+            "da": "Min. spænding (V)",
+            "pl": "Min. napięcie (V)"
           },
           "value": 165,
           "min": 165,
@@ -473,7 +572,10 @@
             "no": "Enheten kobler ut utgangen når målingen faller under minimumsverdien.",
             "de": "Das Gerät schaltet den Ausgang ab, wenn der Messwert unter das Minimum fällt.",
             "es": "El dispositivo corta la salida cuando la lectura cae por debajo del mínimo.",
-            "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo."
+            "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo.",
+            "fr": "L'appareil coupe la sortie quand la mesure passe sous le minimum.",
+            "da": "Enheden afbryder udgangen, når målingen falder under minimum.",
+            "pl": "Urządzenie odcina wyjście, gdy odczyt spadnie poniżej minimum."
           }
         }
       ]

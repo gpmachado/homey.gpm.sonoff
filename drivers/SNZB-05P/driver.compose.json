@@ -7,7 +7,10 @@
     "no": "Vannlekkasjesensor SNZB-05P",
     "es": "Sensor de fugas de agua SNZB-05P",
     "it": "Sensore di perdite d'acqua SNZB-05P",
-    "de": "Wasserleck-Sensor SNZB-05P"
+    "de": "Wasserleck-Sensor SNZB-05P",
+    "fr": "Détecteur de fuite d'eau SNZB-05P",
+    "da": "Vandlækagesensor SNZB-05P",
+    "pl": "Czujnik zalania SNZB-05P"
   },
   "class": "sensor",
   "capabilities": [
@@ -46,7 +49,10 @@
         "no": "Trykk på knappen inne i enheten i ca. 10 sekunder til den røde lysdioden begynner å blinke.",
         "es": "Pulsa el botón dentro del dispositivo durante aprox. 10 segundos hasta que el LED rojo empiece a parpadear.",
         "it": "Premi il pulsante all'interno del dispositivo per circa 10 secondi fino a quando il LED rosso inizia a lampeggiare.",
-        "de": "Drücke die Taste im Gerät ca. 10 Sekunden, bis die rote LED zu blinken beginnt."
+        "de": "Drücke die Taste im Gerät ca. 10 Sekunden, bis die rote LED zu blinken beginnt.",
+        "fr": "Appuyez sur le bouton à l'intérieur de l'appareil environ 10 secondes jusqu'à ce que la LED rouge clignote.",
+        "da": "Hold knappen inde i enheden inde i ca. 10 sekunder, til den røde LED begynder at blinke.",
+        "pl": "Przytrzymaj przycisk wewnątrz urządzenia przez około 10 sekund, aż czerwona dioda zacznie migać."
       }
     }
   },

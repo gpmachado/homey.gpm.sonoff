@@ -7,7 +7,10 @@
     "no": "Angi bryterstatus (kun grensesnitt)",
     "de": "Schalterstatus setzen (nur Anzeige)",
     "es": "Establecer estado del interruptor (solo interfaz)",
-    "it": "Imposta stato dell'interruttore (solo interfaccia)"
+    "it": "Imposta stato dell'interruttore (solo interfaccia)",
+    "fr": "Définir l'état de l'interrupteur (interface uniquement)",
+    "da": "Indstil afbryderens status (kun visning)",
+    "pl": "Ustaw stan włącznika (tylko interfejs)"
   },
   "titleFormatted": {
     "en": "Set to [[status]]",
@@ -16,7 +19,10 @@
     "no": "Sett til [[status]]",
     "de": "Auf [[status]] setzen",
     "es": "Establecer en [[status]]",
-    "it": "Imposta su [[status]]"
+    "it": "Imposta su [[status]]",
+    "fr": "Mettre sur [[status]]",
+    "da": "Sæt til [[status]]",
+    "pl": "Ustaw na [[status]]"
   },
   "hint": {
     "en": "Updates the switch's on/off status in the Homey app without actually physically toggling the relay via Zigbee.",
@@ -25,7 +31,10 @@
     "no": "Oppdaterer bryterens av/på-status i Homey-appen uten å faktisk slå om reléet via Zigbee.",
     "de": "Aktualisiert den Ein/Aus-Status des Schalters in der Homey-App, ohne das Relais über Zigbee tatsächlich zu schalten.",
     "es": "Actualiza el estado encendido/apagado del interruptor en la app Homey sin conmutar físicamente el relé por Zigbee.",
-    "it": "Aggiorna lo stato acceso/spento dell'interruttore nell'app Homey senza commutare fisicamente il relè tramite Zigbee."
+    "it": "Aggiorna lo stato acceso/spento dell'interruttore nell'app Homey senza commutare fisicamente il relè tramite Zigbee.",
+    "fr": "Met à jour l'état marche/arrêt de l'interrupteur dans l'app Homey sans basculer réellement le relais via Zigbee.",
+    "da": "Opdaterer afbryderens tænd/sluk-status i Homey-appen uden faktisk at skifte relæet via Zigbee.",
+    "pl": "Aktualizuje stan wł./wył. włącznika w aplikacji Homey bez faktycznego przełączania przekaźnika przez Zigbee."
   },
   "args": [
     {
@@ -46,7 +55,10 @@
             "no": "På",
             "de": "Ein",
             "es": "Encendido",
-            "it": "Acceso"
+            "it": "Acceso",
+            "fr": "Allumé",
+            "da": "Til",
+            "pl": "Włączone"
           }
         },
         {
@@ -58,7 +70,10 @@
             "no": "Av",
             "de": "Aus",
             "es": "Apagado",
-            "it": "Spento"
+            "it": "Spento",
+            "fr": "Éteint",
+            "da": "Fra",
+            "pl": "Wyłączone"
           }
         },
         {
@@ -70,7 +85,10 @@
             "no": "Veksle",
             "de": "Umschalten",
             "es": "Alternar",
-            "it": "Alterna"
+            "it": "Alterna",
+            "fr": "Basculer",
+            "da": "Skift",
+            "pl": "Przełącz"
           }
         }
       ]

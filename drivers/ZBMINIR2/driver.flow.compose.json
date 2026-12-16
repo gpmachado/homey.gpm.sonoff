@@ -13,7 +13,10 @@
         "no": "Enkeltklikk",
         "de": "Einzelklick",
         "es": "Pulsación única",
-        "it": "Pressione singola"
+        "it": "Pressione singola",
+        "fr": "Clic simple",
+        "da": "Enkelt klik",
+        "pl": "Pojedyncze kliknięcie"
       },
       "hint": {
         "en": "This trigger fires when the physical switch is pressed and the 'Detach Relay' setting is enabled.",
@@ -22,7 +25,10 @@
         "no": "Denne utløseren aktiveres når den fysiske bryteren trykkes og innstillingen 'Frakoble relé' er aktivert.",
         "de": "Dieser Auslöser wird aktiviert, wenn der physische Schalter gedrückt wird und die Einstellung 'Relais trennen' aktiviert ist.",
         "es": "Este disparador se activa cuando se pulsa el interruptor físico y la opción 'Separar relé' está activada.",
-        "it": "Questo trigger si attiva quando l'interruttore fisico viene premuto e l'impostazione 'Scollega relè' è abilitata."
+        "it": "Questo trigger si attiva quando l'interruttore fisico viene premuto e l'impostazione 'Scollega relè' è abilitata.",
+        "fr": "Ce déclencheur s'active quand l'interrupteur physique est actionné et que le réglage 'Détacher le relais' est activé.",
+        "da": "Denne udløser aktiveres, når den fysiske kontakt trykkes, og indstillingen 'Frakobl relæ' er slået til.",
+        "pl": "Ten wyzwalacz uruchamia się, gdy naciśnięto fizyczny włącznik i włączone jest ustawienie 'Odłącz przekaźnik'."
       }
     }
   ]

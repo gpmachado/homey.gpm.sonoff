@@ -7,7 +7,10 @@
     "no": "MINI-ZBD potensialfri kontakt",
     "es": "Contacto seco MINI-ZBD",
     "it": "Contatto secco MINI-ZBD",
-    "de": "MINI-ZBD Trockenkontakt"
+    "de": "MINI-ZBD Trockenkontakt",
+    "fr": "Contact sec MINI-ZBD",
+    "da": "MINI-ZBD potentialfri kontakt",
+    "pl": "Styk bezpotencjałowy MINI-ZBD"
   },
   "class": "socket",
   "capabilities": [
@@ -46,7 +49,10 @@
         "no": "Enheten har ingen fysisk knapp. Slå den tilkoblede eksterne bryteren av/på 10 ganger på rad for å gå inn i paringsmodus.",
         "es": "Este dispositivo no tiene botón físico. Alterna el interruptor externo conectado 10 veces seguidas para entrar en modo de emparejamiento.",
         "it": "Questo dispositivo non ha un pulsante fisico. Alterna l'interruttore esterno collegato 10 volte di seguito per entrare in modalità di associazione.",
-        "de": "Dieses Gerät hat keine physische Taste. Schalte den angeschlossenen externen Schalter 10 Mal hintereinander um, um den Kopplungsmodus zu starten."
+        "de": "Dieses Gerät hat keine physische Taste. Schalte den angeschlossenen externen Schalter 10 Mal hintereinander um, um den Kopplungsmodus zu starten.",
+        "fr": "Cet appareil n'a pas de bouton physique. Basculez l'interrupteur externe raccordé 10 fois de suite pour passer en mode appairage.",
+        "da": "Enheden har ingen fysisk knap. Skift den tilsluttede eksterne kontakt til/fra 10 gange i træk for at gå i parringstilstand.",
+        "pl": "To urządzenie nie ma fizycznego przycisku. Przełącz podłączony zewnętrzny włącznik 10 razy z rzędu, aby wejść w tryb parowania."
       }
     }
   },

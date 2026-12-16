@@ -7,7 +7,10 @@
     "no": "Sonoff energimåler ZB1GP",
     "es": "Medidor de Energía Sonoff ZB1GP",
     "it": "Misuratore di Energia Sonoff ZB1GP",
-    "de": "Sonoff Energiezähler ZB1GP"
+    "de": "Sonoff Energiezähler ZB1GP",
+    "fr": "Compteur d'énergie Sonoff ZB1GP",
+    "da": "Sonoff energimåler ZB1GP",
+    "pl": "Licznik energii Sonoff ZB1GP"
   },
   "class": "sensor",
   "capabilities": [
@@ -30,7 +33,10 @@
         "no": "Energi i dag",
         "de": "Energie heute",
         "es": "Energía hoy",
-        "it": "Energia oggi"
+        "it": "Energia oggi",
+        "fr": "Énergie aujourd'hui",
+        "da": "Energi i dag",
+        "pl": "Energia dzisiaj"
       }
     },
     "meter_power.month": {
@@ -41,7 +47,10 @@
         "no": "Energi denne måneden",
         "de": "Energie diesen Monat",
         "es": "Energía este mes",
-        "it": "Energia questo mese"
+        "it": "Energia questo mese",
+        "fr": "Énergie ce mois-ci",
+        "da": "Energi denne måned",
+        "pl": "Energia w tym miesiącu"
       }
     },
     "meter_power.exported": {
@@ -52,7 +61,10 @@
         "no": "Eksportert energi",
         "de": "Exportierte Energie",
         "es": "Energía exportada",
-        "it": "Energia esportata"
+        "it": "Energia esportata",
+        "fr": "Énergie injectée",
+        "da": "Eksporteret energi",
+        "pl": "Energia oddana"
       }
     },
     "button.reset_consumption": {
@@ -64,7 +76,10 @@
         "no": "Tilbakestill akkumulert forbruk",
         "de": "Akkumulierten Verbrauch zurücksetzen",
         "es": "Restablecer consumo acumulado",
-        "it": "Reimposta il consumo accumulato"
+        "it": "Reimposta il consumo accumulato",
+        "fr": "Remettre à zéro la consommation cumulée",
+        "da": "Nulstil akkumuleret forbrug",
+        "pl": "Zeruj zgromadzone zużycie"
       },
       "desc": {
         "en": "Resets the device's total energy counter to zero.",
@@ -73,7 +88,10 @@
         "no": "Nullstiller enhetens totale energiteller.",
         "de": "Setzt den Gesamtenergiezähler des Geräts auf null zurück.",
         "es": "Pone a cero el contador total de energía del dispositivo.",
-        "it": "Azzera il contatore totale di energia del dispositivo."
+        "it": "Azzera il contatore totale di energia del dispositivo.",
+        "fr": "Remet à zéro le compteur d'énergie total de l'appareil.",
+        "da": "Nulstiller enhedens samlede energitæller.",
+        "pl": "Zeruje całkowity licznik energii urządzenia."
       }
     },
     "alarm_generic.metering_error": {
@@ -84,7 +102,10 @@
         "no": "Kommunikasjonsfeil i målingen",
         "de": "Kommunikationsfehler der Messung",
         "es": "Error de comunicación de medición",
-        "it": "Errore di comunicazione della misura"
+        "it": "Errore di comunicazione della misura",
+        "fr": "Erreur de communication du comptage",
+        "da": "Kommunikationsfejl i målingen",
+        "pl": "Błąd komunikacji pomiaru"
       }
     },
     "alarm_generic.overload_protection": {
@@ -95,7 +116,10 @@
         "no": "Elektrisk status (overbelastningsvern)",
         "de": "Elektrischer Status (Überlastschutz)",
         "es": "Estado eléctrico (protección contra sobrecarga)",
-        "it": "Stato elettrico (protezione da sovraccarico)"
+        "it": "Stato elettrico (protezione da sovraccarico)",
+        "fr": "État électrique (protection contre les surcharges)",
+        "da": "Elektrisk status (overbelastningsbeskyttelse)",
+        "pl": "Stan elektryczny (ochrona przed przeciążeniem)"
       }
     }
   },
@@ -138,7 +162,10 @@
         "no": "Hold inne knappen på enheten til lysdioden begynner å blinke raskt.",
         "es": "Mantén pulsado el botón del dispositivo hasta que el LED empiece a parpadear rápidamente.",
         "it": "Tieni premuto il pulsante del dispositivo finché il LED non inizia a lampeggiare rapidamente.",
-        "de": "Halte die Taste am Gerät gedrückt, bis die LED schnell zu blinken beginnt."
+        "de": "Halte die Taste am Gerät gedrückt, bis die LED schnell zu blinken beginnt.",
+        "fr": "Maintenez le bouton de l'appareil jusqu'à ce que la LED clignote rapidement.",
+        "da": "Hold knappen på enheden inde, til LED'en begynder at blinke hurtigt.",
+        "pl": "Przytrzymaj przycisk na urządzeniu, aż dioda zacznie szybko migać."
       }
     }
   },

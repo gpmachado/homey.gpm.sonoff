@@ -6,7 +6,10 @@
     "no": "Koblet til igjen etter strømbrudd",
     "de": "Nach Stromausfall wieder verbunden",
     "es": "Reconectado tras un corte de energía",
-    "it": "Riconnesso dopo un'interruzione di corrente"
+    "it": "Riconnesso dopo un'interruzione di corrente",
+    "fr": "Reconnecté après une coupure de courant",
+    "da": "Forbundet igen efter strømsvigt",
+    "pl": "Ponownie połączono po zaniku zasilania"
   },
   "hint": {
     "en": "Fires when this device reconnects to the Zigbee network after a power cut.",
@@ -15,6 +18,9 @@
     "no": "Utløses når enheten kobler seg til Zigbee-nettverket igjen etter et strømbrudd.",
     "de": "Wird ausgelöst, wenn sich dieses Gerät nach einem Stromausfall erneut mit dem Zigbee-Netzwerk verbindet.",
     "es": "Se activa cuando este dispositivo se reconecta a la red Zigbee tras un corte de energía.",
-    "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente."
+    "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente.",
+    "fr": "Se déclenche quand cet appareil se reconnecte au réseau Zigbee après une coupure de courant.",
+    "da": "Udløses, når enheden forbinder til Zigbee-netværket igen efter et strømsvigt.",
+    "pl": "Uruchamiany, gdy urządzenie ponownie łączy się z siecią Zigbee po zaniku zasilania."
   }
 }

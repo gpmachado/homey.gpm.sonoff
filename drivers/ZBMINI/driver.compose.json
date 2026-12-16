@@ -7,16 +7,37 @@
     "no": "ZBMINI-bryter",
     "es": "Interruptor ZBMINI",
     "it": "Interruttore ZBMINI",
-    "de": "ZBMINI Schalter"
+    "de": "ZBMINI Schalter",
+    "fr": "Interrupteur ZBMINI",
+    "da": "ZBMINI afbryder",
+    "pl": "Włącznik ZBMINI"
   },
   "class": "socket",
-  "capabilities": ["onoff"],
+  "capabilities": [
+    "onoff"
+  ],
   "icon": "{{driverAssetsPath}}/icon.svg",
   "zigbee": {
-    "manufacturerName": ["SONOFF"],
-    "productId": ["01MINIZB"],
+    "manufacturerName": [
+      "SONOFF"
+    ],
+    "productId": [
+      "01MINIZB"
+    ],
     "endpoints": {
-      "1": { "clusters": [0, 3, 4, 5, 6, 4096], "bindings": [6] }
+      "1": {
+        "clusters": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          4096
+        ],
+        "bindings": [
+          6
+        ]
+      }
     },
     "learnmode": {
       "image": "{{driverAssetsPath}}/icon.svg",
@@ -27,9 +48,14 @@
         "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt.",
         "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente.",
         "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente.",
-        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt."
+        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt.",
+        "fr": "Appuyez sur le bouton du dessus pendant environ 10 secondes jusqu'à ce que la LED verte clignote rapidement.",
+        "da": "Hold knappen på toppen inde i ca. 10 sekunder, til den grønne LED blinker hurtigt.",
+        "pl": "Przytrzymaj przycisk na górze przez około 10 sekund, aż zielona dioda zacznie szybko migać."
       }
     }
   },
-  "$extends": ["zigbee-local"]
+  "$extends": [
+    "zigbee-local"
+  ]
 }

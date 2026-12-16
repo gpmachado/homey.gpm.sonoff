@@ -9,7 +9,10 @@
       "no": "Temperaturjustering (°C)",
       "es": "Offset de temperatura (°C)",
       "it": "Offset di temperatura (°C)",
-      "de": "Temperaturoffset (°C)"
+      "de": "Temperaturoffset (°C)",
+      "fr": "Décalage de température (°C)",
+      "da": "Temperaturforskydning (°C)",
+      "pl": "Korekta temperatury (°C)"
     },
     "hint": {
       "en": "Adjusts the reported temperature by this amount. Written directly to the device - not a client-side correction.",
@@ -18,7 +21,10 @@
       "no": "Justerer rapportert temperatur med denne verdien. Skrives direkte til enheten - ingen korrigering i appen.",
       "de": "Korrigiert die gemeldete Temperatur um diesen Wert. Wird direkt in das Gerät geschrieben - keine Korrektur in der App.",
       "es": "Ajusta la temperatura informada en esta cantidad. Se escribe directamente en el dispositivo, no es una corrección en la app.",
-      "it": "Corregge la temperatura riportata di questo valore. Viene scritto direttamente nel dispositivo, non è una correzione nell'app."
+      "it": "Corregge la temperatura riportata di questo valore. Viene scritto direttamente nel dispositivo, non è una correzione nell'app.",
+      "fr": "Corrige la température signalée de cette valeur. Écrit directement dans l'appareil - pas une correction côté Homey.",
+      "da": "Justerer den rapporterede temperatur med denne værdi. Skrives direkte til enheden - ikke en korrektion i Homey.",
+      "pl": "Koryguje zgłaszaną temperaturę o tę wartość. Zapisywane bezpośrednio w urządzeniu - nie jest to korekta po stronie Homey."
     },
     "value": 0,
     "min": -10,
@@ -35,7 +41,10 @@
       "no": "Desimaler for temperatur",
       "es": "Decimales de temperatura",
       "it": "Decimali di temperatura",
-      "de": "Temperatur-Dezimalstellen"
+      "de": "Temperatur-Dezimalstellen",
+      "fr": "Décimales de température",
+      "da": "Temperaturdecimaler",
+      "pl": "Miejsca dziesiętne temperatury"
     },
     "hint": {
       "en": "Display only - does not change how often the device reports (fixed to match Sonoff's own iHost hub: 0.5°C).",
@@ -44,13 +53,58 @@
       "no": "Kun visning - endrer ikke hvor ofte enheten rapporterer (fast, som Sonoffs egen iHost-hub: 0,5 °C).",
       "de": "Nur Anzeige - ändert nicht, wie oft das Gerät meldet (fest wie beim Sonoff iHost: 0,5 °C).",
       "es": "Solo visualización: no cambia la frecuencia de reporte del dispositivo (fija, igual que el hub iHost de Sonoff: 0,5 °C).",
-      "it": "Solo visualizzazione: non cambia la frequenza delle segnalazioni del dispositivo (fissa come sull'hub iHost di Sonoff: 0,5 °C)."
+      "it": "Solo visualizzazione: non cambia la frequenza delle segnalazioni del dispositivo (fissa come sull'hub iHost di Sonoff: 0,5 °C).",
+      "fr": "Affichage uniquement - ne change pas la fréquence des rapports de l'appareil (fixée comme sur le hub iHost de Sonoff : 0,5 °C).",
+      "da": "Kun visning - ændrer ikke, hvor ofte enheden rapporterer (fastsat som på Sonoffs egen iHost-hub: 0,5 °C).",
+      "pl": "Tylko wyświetlanie - nie zmienia częstotliwości raportów urządzenia (ustalone jak w hubie iHost firmy Sonoff: 0,5°C)."
     },
     "value": "1",
     "values": [
-      { "id": "0", "label": { "en": "0 (e.g. 21°C)", "nl": "0 (bijv. 21 °C)", "sv": "0 (t.ex. 21 °C)", "no": "0 (f.eks. 21 °C)", "de": "0 (z. B. 21 °C)", "es": "0 (p. ej. 21 °C)", "it": "0 (es. 21 °C)" } },
-      { "id": "1", "label": { "en": "1 (e.g. 21.4°C)", "nl": "1 (bijv. 21,4 °C)", "sv": "1 (t.ex. 21,4 °C)", "no": "1 (f.eks. 21,4 °C)", "de": "1 (z. B. 21,4 °C)", "es": "1 (p. ej. 21,4 °C)", "it": "1 (es. 21,4 °C)" } },
-      { "id": "2", "label": { "en": "2 (e.g. 21.43°C)", "nl": "2 (bijv. 21,43 °C)", "sv": "2 (t.ex. 21,43 °C)", "no": "2 (f.eks. 21,43 °C)", "de": "2 (z. B. 21,43 °C)", "es": "2 (p. ej. 21,43 °C)", "it": "2 (es. 21,43 °C)" } }
+      {
+        "id": "0",
+        "label": {
+          "en": "0 (e.g. 21°C)",
+          "nl": "0 (bijv. 21 °C)",
+          "sv": "0 (t.ex. 21 °C)",
+          "no": "0 (f.eks. 21 °C)",
+          "de": "0 (z. B. 21 °C)",
+          "es": "0 (p. ej. 21 °C)",
+          "it": "0 (es. 21 °C)",
+          "fr": "0 (ex. 21 °C)",
+          "da": "0 (f.eks. 21 °C)",
+          "pl": "0 (np. 21°C)"
+        }
+      },
+      {
+        "id": "1",
+        "label": {
+          "en": "1 (e.g. 21.4°C)",
+          "nl": "1 (bijv. 21,4 °C)",
+          "sv": "1 (t.ex. 21,4 °C)",
+          "no": "1 (f.eks. 21,4 °C)",
+          "de": "1 (z. B. 21,4 °C)",
+          "es": "1 (p. ej. 21,4 °C)",
+          "it": "1 (es. 21,4 °C)",
+          "fr": "1 (ex. 21,4 °C)",
+          "da": "1 (f.eks. 21,4 °C)",
+          "pl": "1 (np. 21,4°C)"
+        }
+      },
+      {
+        "id": "2",
+        "label": {
+          "en": "2 (e.g. 21.43°C)",
+          "nl": "2 (bijv. 21,43 °C)",
+          "sv": "2 (t.ex. 21,43 °C)",
+          "no": "2 (f.eks. 21,43 °C)",
+          "de": "2 (z. B. 21,43 °C)",
+          "es": "2 (p. ej. 21,43 °C)",
+          "it": "2 (es. 21,43 °C)",
+          "fr": "2 (ex. 21,43 °C)",
+          "da": "2 (f.eks. 21,43 °C)",
+          "pl": "2 (np. 21,43°C)"
+        }
+      }
     ]
   },
   {
@@ -63,7 +117,10 @@
       "no": "Rapporteringsintervall (sekunder)",
       "es": "Intervalo de reporte (segundos)",
       "it": "Intervallo di segnalazione (secondi)",
-      "de": "Meldeintervall (Sekunden)"
+      "de": "Meldeintervall (Sekunden)",
+      "fr": "Intervalle de rapport (secondes)",
+      "da": "Rapporteringsinterval (sekunder)",
+      "pl": "Interwał raportowania (sekundy)"
     },
     "hint": {
       "en": "Maximum time between reports, even without a change (5 - 3600 seconds).",
@@ -72,7 +129,10 @@
       "no": "Lengste tid mellom rapporter, også uten endring (5 - 3600 sekunder).",
       "de": "Maximale Zeit zwischen Meldungen, auch ohne Änderung (5 - 3600 Sekunden).",
       "es": "Tiempo máximo entre reportes, aunque no haya cambios (5 - 3600 segundos).",
-      "it": "Tempo massimo tra le segnalazioni, anche senza variazioni (5 - 3600 secondi)."
+      "it": "Tempo massimo tra le segnalazioni, anche senza variazioni (5 - 3600 secondi).",
+      "fr": "Temps maximal entre deux rapports, même sans changement (5 - 3600 secondes).",
+      "da": "Maksimal tid mellem rapporter, også uden ændring (5 - 3600 sekunder).",
+      "pl": "Maksymalny czas między raportami, nawet bez zmiany (5 - 3600 sekund)."
     },
     "value": 3600,
     "min": 5,

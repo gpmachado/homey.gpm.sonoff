@@ -7,17 +7,42 @@
     "no": "Dør-/vindussensor SNZB-04P",
     "es": "Sensor de puerta/ventana SNZB-04P",
     "it": "Sensore porta/finestra SNZB-04P",
-    "de": "Tür-/Fenstersensor SNZB-04P"
+    "de": "Tür-/Fenstersensor SNZB-04P",
+    "fr": "Détecteur d'ouverture SNZB-04P",
+    "da": "Dør-/vinduessensor SNZB-04P",
+    "pl": "Czujnik drzwi/okna SNZB-04P"
   },
   "class": "sensor",
-  "capabilities": ["alarm_contact", "alarm_tamper", "measure_battery"],
-  "energy": { "batteries": ["CR2477"] },
+  "capabilities": [
+    "alarm_contact",
+    "alarm_tamper",
+    "measure_battery"
+  ],
+  "energy": {
+    "batteries": [
+      "CR2477"
+    ]
+  },
   "icon": "{{driverAssetsPath}}/icon.svg",
   "zigbee": {
-    "manufacturerName": ["eWeLink"],
-    "productId": ["SNZB-04P"],
+    "manufacturerName": [
+      "eWeLink"
+    ],
+    "productId": [
+      "SNZB-04P"
+    ],
     "endpoints": {
-      "1": { "clusters": [1, 32, 1280, 64529], "bindings": [32] }
+      "1": {
+        "clusters": [
+          1,
+          32,
+          1280,
+          64529
+        ],
+        "bindings": [
+          32
+        ]
+      }
     },
     "learnmode": {
       "image": "{{driverAssetsPath}}/icon.svg",
@@ -28,9 +53,14 @@
         "no": "Trykk på knappen i ca. 10 sekunder til den røde lysdioden begynner å blinke.",
         "es": "Pulsa el botón durante aprox. 10 segundos hasta que el LED rojo empiece a parpadear.",
         "it": "Premi il pulsante per circa 10 secondi fino a quando il LED rosso inizia a lampeggiare.",
-        "de": "Drücke die Taste ca. 10 Sekunden, bis die rote LED zu blinken beginnt."
+        "de": "Drücke die Taste ca. 10 Sekunden, bis die rote LED zu blinken beginnt.",
+        "fr": "Appuyez sur le bouton environ 10 secondes jusqu'à ce que la LED rouge clignote.",
+        "da": "Hold knappen inde i ca. 10 sekunder, til den røde LED begynder at blinke.",
+        "pl": "Przytrzymaj przycisk przez około 10 sekund, aż czerwona dioda zacznie migać."
       }
     }
   },
-  "$extends": ["zigbee-local"]
+  "$extends": [
+    "zigbee-local"
+  ]
 }

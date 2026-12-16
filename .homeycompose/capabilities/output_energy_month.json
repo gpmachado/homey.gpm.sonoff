@@ -7,7 +7,10 @@
     "no": "Eksportert energi denne måneden",
     "es": "Energía exportada este mes",
     "it": "Energia esportata questo mese",
-    "de": "Exportierte Energie diesen Monat"
+    "de": "Exportierte Energie diesen Monat",
+    "fr": "Énergie injectée ce mois-ci",
+    "da": "Eksporteret energi denne måned",
+    "pl": "Energia oddana w tym miesiącu"
   },
   "units": {
     "en": "kWh",
@@ -16,7 +19,10 @@
     "no": "kWh",
     "de": "kWh",
     "es": "kWh",
-    "it": "kWh"
+    "it": "kWh",
+    "fr": "kWh",
+    "da": "kWh",
+    "pl": "kWh"
   },
   "insights": true,
   "desc": {
@@ -26,7 +32,10 @@
     "no": "Energi levert tilbake denne måneden",
     "de": "Diesen Monat eingespeiste Energie",
     "es": "Energía devuelta este mes",
-    "it": "Energia immessa questo mese"
+    "it": "Energia immessa questo mese",
+    "fr": "Énergie réinjectée ce mois-ci",
+    "da": "Energi leveret tilbage denne måned",
+    "pl": "Energia oddana do sieci w tym miesiącu"
   },
   "chartType": "spline",
   "decimals": 2,

@@ -9,7 +9,10 @@
       "no": "Nettverksindikator",
       "es": "Indicador de red",
       "it": "Indicatore di rete",
-      "de": "Netzwerkanzeige"
+      "de": "Netzwerkanzeige",
+      "fr": "Voyant réseau",
+      "da": "Netværksindikator",
+      "pl": "Wskaźnik sieci"
     },
     "value": false
   },
@@ -23,7 +26,10 @@
       "no": "Turbomodus",
       "es": "Modo turbo",
       "it": "Modalità turbo",
-      "de": "Turbo-Modus"
+      "de": "Turbo-Modus",
+      "fr": "Mode turbo",
+      "da": "Turbotilstand",
+      "pl": "Tryb turbo"
     },
     "value": false
   },
@@ -37,7 +43,10 @@
       "no": "Vis eksportert energi",
       "de": "Exportierte Energie anzeigen",
       "es": "Mostrar energía exportada",
-      "it": "Mostra energia esportata"
+      "it": "Mostra energia esportata",
+      "fr": "Afficher l'énergie injectée",
+      "da": "Vis eksporteret energi",
+      "pl": "Pokaż energię oddaną"
     },
     "hint": {
       "en": "Only relevant if the load/line wiring is reversed so the device measures energy fed back instead of consumed. Off by default - enable only if you know your installation is wired this way.",
@@ -46,7 +55,10 @@
       "no": "Bare relevant hvis last og nett er koblet omvendt, slik at enheten måler energi levert tilbake i stedet for forbrukt. Av som standard - aktiver bare hvis du vet at installasjonen din er koblet slik.",
       "de": "Nur relevant, wenn Last und Netz vertauscht angeschlossen sind, sodass das Gerät eingespeiste statt verbrauchte Energie misst. Standardmäßig aus - nur aktivieren, wenn Ihre Installation so verdrahtet ist.",
       "es": "Solo relevante si el cableado de carga/línea está invertido y el dispositivo mide la energía devuelta en lugar de la consumida. Desactivado por defecto: actívelo solo si sabe que su instalación está cableada así.",
-      "it": "Rilevante solo se il cablaggio carico/linea è invertito e il dispositivo misura l'energia immessa invece di quella consumata. Disattivato per impostazione predefinita: abilitalo solo se sai che il tuo impianto è cablato così."
+      "it": "Rilevante solo se il cablaggio carico/linea è invertito e il dispositivo misura l'energia immessa invece di quella consumata. Disattivato per impostazione predefinita: abilitalo solo se sai che il tuo impianto è cablato così.",
+      "fr": "Utile seulement si le câblage charge/ligne est inversé, de sorte que l'appareil mesure l'énergie réinjectée au lieu de l'énergie consommée. Désactivé par défaut - à activer seulement si vous savez que votre installation est câblée ainsi.",
+      "da": "Kun relevant, hvis belastning/forsyning er byttet om, så enheden måler energi leveret tilbage i stedet for forbrugt. Slået fra som standard - slå kun til, hvis du ved, at din installation er tilsluttet sådan.",
+      "pl": "Ma znaczenie tylko wtedy, gdy przewody obciążenia i zasilania są zamienione, przez co urządzenie mierzy energię oddaną zamiast zużytej. Domyślnie wyłączone - włącz tylko, jeśli wiesz, że Twoja instalacja jest tak podłączona."
     },
     "value": false
   },
@@ -59,7 +71,10 @@
       "no": "Elektrisk overvåking (kun lesing)",
       "de": "Elektrische Überwachung (nur lesen)",
       "es": "Monitorización eléctrica (solo lectura)",
-      "it": "Monitoraggio elettrico (sola lettura)"
+      "it": "Monitoraggio elettrico (sola lettura)",
+      "fr": "Surveillance électrique (lecture seule)",
+      "da": "Elektrisk overvågning (skrivebeskyttet)",
+      "pl": "Monitorowanie elektryczne (tylko odczyt)"
     },
     "children": [
       {
@@ -72,7 +87,10 @@
           "no": "Overstrømsovervåking",
           "de": "Überstromüberwachung",
           "es": "Monitorización de sobrecorriente",
-          "it": "Monitoraggio sovracorrente"
+          "it": "Monitoraggio sovracorrente",
+          "fr": "Surveillance des surintensités",
+          "da": "Overvågning af overstrøm",
+          "pl": "Monitorowanie przetężenia"
         },
         "value": "-",
         "hint": {
@@ -82,7 +100,10 @@
           "no": "Grenseverdier lagret i enheten, lest når appen starter. Denne modellen overvåker bare: et brudd vises i alarmen Elektrisk status, lasten kobles ikke ut. De kan ikke endres her.",
           "de": "Im Gerät gespeicherte Grenzwerte, beim Start der App gelesen. Dieses Modell überwacht nur: eine Überschreitung erscheint im Alarm „Elektrischer Status“, die Last wird nicht abgeschaltet. Sie können hier nicht geändert werden.",
           "es": "Límites guardados en el dispositivo, leídos al iniciar la app. Este modelo solo monitoriza: una superación aparece en la alarma Estado eléctrico, no corta la carga. No se pueden cambiar aquí.",
-          "it": "Limiti memorizzati nel dispositivo, letti all'avvio dell'app. Questo modello si limita a monitorare: un superamento compare nell'allarme Stato elettrico, il carico non viene interrotto. Non possono essere modificati qui."
+          "it": "Limiti memorizzati nel dispositivo, letti all'avvio dell'app. Questo modello si limita a monitorare: un superamento compare nell'allarme Stato elettrico, il carico non viene interrotto. Non possono essere modificati qui.",
+          "fr": "Limites enregistrées dans l'appareil, lues au démarrage de l'app. Ce modèle ne fait que surveiller : un dépassement apparaît dans l'alarme État électrique, sans couper la charge. Elles ne peuvent pas être modifiées ici.",
+          "da": "Grænser gemt i enheden og læst, når appen starter. Denne model overvåger kun: en overskridelse vises i alarmen Elektrisk status, den afbryder ikke belastningen. De kan ikke ændres her.",
+          "pl": "Limity zapisane w urządzeniu, odczytywane przy starcie aplikacji. Ten model tylko monitoruje: przekroczenie pojawia się w alarmie Stan elektryczny, ale nie odcina obciążenia. Nie można ich tu zmienić."
         }
       },
       {
@@ -95,7 +116,10 @@
           "no": "Overeffektovervåking",
           "de": "Überleistungsüberwachung",
           "es": "Monitorización de sobrepotencia",
-          "it": "Monitoraggio sovrapotenza"
+          "it": "Monitoraggio sovrapotenza",
+          "fr": "Surveillance de la surpuissance",
+          "da": "Overvågning af for høj effekt",
+          "pl": "Monitorowanie nadmiernej mocy"
         },
         "value": "-"
       },
@@ -109,7 +133,10 @@
           "no": "Overspenningsovervåking",
           "de": "Überspannungsüberwachung",
           "es": "Monitorización de sobretensión",
-          "it": "Monitoraggio sovratensione"
+          "it": "Monitoraggio sovratensione",
+          "fr": "Surveillance des surtensions",
+          "da": "Overvågning af overspænding",
+          "pl": "Monitorowanie przepięcia"
         },
         "value": "-"
       },
@@ -123,7 +150,10 @@
           "no": "Underspenningsovervåking",
           "de": "Unterspannungsüberwachung",
           "es": "Monitorización de subtensión",
-          "it": "Monitoraggio sottotensione"
+          "it": "Monitoraggio sottotensione",
+          "fr": "Surveillance des sous-tensions",
+          "da": "Overvågning af underspænding",
+          "pl": "Monitorowanie podnapięcia"
         },
         "value": "-"
       }

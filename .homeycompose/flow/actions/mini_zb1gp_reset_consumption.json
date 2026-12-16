@@ -7,7 +7,10 @@
     "no": "Tilbakestill akkumulert forbruk",
     "es": "Restablecer consumo acumulado",
     "it": "Reimposta il consumo accumulato",
-    "de": "Akkumulierten Verbrauch zurücksetzen"
+    "de": "Akkumulierten Verbrauch zurücksetzen",
+    "fr": "Remettre à zéro la consommation cumulée",
+    "da": "Nulstil akkumuleret forbrug",
+    "pl": "Zeruj zgromadzone zużycie"
   },
   "hint": {
     "en": "Sends the energy meter reset command, identified via sniffer analysis and confirmed working on real hardware.",
@@ -16,7 +19,10 @@
     "no": "Sender tilbakestillingskommandoen for energimåleren, funnet med snifferanalyse og bekreftet på ekte maskinvare.",
     "es": "Envía el comando de reinicio del medidor de energía, identificado mediante análisis con sniffer y confirmado en hardware real.",
     "it": "Invia il comando di reset del contatore di energia, identificato tramite analisi con sniffer e confermato su hardware reale.",
-    "de": "Sendet den Reset-Befehl für den Energiezähler, ermittelt durch Sniffer-Analyse und auf echter Hardware bestätigt."
+    "de": "Sendet den Reset-Befehl für den Energiezähler, ermittelt durch Sniffer-Analyse und auf echter Hardware bestätigt.",
+    "fr": "Envoie la commande de remise à zéro du compteur d'énergie, identifiée par analyse au sniffer et vérifiée sur du matériel réel.",
+    "da": "Sender kommandoen til nulstilling af energimåleren, fundet via sniffer-analyse og bekræftet på rigtig hardware.",
+    "pl": "Wysyła polecenie zerowania licznika energii, zidentyfikowane analizą snifferem i potwierdzone na prawdziwym sprzęcie."
   },
   "args": [
     {

@@ -15,13 +15,28 @@
     "ko": "존재 센서 SNZB-06P"
   },
   "class": "sensor",
-  "capabilities": ["alarm_motion"],
+  "capabilities": [
+    "alarm_motion"
+  ],
   "icon": "{{driverAssetsPath}}/icon.svg",
   "zigbee": {
-    "manufacturerName": ["SONOFF"],
-    "productId": ["SNZB-06P"],
+    "manufacturerName": [
+      "SONOFF"
+    ],
+    "productId": [
+      "SNZB-06P"
+    ],
     "endpoints": {
-      "1": { "clusters": [0, 3, 1030, 1280, 64529], "bindings": [] }
+      "1": {
+        "clusters": [
+          0,
+          3,
+          1030,
+          1280,
+          64529
+        ],
+        "bindings": []
+      }
     },
     "learnmode": {
       "image": "{{driverAssetsPath}}/learn.svg",
@@ -32,19 +47,44 @@
         "no": "Trykk på tilbakestillingsknappen på toppen i ca. 10 sekunder til den røde lysdioden blinker.",
         "es": "Presiona el botón de reinicio en la parte superior durante aproximadamente 10 segundos hasta que parpadee el LED rojo.",
         "it": "Premi il pulsante di reset in alto per circa 10 secondi fino a quando il LED rosso lampeggia.",
-        "de": "Drücken Sie oben auf die Reset-Taste und halten Sie sie etwa 10 Sekunden lang gedrückt, bis die rote LED blinkt."
+        "de": "Drücken Sie oben auf die Reset-Taste und halten Sie sie etwa 10 Sekunden lang gedrückt, bis die rote LED blinkt.",
+        "fr": "Appuyez sur reset sur le dessus environ 10 secondes jusqu'à ce que la LED rouge clignote.",
+        "da": "Tryk på reset på toppen i ca. 10 sekunder, til den røde LED blinker.",
+        "pl": "Przytrzymaj reset na górze przez około 10 sekund, aż czerwona dioda zacznie migać."
       }
     }
   },
   "settings": [
     {
       "type": "group",
-      "label": { "en": "Occupied", "nl": "Bezet", "sv": "Upptagen", "no": "Opptatt", "de": "Besetzt", "es": "Ocupado", "it": "Occupato" },
+      "label": {
+        "en": "Occupied",
+        "nl": "Bezet",
+        "sv": "Upptagen",
+        "no": "Opptatt",
+        "de": "Besetzt",
+        "es": "Ocupado",
+        "it": "Occupato",
+        "fr": "Occupé",
+        "da": "Optaget",
+        "pl": "Zajęte"
+      },
       "children": [
         {
           "id": "occupied_to_unoccupied_delay",
           "type": "number",
-          "label": { "en": "Delay", "nl": "Vertraging", "sv": "Fördröjning", "no": "Forsinkelse", "de": "Verzögerung", "es": "Retraso", "it": "Ritardo" },
+          "label": {
+            "en": "Delay",
+            "nl": "Vertraging",
+            "sv": "Fördröjning",
+            "no": "Forsinkelse",
+            "de": "Verzögerung",
+            "es": "Retraso",
+            "it": "Ritardo",
+            "fr": "Délai",
+            "da": "Forsinkelse",
+            "pl": "Opóźnienie"
+          },
           "value": 60,
           "min": 15,
           "max": 65535,
@@ -53,16 +93,71 @@
         {
           "id": "occupied_threshold",
           "type": "dropdown",
-          "label": { "en": "Sensitivity", "nl": "Gevoeligheid", "sv": "Känslighet", "no": "Følsomhet", "de": "Empfindlichkeit", "es": "Sensibilidad", "it": "Sensibilità" },
+          "label": {
+            "en": "Sensitivity",
+            "nl": "Gevoeligheid",
+            "sv": "Känslighet",
+            "no": "Følsomhet",
+            "de": "Empfindlichkeit",
+            "es": "Sensibilidad",
+            "it": "Sensibilità",
+            "fr": "Sensibilité",
+            "da": "Følsomhed",
+            "pl": "Czułość"
+          },
           "value": "2",
           "values": [
-            { "id": "1", "label": { "en": "Low", "nl": "Laag", "sv": "Låg", "no": "Lav", "de": "Niedrig", "es": "Bajo", "it": "Basso" } },
-            { "id": "2", "label": { "en": "Medium", "nl": "Gemiddeld", "sv": "Medel", "no": "Middels", "de": "Mittel", "es": "Medio", "it": "Medio" } },
-            { "id": "3", "label": { "en": "High", "nl": "Hoog", "sv": "Hög", "no": "Høy", "de": "Hoch", "es": "Alto", "it": "Alto" } }
+            {
+              "id": "1",
+              "label": {
+                "en": "Low",
+                "nl": "Laag",
+                "sv": "Låg",
+                "no": "Lav",
+                "de": "Niedrig",
+                "es": "Bajo",
+                "it": "Basso",
+                "fr": "Faible",
+                "da": "Lav",
+                "pl": "Niska"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Medium",
+                "nl": "Gemiddeld",
+                "sv": "Medel",
+                "no": "Middels",
+                "de": "Mittel",
+                "es": "Medio",
+                "it": "Medio",
+                "fr": "Moyenne",
+                "da": "Mellem",
+                "pl": "Średnia"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "High",
+                "nl": "Hoog",
+                "sv": "Hög",
+                "no": "Høy",
+                "de": "Hoch",
+                "es": "Alto",
+                "it": "Alto",
+                "fr": "Élevée",
+                "da": "Høj",
+                "pl": "Wysoka"
+              }
+            }
           ]
         }
       ]
     }
   ],
-  "$extends": ["zigbee-local"]
+  "$extends": [
+    "zigbee-local"
+  ]
 }

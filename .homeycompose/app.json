@@ -8,7 +8,16 @@
     "local"
   ],
   "name": {
-    "en": "My Sonoff Devices"
+    "en": "My Sonoff Devices",
+    "fr": "Mes appareils Sonoff",
+    "da": "Mine Sonoff-enheder",
+    "pl": "Moje urządzenia Sonoff",
+    "nl": "Mijn Sonoff-apparaten",
+    "de": "Meine Sonoff-Geräte",
+    "it": "I miei dispositivi Sonoff",
+    "sv": "Mina Sonoff-enheter",
+    "no": "Mine Sonoff-enheter",
+    "es": "Mis dispositivos Sonoff"
   },
   "description": {
     "en": "My Sonoff Devices",
@@ -17,7 +26,10 @@
     "no": "Mine Sonoff-enheter",
     "de": "Meine Sonoff-Geräte",
     "es": "Mis dispositivos Sonoff",
-    "it": "I miei dispositivi Sonoff"
+    "it": "I miei dispositivi Sonoff",
+    "fr": "Mes appareils Sonoff",
+    "da": "Mine Sonoff-enheder",
+    "pl": "Moje urządzenia Sonoff"
   },
   "category": [
     "appliances"

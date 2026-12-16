@@ -7,15 +7,30 @@
     "no": "Sonoff Zigbee Dongle P",
     "es": "Dongle Zigbee Sonoff P",
     "it": "Dongle Zigbee Sonoff P",
-    "de": "Sonoff Zigbee-Dongle P"
+    "de": "Sonoff Zigbee-Dongle P",
+    "fr": "Clé Zigbee Sonoff P",
+    "da": "Sonoff Zigbee Dongle P",
+    "pl": "Sonoff Zigbee Dongle P"
   },
   "class": "other",
   "capabilities": [],
   "zigbee": {
-    "manufacturerName": ["TexasInstruments"],
-    "productId": ["ti.router"],
+    "manufacturerName": [
+      "TexasInstruments"
+    ],
+    "productId": [
+      "ti.router"
+    ],
     "endpoints": {
-      "8": { "clusters": [0, 3], "bindings": [0] }
+      "8": {
+        "clusters": [
+          0,
+          3
+        ],
+        "bindings": [
+          0
+        ]
+      }
     },
     "learnmode": {
       "image": "{{driverAssetsPath}}/icon.svg",
@@ -26,9 +41,14 @@
         "no": "Sett donglen i en USB-port og la den starte opp.",
         "es": "Introduce el dongle en un puerto USB y deja que se encienda.",
         "it": "Inserisci il dongle in una porta USB e lascia che si accenda.",
-        "de": "Stecke den Dongle in einen USB-Anschluss und lass ihn hochfahren."
+        "de": "Stecke den Dongle in einen USB-Anschluss und lass ihn hochfahren.",
+        "fr": "Branchez la clé sur un port USB et laissez-la démarrer.",
+        "da": "Sæt donglen i en USB-port, og lad den starte op.",
+        "pl": "Włóż dongla do portu USB i poczekaj, aż się uruchomi."
       }
     }
   },
-  "$extends": ["zigbee-local"]
+  "$extends": [
+    "zigbee-local"
+  ]
 }

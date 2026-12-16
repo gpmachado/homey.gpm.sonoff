@@ -7,7 +7,10 @@
     "no": "Eksportert energi i dag",
     "es": "Energía exportada hoy",
     "it": "Energia esportata oggi",
-    "de": "Exportierte Energie heute"
+    "de": "Exportierte Energie heute",
+    "fr": "Énergie injectée aujourd'hui",
+    "da": "Eksporteret energi i dag",
+    "pl": "Energia oddana dzisiaj"
   },
   "units": {
     "en": "kWh",
@@ -16,7 +19,10 @@
     "no": "kWh",
     "de": "kWh",
     "es": "kWh",
-    "it": "kWh"
+    "it": "kWh",
+    "fr": "kWh",
+    "da": "kWh",
+    "pl": "kWh"
   },
   "insights": true,
   "desc": {
@@ -26,7 +32,10 @@
     "no": "Energi levert tilbake i dag",
     "de": "Heute eingespeiste Energie",
     "es": "Energía devuelta hoy",
-    "it": "Energia immessa oggi"
+    "it": "Energia immessa oggi",
+    "fr": "Énergie réinjectée aujourd'hui",
+    "da": "Energi leveret tilbage i dag",
+    "pl": "Energia oddana do sieci dzisiaj"
   },
   "chartType": "spline",
   "decimals": 2,

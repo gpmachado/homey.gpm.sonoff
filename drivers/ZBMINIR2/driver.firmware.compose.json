@@ -8,7 +8,10 @@
         "no": "OEM-fastvare fra Sonoff/eWeLink, speilet via Koenkks zigbee-OTA-indeks.",
         "de": "OEM-Firmware von Sonoff/eWeLink, gespiegelt über Koenkks zigbee-OTA-Index.",
         "es": "Firmware OEM de Sonoff/eWeLink, replicada a través del índice zigbee-OTA de Koenkk.",
-        "it": "Firmware OEM di Sonoff/eWeLink, replicato tramite l'indice zigbee-OTA di Koenkk."
+        "it": "Firmware OEM di Sonoff/eWeLink, replicato tramite l'indice zigbee-OTA di Koenkk.",
+        "fr": "Firmware d'origine Sonoff/eWeLink, en miroir via l'index zigbee-OTA de Koenkk.",
+        "da": "Original firmware fra Sonoff/eWeLink, spejlet via Koenkks zigbee-OTA-indeks.",
+        "pl": "Oryginalne oprogramowanie Sonoff/eWeLink, udostępniane przez indeks zigbee-OTA Koenkka."
       },
       "device": {
         "manufacturerName": "SONOFF",

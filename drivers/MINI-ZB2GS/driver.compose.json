@@ -7,7 +7,10 @@
     "no": "MINI-ZB2GS DUO-bryter",
     "es": "Interruptor MINI-ZB2GS DUO",
     "it": "Interruttore MINI-ZB2GS DUO",
-    "de": "MINI-ZB2GS DUO Schalter"
+    "de": "MINI-ZB2GS DUO Schalter",
+    "fr": "Interrupteur MINI-ZB2GS DUO",
+    "da": "MINI-ZB2GS DUO afbryder",
+    "pl": "Włącznik MINI-ZB2GS DUO"
   },
   "class": "socket",
   "capabilities": [
@@ -62,7 +65,10 @@
           "no": "MINI-ZB2GS DUO - Bryter 2",
           "es": "MINI-ZB2GS DUO - Interruptor 2",
           "it": "MINI-ZB2GS DUO - Interruttore 2",
-          "de": "MINI-ZB2GS DUO - Schalter 2"
+          "de": "MINI-ZB2GS DUO - Schalter 2",
+          "fr": "MINI-ZB2GS DUO - interrupteur 2",
+          "da": "MINI-ZB2GS DUO - afbryder 2",
+          "pl": "MINI-ZB2GS DUO - włącznik 2"
         },
         "settings": [
           {
@@ -75,7 +81,10 @@
               "no": "Tilkoblede brytere",
               "es": "Interruptores conectados",
               "it": "Interruttori collegati",
-              "de": "Verbundene Schalter"
+              "de": "Verbundene Schalter",
+              "fr": "Interrupteurs liés",
+              "da": "Forbundne afbrydere",
+              "pl": "Połączone włączniki"
             },
             "hint": {
               "en": "Other switches sharing this physical board",
@@ -84,7 +93,10 @@
               "no": "Andre brytere på samme kretskort",
               "es": "Otros interruptores que comparten esta placa física",
               "it": "Altri interruttori che condividono questa scheda fisica",
-              "de": "Andere Schalter, die diese physische Platine teilen"
+              "de": "Andere Schalter, die diese physische Platine teilen",
+              "fr": "Autres interrupteurs partageant ce même boîtier physique",
+              "da": "Andre afbrydere, der deler samme fysiske enhed",
+              "pl": "Inne włączniki na tej samej fizycznej płytce"
             },
             "value": "-"
           },
@@ -97,7 +109,10 @@
               "no": "Enhet",
               "es": "Dispositivo",
               "it": "Dispositivo",
-              "de": "Gerät"
+              "de": "Gerät",
+              "fr": "Appareil",
+              "da": "Enhed",
+              "pl": "Urządzenie"
             },
             "children": [
               {
@@ -110,7 +125,10 @@
                   "no": "Turbomodus",
                   "de": "Turbomodus",
                   "es": "Modo turbo",
-                  "it": "Modalità Turbo"
+                  "it": "Modalità Turbo",
+                  "fr": "Mode turbo",
+                  "da": "Turbotilstand",
+                  "pl": "Tryb turbo"
                 },
                 "hint": {
                   "en": "Global setting -- change from Gang 1 (main tile)",
@@ -119,7 +137,10 @@
                   "no": "Global innstilling -- endre fra kanal 1 (hovedflisen)",
                   "es": "Ajuste global -- cambiar desde el grupo 1 (mosaico principal)",
                   "it": "Impostazione globale -- modifica dal gruppo 1 (riquadro principale)",
-                  "de": "Globale Einstellung -- über Gruppe 1 (Hauptkachel) ändern"
+                  "de": "Globale Einstellung -- über Gruppe 1 (Hauptkachel) ändern",
+                  "fr": "Réglage global -- à modifier depuis le canal 1 (tuile principale)",
+                  "da": "Global indstilling -- ændres fra kanal 1 (hovedfeltet)",
+                  "pl": "Ustawienie globalne -- zmieniaj z kanału 1 (główny kafelek)"
                 },
                 "value": "-"
               },
@@ -133,7 +154,10 @@
                   "no": "Nettverksindikator",
                   "de": "Netzwerkanzeige",
                   "es": "Indicador de red",
-                  "it": "Indicatore di rete"
+                  "it": "Indicatore di rete",
+                  "fr": "Voyant réseau",
+                  "da": "Netværksindikator",
+                  "pl": "Wskaźnik sieci"
                 },
                 "hint": {
                   "en": "Global setting -- change from Gang 1 (main tile)",
@@ -142,7 +166,10 @@
                   "no": "Global innstilling -- endre fra kanal 1 (hovedflisen)",
                   "es": "Ajuste global -- cambiar desde el grupo 1 (mosaico principal)",
                   "it": "Impostazione globale -- modifica dal gruppo 1 (riquadro principale)",
-                  "de": "Globale Einstellung -- über Gruppe 1 (Hauptkachel) ändern"
+                  "de": "Globale Einstellung -- über Gruppe 1 (Hauptkachel) ändern",
+                  "fr": "Réglage global -- à modifier depuis le canal 1 (tuile principale)",
+                  "da": "Global indstilling -- ændres fra kanal 1 (hovedfeltet)",
+                  "pl": "Ustawienie globalne -- zmieniaj z kanału 1 (główny kafelek)"
                 },
                 "value": "-"
               }
@@ -157,7 +184,10 @@
               "no": "Brytermodus",
               "it": "Cambia Modalità",
               "de": "Schaltmodus",
-              "es": "Modo del interruptor"
+              "es": "Modo del interruptor",
+              "fr": "Mode de l'interrupteur",
+              "da": "Afbrydertilstand",
+              "pl": "Tryb włącznika"
             },
             "children": [
               {
@@ -170,7 +200,10 @@
                   "no": "Modus",
                   "it": "Modalità",
                   "de": "Modus",
-                  "es": "Modo"
+                  "es": "Modo",
+                  "fr": "Mode",
+                  "da": "Tilstand",
+                  "pl": "Tryb"
                 },
                 "value": "0",
                 "values": [
@@ -183,7 +216,10 @@
                       "no": "Flankemodus",
                       "de": "Flankenmodus",
                       "es": "Modo por flanco",
-                      "it": "Modalità Edge"
+                      "it": "Modalità Edge",
+                      "fr": "Mode front",
+                      "da": "Flanketilstand",
+                      "pl": "Tryb zbocza"
                     }
                   },
                   {
@@ -195,7 +231,10 @@
                       "no": "Pulsmodus",
                       "de": "Impulsmodus",
                       "es": "Modo pulso",
-                      "it": "Modalità Impulso"
+                      "it": "Modalità Impulso",
+                      "fr": "Mode impulsion",
+                      "da": "Pulstilstand",
+                      "pl": "Tryb impulsowy"
                     }
                   },
                   {
@@ -207,7 +246,10 @@
                       "no": "Følgemodus",
                       "de": "Folgemodus",
                       "es": "Modo seguimiento",
-                      "it": "Modalità Inseguimento"
+                      "it": "Modalità Inseguimento",
+                      "fr": "Mode suiveur",
+                      "da": "Følgetilstand",
+                      "pl": "Tryb nadążny"
                     }
                   },
                   {
@@ -219,7 +261,10 @@
                       "no": "Følgemodus (omvendt)",
                       "de": "Folgemodus (umgekehrt)",
                       "es": "Modo seguimiento (inverso)",
-                      "it": "Modalità Inseguimento (Inverti)"
+                      "it": "Modalità Inseguimento (Inverti)",
+                      "fr": "Mode suiveur (inversé)",
+                      "da": "Følgetilstand (omvendt)",
+                      "pl": "Tryb nadążny (odwrócony)"
                     }
                   }
                 ]
@@ -235,7 +280,10 @@
                   "no": "Frakoble relé",
                   "de": "Relais trennen",
                   "es": "Separar relé",
-                  "it": "Stacca Relè"
+                  "it": "Stacca Relè",
+                  "fr": "Détacher le relais",
+                  "da": "Frakobl relæ",
+                  "pl": "Odłącz przekaźnik"
                 },
                 "hint": {
                   "en": "The external switch no longer drives this channel's relay; presses fire the 'Single click' flow card instead. The device re-attaches the relay by itself while it is offline.",
@@ -244,7 +292,10 @@
                   "no": "Den eksterne bryteren styrer ikke lenger reléet på denne kanalen; trykk utløser i stedet flytkortet 'Enkeltklikk'. Enheten kobler selv inn reléet igjen mens den er frakoblet.",
                   "de": "Der externe Schalter steuert das Relais dieses Kanals nicht mehr; Tastendrücke lösen stattdessen die Flow-Karte 'Einzelklick' aus. Solange das Gerät offline ist, koppelt es das Relais selbst wieder an.",
                   "es": "El interruptor externo deja de controlar el relé de este canal; las pulsaciones activan la tarjeta de flujo 'Pulsación única'. Mientras está sin conexión, el dispositivo vuelve a acoplar el relé por sí mismo.",
-                  "it": "L'interruttore esterno non comanda più il relè di questo canale; le pressioni attivano la scheda flow 'Pressione singola'. Mentre è offline, il dispositivo ricollega il relè da solo."
+                  "it": "L'interruttore esterno non comanda più il relè di questo canale; le pressioni attivano la scheda flow 'Pressione singola'. Mentre è offline, il dispositivo ricollega il relè da solo.",
+                  "fr": "L'interrupteur externe ne commande plus le relais de ce canal ; les appuis déclenchent à la place la carte Flow 'Clic simple'. L'appareil rattache le relais de lui-même quand il est hors ligne.",
+                  "da": "Den eksterne kontakt styrer ikke længere denne kanals relæ; tryk udløser i stedet Flow-kortet 'Enkelt klik'. Enheden tilkobler selv relæet igen, mens den er offline.",
+                  "pl": "Zewnętrzny włącznik nie steruje już przekaźnikiem tego kanału; naciśnięcia uruchamiają zamiast tego kartę Flow 'Pojedyncze kliknięcie'. Urządzenie samo ponownie podłącza przekaźnik, gdy jest offline."
                 }
               }
             ]
@@ -258,7 +309,10 @@
               "no": "Påslag",
               "de": "Einschalten",
               "es": "Encendido",
-              "it": "Accensione"
+              "it": "Accensione",
+              "fr": "Mise sous tension",
+              "da": "Opstart",
+              "pl": "Włączenie zasilania"
             },
             "children": [
               {
@@ -271,7 +325,10 @@
                   "no": "Oppførsel ved påslag",
                   "de": "Einschaltverhalten",
                   "es": "Comportamiento al encender",
-                  "it": "Comportamento all'accensione"
+                  "it": "Comportamento all'accensione",
+                  "fr": "Comportement à la mise sous tension",
+                  "da": "Adfærd ved opstart",
+                  "pl": "Zachowanie po włączeniu zasilania"
                 },
                 "hint": {
                   "en": "The state of the device when the power restores from a power outage or being turned off physically.",
@@ -280,7 +337,10 @@
                   "no": "Enhetens tilstand når strømmen kommer tilbake etter et strømbrudd eller etter at den er slått av fysisk.",
                   "de": "Der Gerätezustand, wenn die Stromversorgung nach einem Stromausfall wiederhergestellt wird oder das Gerät physisch ausgeschaltet wurde.",
                   "es": "El estado del dispositivo cuando la alimentación se restablece tras un corte de energía o al apagarlo físicamente.",
-                  "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore."
+                  "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore.",
+                  "fr": "État de l'appareil au retour du courant après une coupure ou une mise hors tension physique.",
+                  "da": "Enhedens tilstand, når strømmen vender tilbage efter et strømsvigt eller en fysisk slukning.",
+                  "pl": "Stan urządzenia po powrocie zasilania po awarii lub fizycznym wyłączeniu."
                 },
                 "value": "last_state",
                 "values": [
@@ -293,7 +353,10 @@
                       "no": "På",
                       "it": "Acceso",
                       "de": "Ein",
-                      "es": "Encendido"
+                      "es": "Encendido",
+                      "fr": "Allumé",
+                      "da": "Til",
+                      "pl": "Włączone"
                     }
                   },
                   {
@@ -305,7 +368,10 @@
                       "no": "Av",
                       "it": "Spento",
                       "de": "Aus",
-                      "es": "Apagado"
+                      "es": "Apagado",
+                      "fr": "Éteint",
+                      "da": "Fra",
+                      "pl": "Wyłączone"
                     }
                   },
                   {
@@ -317,7 +383,10 @@
                       "no": "Siste tilstand",
                       "it": "Ultimo stato",
                       "de": "Letzter Zustand",
-                      "es": "Último estado"
+                      "es": "Último estado",
+                      "fr": "Dernier état",
+                      "da": "Seneste tilstand",
+                      "pl": "Ostatni stan"
                     }
                   },
                   {
@@ -329,7 +398,10 @@
                       "no": "Veksle",
                       "de": "Umschalten",
                       "es": "Alternar",
-                      "it": "Alterna"
+                      "it": "Alterna",
+                      "fr": "Basculer",
+                      "da": "Skift",
+                      "pl": "Przełącz"
                     }
                   }
                 ]
@@ -345,7 +417,10 @@
                   "no": "Påslagstilstanden forsinkes med tiden du angir.",
                   "de": "Der Einschaltzustand wird um die von dir eingestellte Zeit verzögert.",
                   "es": "El estado al encender se retrasará durante el tiempo que configures.",
-                  "it": "Lo stato all'accensione sarà ritardato per il tempo impostato."
+                  "it": "Lo stato all'accensione sarà ritardato per il tempo impostato.",
+                  "fr": "L'état à la mise sous tension sera retardé du délai défini.",
+                  "da": "Tilstanden ved opstart forsinkes med den tid, du angiver.",
+                  "pl": "Stan po włączeniu zasilania zostanie opóźniony o ustawiony czas."
                 },
                 "label": {
                   "en": "Delay",
@@ -354,7 +429,10 @@
                   "no": "Forsinkelse",
                   "it": "Ritardo",
                   "de": "Verzögerung",
-                  "es": "Retraso"
+                  "es": "Retraso",
+                  "fr": "Délai",
+                  "da": "Forsinkelse",
+                  "pl": "Opóźnienie"
                 }
               },
               {
@@ -367,7 +445,10 @@
                   "no": "Varighet (sekunder)",
                   "de": "Dauer (Sekunden)",
                   "es": "Duración (segundos)",
-                  "it": "Durata (secondi)"
+                  "it": "Durata (secondi)",
+                  "fr": "Durée (secondes)",
+                  "da": "Varighed (sekunder)",
+                  "pl": "Czas trwania (sekundy)"
                 },
                 "value": 1,
                 "min": 0.5,
@@ -385,7 +466,10 @@
               "no": "Inching-innstillinger",
               "de": "Inching-Einstellungen",
               "es": "Ajustes de inching",
-              "it": "Impostazioni di Inching"
+              "it": "Impostazioni di Inching",
+              "fr": "Réglages d'inching",
+              "da": "Inching-indstillinger",
+              "pl": "Ustawienia inching"
             },
             "children": [
               {
@@ -399,7 +483,10 @@
                   "no": "Aktiver inching",
                   "de": "Inching aktivieren",
                   "es": "Activar inching",
-                  "it": "Abilita Inching"
+                  "it": "Abilita Inching",
+                  "fr": "Activer l'inching",
+                  "da": "Aktivér inching",
+                  "pl": "Włącz inching"
                 },
                 "hint": {
                   "en": "Automatically turn off/on after a set time.",
@@ -408,7 +495,10 @@
                   "no": "Slå av/på automatisk etter en angitt tid.",
                   "de": "Schaltet nach einer festgelegten Zeit automatisch aus/ein.",
                   "es": "Apaga/enciende automáticamente tras un tiempo establecido.",
-                  "it": "Spegne/accende automaticamente dopo un tempo impostato."
+                  "it": "Spegne/accende automaticamente dopo un tempo impostato.",
+                  "fr": "Éteindre/allumer automatiquement après un délai défini.",
+                  "da": "Sluk/tænd automatisk efter en angivet tid.",
+                  "pl": "Automatycznie wyłącz/włącz po ustawionym czasie."
                 }
               },
               {
@@ -421,7 +511,10 @@
                   "no": "Inching-tid (sekunder)",
                   "de": "Inching-Zeit (Sekunden)",
                   "es": "Tiempo de inching (segundos)",
-                  "it": "Tempo di Inching (secondi)"
+                  "it": "Tempo di Inching (secondi)",
+                  "fr": "Durée d'inching (secondes)",
+                  "da": "Inching-tid (sekunder)",
+                  "pl": "Czas inching (sekundy)"
                 },
                 "value": 1,
                 "min": 0.5,
@@ -438,7 +531,10 @@
                   "no": "Status",
                   "de": "Status",
                   "es": "Estado",
-                  "it": "Stato"
+                  "it": "Stato",
+                  "fr": "État",
+                  "da": "Status",
+                  "pl": "Stan"
                 },
                 "hint": {
                   "en": "Choose whether to turn on or off after the set time.",
@@ -447,7 +543,10 @@
                   "no": "Velg om enheten skal slås på eller av etter den angitte tiden.",
                   "de": "Wähle, ob nach der festgelegten Zeit ein- oder ausgeschaltet werden soll.",
                   "es": "Elige si encender o apagar después del tiempo establecido.",
-                  "it": "Scegli se accendere o spegnere dopo il tempo impostato."
+                  "it": "Scegli se accendere o spegnere dopo il tempo impostato.",
+                  "fr": "Choisissez d'allumer ou d'éteindre après le délai défini.",
+                  "da": "Vælg, om der skal tændes eller slukkes efter den angivne tid.",
+                  "pl": "Wybierz, czy włączyć, czy wyłączyć po ustawionym czasie."
                 },
                 "value": "on",
                 "values": [
@@ -460,7 +559,10 @@
                       "no": "Automatisk på",
                       "de": "Auto-Ein",
                       "es": "Autoencendido",
-                      "it": "Auto-acceso"
+                      "it": "Auto-acceso",
+                      "fr": "Allumage auto",
+                      "da": "Auto-tænd",
+                      "pl": "Auto-włączanie"
                     }
                   },
                   {
@@ -472,7 +574,10 @@
                       "no": "Automatisk av",
                       "de": "Auto-Aus",
                       "es": "Autoapagado",
-                      "it": "Auto-spento"
+                      "it": "Auto-spento",
+                      "fr": "Extinction auto",
+                      "da": "Auto-sluk",
+                      "pl": "Auto-wyłączanie"
                     }
                   }
                 ]
@@ -491,7 +596,10 @@
         "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt. To enheter opprettes, én per kanal.",
         "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente. Se crearán dos dispositivos, uno por canal.",
         "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente. Verranno creati due dispositivi, uno per canale.",
-        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt. Es werden zwei Geräte angelegt, eines pro Kanal."
+        "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt. Es werden zwei Geräte angelegt, eines pro Kanal.",
+        "fr": "Appuyez sur le bouton du dessus environ 10 secondes jusqu'à ce que la LED verte clignote rapidement. Deux appareils seront créés, un par canal.",
+        "da": "Hold knappen på toppen inde i ca. 10 sekunder, til den grønne LED blinker hurtigt. Der oprettes to enheder, én pr. kanal.",
+        "pl": "Przytrzymaj przycisk na górze przez około 10 sekund, aż zielona dioda zacznie szybko migać. Zostaną utworzone dwa urządzenia, po jednym na kanał."
       }
     }
   },
