@@ -2,6 +2,9 @@
   "id": "SNZB-02WD",
   "name": {
     "en": "Thermometer SNZB-02WD",
+    "nl": "Thermometer SNZB-02WD",
+    "sv": "Termometer SNZB-02WD",
+    "no": "Termometer SNZB-02WD",
     "es": "Termómetro SNZB-02WD",
     "it": "Termometro SNZB-02WD",
     "de": "Thermometer SNZB-02WD"
@@ -19,6 +22,9 @@
     "learnmode": {
       "instruction": {
         "en": "Press button on side for approx 10 seconds until the red LED blinks rapidly.",
+        "nl": "Druk ongeveer 10 seconden op de knop aan de zijkant tot de rode led snel knippert.",
+        "sv": "Tryck på knappen på sidan i cirka 10 sekunder tills den röda lysdioden blinkar snabbt.",
+        "no": "Trykk på knappen på siden i ca. 10 sekunder til den røde lysdioden blinker raskt.",
         "es": "Pulsa el botón lateral durante aprox. 10 segundos hasta que el LED rojo parpadee rápidamente.",
         "it": "Premi il pulsante laterale per circa 10 secondi fino a quando il LED rosso lampeggia rapidamente.",
         "de": "Seitliche Taste ca. 10 Sekunden drücken, bis die rote LED schnell blinkt."

@@ -1,13 +1,31 @@
 {
   "id": "set_ui_onoff",
   "title": {
-    "en": "Set switch status (UI only)"
+    "en": "Set switch status (UI only)",
+    "nl": "Schakelaarstatus instellen (alleen weergave)",
+    "sv": "Ange brytarstatus (endast gränssnitt)",
+    "no": "Angi bryterstatus (kun grensesnitt)",
+    "de": "Schalterstatus setzen (nur Anzeige)",
+    "es": "Establecer estado del interruptor (solo interfaz)",
+    "it": "Imposta stato dell'interruttore (solo interfaccia)"
   },
   "titleFormatted": {
-    "en": "Set to [[status]]"
+    "en": "Set to [[status]]",
+    "nl": "Instellen op [[status]]",
+    "sv": "Ange till [[status]]",
+    "no": "Sett til [[status]]",
+    "de": "Auf [[status]] setzen",
+    "es": "Establecer en [[status]]",
+    "it": "Imposta su [[status]]"
   },
   "hint": {
-    "en": "Updates the switch's on/off status in the Homey app without actually physically toggling the relay via Zigbee."
+    "en": "Updates the switch's on/off status in the Homey app without actually physically toggling the relay via Zigbee.",
+    "nl": "Werkt de aan/uit-status van de schakelaar in de Homey-app bij zonder het relais via Zigbee echt te schakelen.",
+    "sv": "Uppdaterar brytarens på/av-status i Homey-appen utan att faktiskt slå om reläet via Zigbee.",
+    "no": "Oppdaterer bryterens av/på-status i Homey-appen uten å faktisk slå om reléet via Zigbee.",
+    "de": "Aktualisiert den Ein/Aus-Status des Schalters in der Homey-App, ohne das Relais über Zigbee tatsächlich zu schalten.",
+    "es": "Actualiza el estado encendido/apagado del interruptor en la app Homey sin conmutar físicamente el relé por Zigbee.",
+    "it": "Aggiorna lo stato acceso/spento dell'interruttore nell'app Homey senza commutare fisicamente il relè tramite Zigbee."
   },
   "args": [
     {
@@ -22,19 +40,37 @@
         {
           "id": "on",
           "label": {
-            "en": "On"
+            "en": "On",
+            "nl": "Aan",
+            "sv": "På",
+            "no": "På",
+            "de": "Ein",
+            "es": "Encendido",
+            "it": "Acceso"
           }
         },
         {
           "id": "off",
           "label": {
-            "en": "Off"
+            "en": "Off",
+            "nl": "Uit",
+            "sv": "Av",
+            "no": "Av",
+            "de": "Aus",
+            "es": "Apagado",
+            "it": "Spento"
           }
         },
         {
           "id": "toggle",
           "label": {
-            "en": "Toggle"
+            "en": "Toggle",
+            "nl": "Omschakelen",
+            "sv": "Växla",
+            "no": "Veksle",
+            "de": "Umschalten",
+            "es": "Alternar",
+            "it": "Alterna"
           }
         }
       ]

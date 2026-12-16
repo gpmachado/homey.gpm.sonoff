@@ -8,12 +8,18 @@
       "id": "ZBMINIR2:click",
       "title": {
         "en": "Single click",
+        "nl": "Enkele klik",
+        "sv": "Enkelklick",
+        "no": "Enkeltklikk",
         "de": "Einzelklick",
         "es": "Pulsación única",
         "it": "Pressione singola"
       },
       "hint": {
         "en": "This trigger fires when the physical switch is pressed and the 'Detach Relay' setting is enabled.",
+        "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar wordt ingedrukt en de instelling 'Relais loskoppelen' is ingeschakeld.",
+        "sv": "Denna utlösare aktiveras när den fysiska brytaren trycks och inställningen 'Frikoppla relä' är aktiverad.",
+        "no": "Denne utløseren aktiveres når den fysiske bryteren trykkes og innstillingen 'Frakoble relé' er aktivert.",
         "de": "Dieser Auslöser wird aktiviert, wenn der physische Schalter gedrückt wird und die Einstellung 'Relais trennen' aktiviert ist.",
         "es": "Este disparador se activa cuando se pulsa el interruptor físico y la opción 'Separar relé' está activada.",
         "it": "Questo trigger si attiva quando l'interruttore fisico viene premuto e l'impostazione 'Scollega relè' è abilitata."

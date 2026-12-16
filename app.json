@@ -12,7 +12,13 @@
     "en": "My Sonoff Devices"
   },
   "description": {
-    "en": "My Sonoff Devices"
+    "en": "My Sonoff Devices",
+    "nl": "Mijn Sonoff-apparaten",
+    "sv": "Mina Sonoff-enheter",
+    "no": "Mine Sonoff-enheter",
+    "de": "Meine Sonoff-Geräte",
+    "es": "Mis dispositivos Sonoff",
+    "it": "I miei dispositivi Sonoff"
   },
   "category": [
     "appliances"
@@ -61,12 +67,18 @@
         "id": "mini_zb1gp_reset_consumption",
         "title": {
           "en": "Reset accumulated consumption",
+          "nl": "Opgebouwd verbruik resetten",
+          "sv": "Återställ ackumulerad förbrukning",
+          "no": "Tilbakestill akkumulert forbruk",
           "es": "Restablecer consumo acumulado",
           "it": "Reimposta il consumo accumulato",
           "de": "Akkumulierten Verbrauch zurücksetzen"
         },
         "hint": {
           "en": "Sends the energy meter reset command, identified via sniffer analysis and confirmed working on real hardware.",
+          "nl": "Stuurt het resetcommando voor de energiemeter, gevonden met snifferanalyse en getest op echte hardware.",
+          "sv": "Skickar återställningskommandot för energimätaren, identifierat med snifferanalys och bekräftat på riktig hårdvara.",
+          "no": "Sender tilbakestillingskommandoen for energimåleren, funnet med snifferanalyse og bekreftet på ekte maskinvare.",
           "es": "Envía el comando de reinicio del medidor de energía, identificado mediante análisis con sniffer y confirmado en hardware real.",
           "it": "Invia il comando di reset del contatore di energia, identificato tramite analisi con sniffer e confermato su hardware reale.",
           "de": "Sendet den Reset-Befehl für den Energiezähler, ermittelt durch Sniffer-Analyse und auf echter Hardware bestätigt."
@@ -82,13 +94,31 @@
       {
         "id": "set_ui_onoff",
         "title": {
-          "en": "Set switch status (UI only)"
+          "en": "Set switch status (UI only)",
+          "nl": "Schakelaarstatus instellen (alleen weergave)",
+          "sv": "Ange brytarstatus (endast gränssnitt)",
+          "no": "Angi bryterstatus (kun grensesnitt)",
+          "de": "Schalterstatus setzen (nur Anzeige)",
+          "es": "Establecer estado del interruptor (solo interfaz)",
+          "it": "Imposta stato dell'interruttore (solo interfaccia)"
         },
         "titleFormatted": {
-          "en": "Set to [[status]]"
+          "en": "Set to [[status]]",
+          "nl": "Instellen op [[status]]",
+          "sv": "Ange till [[status]]",
+          "no": "Sett til [[status]]",
+          "de": "Auf [[status]] setzen",
+          "es": "Establecer en [[status]]",
+          "it": "Imposta su [[status]]"
         },
         "hint": {
-          "en": "Updates the switch's on/off status in the Homey app without actually physically toggling the relay via Zigbee."
+          "en": "Updates the switch's on/off status in the Homey app without actually physically toggling the relay via Zigbee.",
+          "nl": "Werkt de aan/uit-status van de schakelaar in de Homey-app bij zonder het relais via Zigbee echt te schakelen.",
+          "sv": "Uppdaterar brytarens på/av-status i Homey-appen utan att faktiskt slå om reläet via Zigbee.",
+          "no": "Oppdaterer bryterens av/på-status i Homey-appen uten å faktisk slå om reléet via Zigbee.",
+          "de": "Aktualisiert den Ein/Aus-Status des Schalters in der Homey-App, ohne das Relais über Zigbee tatsächlich zu schalten.",
+          "es": "Actualiza el estado encendido/apagado del interruptor en la app Homey sin conmutar físicamente el relé por Zigbee.",
+          "it": "Aggiorna lo stato acceso/spento dell'interruttore nell'app Homey senza commutare fisicamente il relè tramite Zigbee."
         },
         "args": [
           {
@@ -103,19 +133,37 @@
               {
                 "id": "on",
                 "label": {
-                  "en": "On"
+                  "en": "On",
+                  "nl": "Aan",
+                  "sv": "På",
+                  "no": "På",
+                  "de": "Ein",
+                  "es": "Encendido",
+                  "it": "Acceso"
                 }
               },
               {
                 "id": "off",
                 "label": {
-                  "en": "Off"
+                  "en": "Off",
+                  "nl": "Uit",
+                  "sv": "Av",
+                  "no": "Av",
+                  "de": "Aus",
+                  "es": "Apagado",
+                  "it": "Spento"
                 }
               },
               {
                 "id": "toggle",
                 "label": {
-                  "en": "Toggle"
+                  "en": "Toggle",
+                  "nl": "Omschakelen",
+                  "sv": "Växla",
+                  "no": "Veksle",
+                  "de": "Umschalten",
+                  "es": "Alternar",
+                  "it": "Alterna"
                 }
               }
             ]
@@ -128,12 +176,18 @@
         "id": "BASIC-ZB1GSP:protection_tripped",
         "title": {
           "en": "Protection tripped",
+          "nl": "Beveiliging geactiveerd",
+          "sv": "Skyddet löste ut",
+          "no": "Vernet løste ut",
           "de": "Schutz ausgelöst",
           "es": "Protección disparada",
           "it": "Protezione intervenuta"
         },
         "hint": {
           "en": "The relay opened because a limit was crossed. The device does not say which one: the app compares the readings of the trip with the limits enabled in the settings.",
+          "nl": "Het relais is geopend omdat een grenswaarde werd overschreden. Het apparaat zegt niet welke: de app vergelijkt de metingen bij het uitschakelen met de grenswaarden die in de instellingen zijn ingeschakeld.",
+          "sv": "Reläet öppnade eftersom ett gränsvärde passerades. Enheten talar inte om vilket: appen jämför mätvärdena vid utlösningen med de gränsvärden som är aktiverade i inställningarna.",
+          "no": "Reléet åpnet fordi en grenseverdi ble passert. Enheten sier ikke hvilken: appen sammenligner målingene ved utløsningen med grenseverdiene som er aktivert i innstillingene.",
           "de": "Das Relais hat geöffnet, weil ein Limit überschritten wurde. Das Gerät sagt nicht welches: die App vergleicht die Messwerte beim Auslösen mit den aktivierten Limits.",
           "es": "El relé se abrió porque se superó un límite. El dispositivo no indica cuál: la app compara las lecturas del disparo con los límites activados en los ajustes.",
           "it": "Il relè si è aperto perché è stato superato un limite. Il dispositivo non dice quale: l'app confronta le letture dell'intervento con i limiti attivi nelle impostazioni."
@@ -144,6 +198,9 @@
             "type": "number",
             "title": {
               "en": "Trip current (A)",
+              "nl": "Stroom bij uitschakelen (A)",
+              "sv": "Ström vid utlösning (A)",
+              "no": "Strøm ved utløsning (A)",
               "de": "Strom bei Auslösung (A)",
               "es": "Corriente al disparar (A)",
               "it": "Corrente all'intervento (A)"
@@ -155,6 +212,9 @@
             "type": "number",
             "title": {
               "en": "Trip voltage (V)",
+              "nl": "Spanning bij uitschakelen (V)",
+              "sv": "Spänning vid utlösning (V)",
+              "no": "Spenning ved utløsning (V)",
               "de": "Spannung bei Auslösung (V)",
               "es": "Tensión al disparar (V)",
               "it": "Tensione all'intervento (V)"
@@ -166,6 +226,9 @@
             "type": "number",
             "title": {
               "en": "Trip power (W)",
+              "nl": "Vermogen bij uitschakelen (W)",
+              "sv": "Effekt vid utlösning (W)",
+              "no": "Effekt ved utløsning (W)",
               "de": "Leistung bei Auslösung (W)",
               "es": "Potencia al disparar (W)",
               "it": "Potenza all'intervento (W)"
@@ -175,6 +238,9 @@
         ],
         "titleFormatted": {
           "en": "Protection tripped by [[limit]]",
+          "nl": "Beveiliging geactiveerd door [[limit]]",
+          "sv": "Skyddet löste ut av [[limit]]",
+          "no": "Vernet løste ut av [[limit]]",
           "de": "Schutz ausgelöst durch [[limit]]",
           "es": "Protección disparada por [[limit]]",
           "it": "Protezione intervenuta per [[limit]]"
@@ -193,6 +259,9 @@
                 "id": "any",
                 "title": {
                   "en": "any limit",
+                  "nl": "een grenswaarde",
+                  "sv": "valfritt gränsvärde",
+                  "no": "en grenseverdi",
                   "de": "beliebiges Limit",
                   "es": "cualquier límite",
                   "it": "qualsiasi limite"
@@ -202,6 +271,9 @@
                 "id": "current",
                 "title": {
                   "en": "current",
+                  "nl": "stroom",
+                  "sv": "ström",
+                  "no": "strøm",
                   "de": "Strom",
                   "es": "corriente",
                   "it": "corrente"
@@ -211,6 +283,9 @@
                 "id": "voltage",
                 "title": {
                   "en": "voltage",
+                  "nl": "spanning",
+                  "sv": "spänning",
+                  "no": "spenning",
                   "de": "Spannung",
                   "es": "tensión",
                   "it": "tensione"
@@ -220,6 +295,9 @@
                 "id": "power",
                 "title": {
                   "en": "power",
+                  "nl": "vermogen",
+                  "sv": "effekt",
+                  "no": "effekt",
                   "de": "Leistung",
                   "es": "potencia",
                   "it": "potenza"
@@ -233,12 +311,18 @@
         "id": "MINI-ZB1GP_device_rejoined",
         "title": {
           "en": "Reconnected after power cut",
+          "nl": "Opnieuw verbonden na stroomonderbreking",
+          "sv": "Återansluten efter strömavbrott",
+          "no": "Koblet til igjen etter strømbrudd",
           "de": "Nach Stromausfall wieder verbunden",
           "es": "Reconectado tras un corte de energía",
           "it": "Riconnesso dopo un'interruzione di corrente"
         },
         "hint": {
           "en": "Fires when this device reconnects to the Zigbee network after a power cut.",
+          "nl": "Wordt geactiveerd wanneer dit apparaat na een stroomonderbreking opnieuw verbinding maakt met het Zigbee-netwerk.",
+          "sv": "Utlöses när enheten återansluter till Zigbee-nätverket efter ett strömavbrott.",
+          "no": "Utløses når enheten kobler seg til Zigbee-nettverket igjen etter et strømbrudd.",
           "de": "Wird ausgelöst, wenn sich dieses Gerät nach einem Stromausfall erneut mit dem Zigbee-Netzwerk verbindet.",
           "es": "Se activa cuando este dispositivo se reconecta a la red Zigbee tras un corte de energía.",
           "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente."
@@ -255,12 +339,18 @@
         "id": "MINI-ZB2GS_device_rejoined",
         "title": {
           "en": "Reconnected after power cut",
+          "nl": "Opnieuw verbonden na stroomonderbreking",
+          "sv": "Återansluten efter strömavbrott",
+          "no": "Koblet til igjen etter strømbrudd",
           "de": "Nach Stromausfall wieder verbunden",
           "es": "Reconectado tras un corte de energía",
           "it": "Riconnesso dopo un'interruzione di corrente"
         },
         "hint": {
           "en": "Fires when this device reconnects to the Zigbee network after a power cut.",
+          "nl": "Wordt geactiveerd wanneer dit apparaat na een stroomonderbreking opnieuw verbinding maakt met het Zigbee-netwerk.",
+          "sv": "Utlöses när enheten återansluter till Zigbee-nätverket efter ett strömavbrott.",
+          "no": "Utløses når enheten kobler seg til Zigbee-nettverket igjen etter et strømbrudd.",
           "de": "Wird ausgelöst, wenn sich dieses Gerät nach einem Stromausfall erneut mit dem Zigbee-Netzwerk verbindet.",
           "es": "Se activa cuando este dispositivo se reconecta a la red Zigbee tras un corte de energía.",
           "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente."
@@ -277,12 +367,18 @@
         "id": "MINI-ZB2GS:click",
         "title": {
           "en": "Single click",
+          "nl": "Enkele klik",
+          "sv": "Enkelklick",
+          "no": "Enkeltklikk",
           "de": "Einzelklick",
           "es": "Pulsación única",
           "it": "Pressione singola"
         },
         "hint": {
           "en": "This trigger fires when this channel's physical switch is pressed and the 'Detach Relay' setting is enabled.",
+          "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar van dit kanaal wordt ingedrukt en de instelling 'Relais loskoppelen' is ingeschakeld.",
+          "sv": "Denna utlösare aktiveras när kanalens fysiska brytare trycks och inställningen 'Frikoppla relä' är aktiverad.",
+          "no": "Denne utløseren aktiveres når kanalens fysiske bryter trykkes og innstillingen 'Frakoble relé' er aktivert.",
           "de": "Dieser Auslöser wird aktiviert, wenn der physische Schalter dieses Kanals gedrückt wird und die Einstellung 'Relais trennen' aktiviert ist.",
           "es": "Este disparador se activa cuando se pulsa el interruptor físico de este canal y la opción 'Separar relé' está activada.",
           "it": "Questo trigger si attiva quando l'interruttore fisico di questo canale viene premuto e l'impostazione 'Scollega relè' è abilitata."
@@ -299,12 +395,18 @@
         "id": "MINI-ZBD_device_rejoined",
         "title": {
           "en": "Reconnected after power cut",
+          "nl": "Opnieuw verbonden na stroomonderbreking",
+          "sv": "Återansluten efter strömavbrott",
+          "no": "Koblet til igjen etter strømbrudd",
           "de": "Nach Stromausfall wieder verbunden",
           "es": "Reconectado tras un corte de energía",
           "it": "Riconnesso dopo un'interruzione di corrente"
         },
         "hint": {
           "en": "Fires when this device reconnects to the Zigbee network after a power cut.",
+          "nl": "Wordt geactiveerd wanneer dit apparaat na een stroomonderbreking opnieuw verbinding maakt met het Zigbee-netwerk.",
+          "sv": "Utlöses när enheten återansluter till Zigbee-nätverket efter ett strömavbrott.",
+          "no": "Utløses når enheten kobler seg til Zigbee-nettverket igjen etter et strømbrudd.",
           "de": "Wird ausgelöst, wenn sich dieses Gerät nach einem Stromausfall erneut mit dem Zigbee-Netzwerk verbindet.",
           "es": "Se activa cuando este dispositivo se reconecta a la red Zigbee tras un corte de energía.",
           "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente."
@@ -321,12 +423,18 @@
         "id": "MINI-ZBD:click",
         "title": {
           "en": "Single click",
+          "nl": "Enkele klik",
+          "sv": "Enkelklick",
+          "no": "Enkeltklikk",
           "de": "Einzelklick",
           "es": "Pulsación única",
           "it": "Pressione singola"
         },
         "hint": {
           "en": "This trigger fires when the physical switch is pressed and the 'Detach Relay' setting is enabled.",
+          "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar wordt ingedrukt en de instelling 'Relais loskoppelen' is ingeschakeld.",
+          "sv": "Denna utlösare aktiveras när den fysiska brytaren trycks och inställningen 'Frikoppla relä' är aktiverad.",
+          "no": "Denne utløseren aktiveres når den fysiske bryteren trykkes og innstillingen 'Frakoble relé' er aktivert.",
           "de": "Dieser Auslöser wird aktiviert, wenn der physische Schalter gedrückt wird und die Einstellung 'Relais trennen' aktiviert ist.",
           "es": "Este disparador se activa cuando se pulsa el interruptor físico y la opción 'Separar relé' está activada.",
           "it": "Questo trigger si attiva quando l'interruttore fisico viene premuto e l'impostazione 'Scollega relè' è abilitata."
@@ -343,12 +451,18 @@
         "id": "ZBMINIR2_device_rejoined",
         "title": {
           "en": "Reconnected after power cut",
+          "nl": "Opnieuw verbonden na stroomonderbreking",
+          "sv": "Återansluten efter strömavbrott",
+          "no": "Koblet til igjen etter strømbrudd",
           "de": "Nach Stromausfall wieder verbunden",
           "es": "Reconectado tras un corte de energía",
           "it": "Riconnesso dopo un'interruzione di corrente"
         },
         "hint": {
           "en": "Fires when this device reconnects to the Zigbee network after a power cut.",
+          "nl": "Wordt geactiveerd wanneer dit apparaat na een stroomonderbreking opnieuw verbinding maakt met het Zigbee-netwerk.",
+          "sv": "Utlöses när enheten återansluter till Zigbee-nätverket efter ett strömavbrott.",
+          "no": "Utløses når enheten kobler seg til Zigbee-nettverket igjen etter et strømbrudd.",
           "de": "Wird ausgelöst, wenn sich dieses Gerät nach einem Stromausfall erneut mit dem Zigbee-Netzwerk verbindet.",
           "es": "Se activa cuando este dispositivo se reconecta a la red Zigbee tras un corte de energía.",
           "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente."
@@ -365,12 +479,18 @@
         "id": "ZBMINIR2:click",
         "title": {
           "en": "Single click",
+          "nl": "Enkele klik",
+          "sv": "Enkelklick",
+          "no": "Enkeltklikk",
           "de": "Einzelklick",
           "es": "Pulsación única",
           "it": "Pressione singola"
         },
         "hint": {
           "en": "This trigger fires when the physical switch is pressed and the 'Detach Relay' setting is enabled.",
+          "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar wordt ingedrukt en de instelling 'Relais loskoppelen' is ingeschakeld.",
+          "sv": "Denna utlösare aktiveras när den fysiska brytaren trycks och inställningen 'Frikoppla relä' är aktiverad.",
+          "no": "Denne utløseren aktiveres når den fysiske bryteren trykkes og innstillingen 'Frakoble relé' er aktivert.",
           "de": "Dieser Auslöser wird aktiviert, wenn der physische Schalter gedrückt wird und die Einstellung 'Relais trennen' aktiviert ist.",
           "es": "Este disparador se activa cuando se pulsa el interruptor físico y la opción 'Separar relé' está activada.",
           "it": "Questo trigger si attiva quando l'interruttore fisico viene premuto e l'impostazione 'Scollega relè' è abilitata."
@@ -401,6 +521,9 @@
       "id": "BASIC-ZB1GSP",
       "name": {
         "en": "Sonoff Basic DIN Rail Switch ZB1GSP (with power monitoring)",
+        "nl": "Sonoff Basic DIN-railschakelaar ZB1GSP (met vermogensmeting)",
+        "sv": "Sonoff Basic DIN-skenebrytare ZB1GSP (med effektmätning)",
+        "no": "Sonoff Basic DIN-skinnebryter ZB1GSP (med effektmåling)",
         "es": "Interruptor Sonoff Basic DIN Rail ZB1GSP (con medición de energía)",
         "it": "Interruttore Sonoff Basic DIN Rail ZB1GSP (con misurazione di potenza)",
         "de": "Sonoff Basic DIN Rail Schalter ZB1GSP (mit Leistungsmessung)"
@@ -419,17 +542,35 @@
       "capabilitiesOptions": {
         "meter_power.today": {
           "title": {
-            "en": "Energy today"
+            "en": "Energy today",
+            "nl": "Energie vandaag",
+            "sv": "Energi i dag",
+            "no": "Energi i dag",
+            "de": "Energie heute",
+            "es": "Energía hoy",
+            "it": "Energia oggi"
           }
         },
         "meter_power.month": {
           "title": {
-            "en": "Energy this month"
+            "en": "Energy this month",
+            "nl": "Energie deze maand",
+            "sv": "Energi denna månad",
+            "no": "Energi denne måneden",
+            "de": "Energie diesen Monat",
+            "es": "Energía este mes",
+            "it": "Energia questo mese"
           }
         },
         "alarm_generic": {
           "title": {
-            "en": "Overload protection"
+            "en": "Overload protection",
+            "nl": "Overbelastingsbeveiliging",
+            "sv": "Överbelastningsskydd",
+            "no": "Overbelastningsvern",
+            "de": "Überlastschutz",
+            "es": "Protección contra sobrecarga",
+            "it": "Protezione da sovraccarico"
           }
         }
       },
@@ -463,6 +604,9 @@
           "image": "/drivers/BASIC-ZB1GSP/assets/learn.svg",
           "instruction": {
             "en": "Press the button on the top for approx 10 seconds until the green LED blinks rapidly.",
+            "nl": "Druk ongeveer 10 seconden op de knop bovenop tot de groene led snel knippert.",
+            "sv": "Tryck på knappen ovanpå i cirka 10 sekunder tills den gröna lysdioden blinkar snabbt.",
+            "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt.",
             "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente.",
             "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente.",
             "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt."
@@ -474,37 +618,73 @@
           "id": "network_indicator",
           "type": "checkbox",
           "label": {
-            "en": "Network indicator LED"
+            "en": "Network indicator LED",
+            "nl": "Netwerk-led",
+            "sv": "Nätverks-LED",
+            "no": "Nettverks-LED",
+            "de": "Netzwerk-LED",
+            "es": "LED indicador de red",
+            "it": "LED indicatore di rete"
           },
           "value": true,
           "hint": {
-            "en": "Turn the blue network status LED on or off."
+            "en": "Turn the blue network status LED on or off.",
+            "nl": "Zet de blauwe netwerkstatus-led aan of uit.",
+            "sv": "Slå på eller av den blå lysdioden för nätverksstatus.",
+            "no": "Slå den blå lysdioden for nettverksstatus av eller på.",
+            "de": "Schaltet die blaue Netzwerkstatus-LED ein oder aus.",
+            "es": "Enciende o apaga el LED azul de estado de red.",
+            "it": "Accende o spegne il LED blu di stato della rete."
           }
         },
         {
           "id": "power_on_behavior",
           "type": "dropdown",
           "label": {
-            "en": "Power-on behavior"
+            "en": "Power-on behavior",
+            "nl": "Gedrag bij inschakelen",
+            "sv": "Beteende vid tillslag",
+            "no": "Oppførsel ved påslag",
+            "de": "Einschaltverhalten",
+            "es": "Comportamiento al encender",
+            "it": "Comportamento all'accensione"
           },
           "value": "off",
           "values": [
             {
               "id": "off",
               "label": {
-                "en": "Off"
+                "en": "Off",
+                "nl": "Uit",
+                "sv": "Av",
+                "no": "Av",
+                "de": "Aus",
+                "es": "Apagado",
+                "it": "Spento"
               }
             },
             {
               "id": "on",
               "label": {
-                "en": "On"
+                "en": "On",
+                "nl": "Aan",
+                "sv": "På",
+                "no": "På",
+                "de": "Ein",
+                "es": "Encendido",
+                "it": "Acceso"
               }
             },
             {
               "id": "last_state",
               "label": {
-                "en": "Last state"
+                "en": "Last state",
+                "nl": "Laatste status",
+                "sv": "Senaste läge",
+                "no": "Siste tilstand",
+                "de": "Letzter Zustand",
+                "es": "Último estado",
+                "it": "Ultimo stato"
               }
             }
           ]
@@ -512,17 +692,35 @@
         {
           "type": "group",
           "label": {
-            "en": "Inching"
+            "en": "Inching",
+            "nl": "Inching",
+            "sv": "Inching",
+            "no": "Inching",
+            "de": "Inching",
+            "es": "Inching",
+            "it": "Inching"
           },
           "children": [
             {
               "id": "inching_control",
               "type": "checkbox",
               "label": {
-                "en": "Enable"
+                "en": "Enable",
+                "nl": "Inschakelen",
+                "sv": "Aktivera",
+                "no": "Aktiver",
+                "de": "Aktivieren",
+                "es": "Activar",
+                "it": "Abilita"
               },
               "hint": {
-                "en": "Automatically turn off/on after a specified time"
+                "en": "Automatically turn off/on after a specified time",
+                "nl": "Na een opgegeven tijd automatisch uit-/aanzetten",
+                "sv": "Stäng av/slå på automatiskt efter en angiven tid",
+                "no": "Slå av/på automatisk etter en angitt tid",
+                "de": "Nach einer festgelegten Zeit automatisch aus-/einschalten",
+                "es": "Apagar/encender automáticamente tras un tiempo definido",
+                "it": "Spegne/accende automaticamente dopo un tempo stabilito"
               },
               "value": false
             },
@@ -530,23 +728,47 @@
               "id": "inching_mode",
               "type": "dropdown",
               "label": {
-                "en": "Action"
+                "en": "Action",
+                "nl": "Actie",
+                "sv": "Åtgärd",
+                "no": "Handling",
+                "de": "Aktion",
+                "es": "Acción",
+                "it": "Azione"
               },
               "hint": {
-                "en": "Turn off after turning on, or turn on after turning off"
+                "en": "Turn off after turning on, or turn on after turning off",
+                "nl": "Uitschakelen na inschakelen, of inschakelen na uitschakelen",
+                "sv": "Stäng av efter tillslag, eller slå på efter frånslag",
+                "no": "Slå av etter påslag, eller slå på etter avslag",
+                "de": "Nach dem Einschalten ausschalten oder nach dem Ausschalten einschalten",
+                "es": "Apagar después de encender, o encender después de apagar",
+                "it": "Spegne dopo l'accensione, oppure accende dopo lo spegnimento"
               },
               "value": "off",
               "values": [
                 {
                   "id": "off",
                   "label": {
-                    "en": "Turn off after on"
+                    "en": "Turn off after on",
+                    "nl": "Uit na aan",
+                    "sv": "Av efter på",
+                    "no": "Av etter på",
+                    "de": "Nach Ein ausschalten",
+                    "es": "Apagar tras encender",
+                    "it": "Spegni dopo l'accensione"
                   }
                 },
                 {
                   "id": "on",
                   "label": {
-                    "en": "Turn on after off"
+                    "en": "Turn on after off",
+                    "nl": "Aan na uit",
+                    "sv": "På efter av",
+                    "no": "På etter av",
+                    "de": "Nach Aus einschalten",
+                    "es": "Encender tras apagar",
+                    "it": "Accendi dopo lo spegnimento"
                   }
                 }
               ]
@@ -555,10 +777,22 @@
               "id": "inching_time",
               "type": "number",
               "label": {
-                "en": "Time (seconds)"
+                "en": "Time (seconds)",
+                "nl": "Tijd (seconden)",
+                "sv": "Tid (sekunder)",
+                "no": "Tid (sekunder)",
+                "de": "Zeit (Sekunden)",
+                "es": "Tiempo (segundos)",
+                "it": "Tempo (secondi)"
               },
               "hint": {
-                "en": "Time before automatic action (0.5 - 3599.5 seconds)"
+                "en": "Time before automatic action (0.5 - 3599.5 seconds)",
+                "nl": "Tijd tot de automatische actie (0,5 - 3599,5 seconden)",
+                "sv": "Tid före automatisk åtgärd (0,5 - 3599,5 sekunder)",
+                "no": "Tid før automatisk handling (0,5 - 3599,5 sekunder)",
+                "de": "Zeit bis zur automatischen Aktion (0,5 - 3599,5 Sekunden)",
+                "es": "Tiempo antes de la acción automática (0,5 - 3599,5 segundos)",
+                "it": "Tempo prima dell'azione automatica (0,5 - 3599,5 secondi)"
               },
               "value": 1,
               "min": 0.5,
@@ -570,14 +804,26 @@
         {
           "type": "group",
           "label": {
-            "en": "Overload protection"
+            "en": "Overload protection",
+            "nl": "Overbelastingsbeveiliging",
+            "sv": "Överbelastningsskydd",
+            "no": "Overbelastningsvern",
+            "de": "Überlastschutz",
+            "es": "Protección contra sobrecarga",
+            "it": "Protezione da sovraccarico"
           },
           "children": [
             {
               "id": "current_protect_enabled",
               "type": "checkbox",
               "label": {
-                "en": "Enable overcurrent protection"
+                "en": "Enable overcurrent protection",
+                "nl": "Overstroombeveiliging inschakelen",
+                "sv": "Aktivera överströmsskydd",
+                "no": "Aktiver overstrømsvern",
+                "de": "Überstromschutz aktivieren",
+                "es": "Activar protección contra sobrecorriente",
+                "it": "Abilita protezione da sovracorrente"
               },
               "value": false
             },
@@ -585,21 +831,39 @@
               "id": "max_current_protect",
               "type": "number",
               "label": {
-                "en": "Max current (A)"
+                "en": "Max current (A)",
+                "nl": "Max. stroom (A)",
+                "sv": "Max ström (A)",
+                "no": "Maks. strøm (A)",
+                "de": "Max. Strom (A)",
+                "es": "Corriente máx. (A)",
+                "it": "Corrente max (A)"
               },
               "value": 32,
               "min": 0.1,
               "max": 32,
               "step": 0.1,
               "hint": {
-                "en": "The device cuts the output when a limit is exceeded."
+                "en": "The device cuts the output when a limit is exceeded.",
+                "nl": "Het apparaat schakelt de uitgang af wanneer een grenswaarde wordt overschreden.",
+                "sv": "Enheten bryter utgången när ett gränsvärde överskrids.",
+                "no": "Enheten kobler ut utgangen når en grenseverdi overskrides.",
+                "de": "Das Gerät schaltet den Ausgang ab, wenn ein Grenzwert überschritten wird.",
+                "es": "El dispositivo corta la salida cuando se supera un límite.",
+                "it": "Il dispositivo interrompe l'uscita quando un limite viene superato."
               }
             },
             {
               "id": "voltage_protect_enabled",
               "type": "checkbox",
               "label": {
-                "en": "Enable overvoltage protection"
+                "en": "Enable overvoltage protection",
+                "nl": "Overspanningsbeveiliging inschakelen",
+                "sv": "Aktivera överspänningsskydd",
+                "no": "Aktiver overspenningsvern",
+                "de": "Überspannungsschutz aktivieren",
+                "es": "Activar protección contra sobretensión",
+                "it": "Abilita protezione da sovratensione"
               },
               "value": false
             },
@@ -607,7 +871,13 @@
               "id": "max_voltage_protect",
               "type": "number",
               "label": {
-                "en": "Max voltage (V)"
+                "en": "Max voltage (V)",
+                "nl": "Max. spanning (V)",
+                "sv": "Max spänning (V)",
+                "no": "Maks. spenning (V)",
+                "de": "Max. Spannung (V)",
+                "es": "Tensión máx. (V)",
+                "it": "Tensione max (V)"
               },
               "value": 277,
               "min": 85,
@@ -618,7 +888,13 @@
               "id": "power_protect_enabled",
               "type": "checkbox",
               "label": {
-                "en": "Enable overpower protection"
+                "en": "Enable overpower protection",
+                "nl": "Oververmogenbeveiliging inschakelen",
+                "sv": "Aktivera övereffektskydd",
+                "no": "Aktiver overeffektvern",
+                "de": "Überlastleistungsschutz aktivieren",
+                "es": "Activar protección contra sobrepotencia",
+                "it": "Abilita protezione da sovrapotenza"
               },
               "value": false
             },
@@ -626,7 +902,13 @@
               "id": "max_power_protect",
               "type": "number",
               "label": {
-                "en": "Max power (W)"
+                "en": "Max power (W)",
+                "nl": "Max. vermogen (W)",
+                "sv": "Max effekt (W)",
+                "no": "Maks. effekt (W)",
+                "de": "Max. Leistung (W)",
+                "es": "Potencia máx. (W)",
+                "it": "Potenza max (W)"
               },
               "value": 7680,
               "min": 10,
@@ -637,7 +919,13 @@
               "id": "min_current_enabled",
               "type": "checkbox",
               "label": {
-                "en": "Enable minimum current"
+                "en": "Enable minimum current",
+                "nl": "Minimale stroom inschakelen",
+                "sv": "Aktivera minimiström",
+                "no": "Aktiver minimumsstrøm",
+                "de": "Mindeststrom aktivieren",
+                "es": "Activar corriente mínima",
+                "it": "Abilita corrente minima"
               },
               "value": false
             },
@@ -645,21 +933,39 @@
               "id": "min_current_protect",
               "type": "number",
               "label": {
-                "en": "Min current (A)"
+                "en": "Min current (A)",
+                "nl": "Min. stroom (A)",
+                "sv": "Min ström (A)",
+                "no": "Min. strøm (A)",
+                "de": "Min. Strom (A)",
+                "es": "Corriente mín. (A)",
+                "it": "Corrente min (A)"
               },
               "value": 0.1,
               "min": 0.1,
               "max": 32,
               "step": 0.1,
               "hint": {
-                "en": "The device cuts the output when the reading falls below the minimum."
+                "en": "The device cuts the output when the reading falls below the minimum.",
+                "nl": "Het apparaat schakelt de uitgang af wanneer de meting onder het minimum zakt.",
+                "sv": "Enheten bryter utgången när mätvärdet faller under minimivärdet.",
+                "no": "Enheten kobler ut utgangen når målingen faller under minimumsverdien.",
+                "de": "Das Gerät schaltet den Ausgang ab, wenn der Messwert unter das Minimum fällt.",
+                "es": "El dispositivo corta la salida cuando la lectura cae por debajo del mínimo.",
+                "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo."
               }
             },
             {
               "id": "min_voltage_enabled",
               "type": "checkbox",
               "label": {
-                "en": "Enable minimum voltage"
+                "en": "Enable minimum voltage",
+                "nl": "Minimale spanning inschakelen",
+                "sv": "Aktivera minimispänning",
+                "no": "Aktiver minimumsspenning",
+                "de": "Mindestspannung aktivieren",
+                "es": "Activar tensión mínima",
+                "it": "Abilita tensione minima"
               },
               "value": false
             },
@@ -667,14 +973,26 @@
               "id": "min_voltage_protect",
               "type": "number",
               "label": {
-                "en": "Min voltage (V)"
+                "en": "Min voltage (V)",
+                "nl": "Min. spanning (V)",
+                "sv": "Min spänning (V)",
+                "no": "Min. spenning (V)",
+                "de": "Min. Spannung (V)",
+                "es": "Tensión mín. (V)",
+                "it": "Tensione min (V)"
               },
               "value": 165,
               "min": 165,
               "max": 277,
               "step": 1,
               "hint": {
-                "en": "The device cuts the output when the reading falls below the minimum."
+                "en": "The device cuts the output when the reading falls below the minimum.",
+                "nl": "Het apparaat schakelt de uitgang af wanneer de meting onder het minimum zakt.",
+                "sv": "Enheten bryter utgången när mätvärdet faller under minimivärdet.",
+                "no": "Enheten kobler ut utgangen når målingen faller under minimumsverdien.",
+                "de": "Das Gerät schaltet den Ausgang ab, wenn der Messwert unter das Minimum fällt.",
+                "es": "El dispositivo corta la salida cuando la lectura cae por debajo del mínimo.",
+                "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo."
               }
             }
           ]
@@ -696,6 +1014,9 @@
       "id": "BASICZBR3",
       "name": {
         "en": "Switch (Basic ZBR3)",
+        "nl": "Schakelaar (Basic ZBR3)",
+        "sv": "Brytare (Basic ZBR3)",
+        "no": "Bryter (Basic ZBR3)",
         "es": "Interruptor (Basic ZBR3)",
         "it": "Interruttore (Basic ZBR3)",
         "de": "Schalter (Basic ZBR3)"
@@ -736,6 +1057,9 @@
           "image": "/drivers/BASICZBR3/assets/icon.svg",
           "instruction": {
             "en": "Push the button for approx 8 seconds until the LED blinks rapidly.",
+            "nl": "Druk ongeveer 8 seconden op de knop tot de led snel knippert.",
+            "sv": "Tryck på knappen i cirka 8 sekunder tills lysdioden blinkar snabbt.",
+            "no": "Trykk på knappen i ca. 8 sekunder til lysdioden blinker raskt.",
             "es": "Pulsa el botón durante aprox. 8 segundos hasta que el LED parpadee rápidamente.",
             "it": "Premi il pulsante per circa 8 secondi fino a quando il LED lampeggia rapidamente.",
             "de": "Drücke die Taste ca. 8 Sekunden, bis die LED schnell blinkt."
@@ -759,6 +1083,9 @@
       "id": "DONGLE-E_R",
       "name": {
         "en": "Sonoff Zigbee Dongle E",
+        "nl": "Sonoff Zigbee Dongle E",
+        "sv": "Sonoff Zigbee Dongle E",
+        "no": "Sonoff Zigbee Dongle E",
         "es": "Dongle Zigbee Sonoff E",
         "it": "Dongle Zigbee Sonoff E",
         "de": "Sonoff Zigbee-Dongle E"
@@ -788,6 +1115,9 @@
           "image": "/drivers/DONGLE-E_R/assets/icon.svg",
           "instruction": {
             "en": "Put the dongle in a USB slot and let it power up.",
+            "nl": "Steek de dongle in een USB-poort en laat hem opstarten.",
+            "sv": "Sätt i donglen i en USB-port och låt den starta.",
+            "no": "Sett donglen i en USB-port og la den starte opp.",
             "es": "Introduce el dongle en un puerto USB y deja que se encienda.",
             "it": "Inserisci il dongle in una porta USB e lascia che si accenda.",
             "de": "Stecke den Dongle in einen USB-Anschluss und lass ihn hochfahren."
@@ -810,6 +1140,9 @@
       "id": "DONGLE-P",
       "name": {
         "en": "Sonoff Zigbee Dongle P",
+        "nl": "Sonoff Zigbee Dongle P",
+        "sv": "Sonoff Zigbee Dongle P",
+        "no": "Sonoff Zigbee Dongle P",
         "es": "Dongle Zigbee Sonoff P",
         "it": "Dongle Zigbee Sonoff P",
         "de": "Sonoff Zigbee-Dongle P"
@@ -838,6 +1171,9 @@
           "image": "/drivers/DONGLE-P/assets/icon.svg",
           "instruction": {
             "en": "Put the dongle in a USB slot and let it power up.",
+            "nl": "Steek de dongle in een USB-poort en laat hem opstarten.",
+            "sv": "Sätt i donglen i en USB-port och låt den starta.",
+            "no": "Sett donglen i en USB-port og la den starte opp.",
             "es": "Introduce el dongle en un puerto USB y deja que se encienda.",
             "it": "Inserisci il dongle in una porta USB e lascia che si accenda.",
             "de": "Stecke den Dongle in einen USB-Anschluss und lass ihn hochfahren."
@@ -860,6 +1196,9 @@
       "id": "MINI-ZB1GP",
       "name": {
         "en": "Sonoff Energy Meter ZB1GP",
+        "nl": "Sonoff energiemeter ZB1GP",
+        "sv": "Sonoff energimätare ZB1GP",
+        "no": "Sonoff energimåler ZB1GP",
         "es": "Medidor de Energía Sonoff ZB1GP",
         "it": "Misuratore di Energia Sonoff ZB1GP",
         "de": "Sonoff Energiezähler ZB1GP"
@@ -879,36 +1218,78 @@
       "capabilitiesOptions": {
         "meter_power.today": {
           "title": {
-            "en": "Energy today"
+            "en": "Energy today",
+            "nl": "Energie vandaag",
+            "sv": "Energi i dag",
+            "no": "Energi i dag",
+            "de": "Energie heute",
+            "es": "Energía hoy",
+            "it": "Energia oggi"
           }
         },
         "meter_power.month": {
           "title": {
-            "en": "Energy this month"
+            "en": "Energy this month",
+            "nl": "Energie deze maand",
+            "sv": "Energi denna månad",
+            "no": "Energi denne måneden",
+            "de": "Energie diesen Monat",
+            "es": "Energía este mes",
+            "it": "Energia questo mese"
           }
         },
         "meter_power.exported": {
           "title": {
-            "en": "Energy exported"
+            "en": "Energy exported",
+            "nl": "Teruggeleverde energie",
+            "sv": "Exporterad energi",
+            "no": "Eksportert energi",
+            "de": "Exportierte Energie",
+            "es": "Energía exportada",
+            "it": "Energia esportata"
           }
         },
         "button.reset_consumption": {
           "maintenanceAction": true,
           "title": {
-            "en": "Reset accumulated consumption"
+            "en": "Reset accumulated consumption",
+            "nl": "Opgebouwd verbruik resetten",
+            "sv": "Återställ ackumulerad förbrukning",
+            "no": "Tilbakestill akkumulert forbruk",
+            "de": "Akkumulierten Verbrauch zurücksetzen",
+            "es": "Restablecer consumo acumulado",
+            "it": "Reimposta il consumo accumulato"
           },
           "desc": {
-            "en": "Resets the device's total energy counter to zero."
+            "en": "Resets the device's total energy counter to zero.",
+            "nl": "Zet de totale energieteller van het apparaat op nul.",
+            "sv": "Nollställer enhetens totala energiräknare.",
+            "no": "Nullstiller enhetens totale energiteller.",
+            "de": "Setzt den Gesamtenergiezähler des Geräts auf null zurück.",
+            "es": "Pone a cero el contador total de energía del dispositivo.",
+            "it": "Azzera il contatore totale di energia del dispositivo."
           }
         },
         "alarm_generic.metering_error": {
           "title": {
-            "en": "Metering communication error"
+            "en": "Metering communication error",
+            "nl": "Communicatiefout meting",
+            "sv": "Kommunikationsfel i mätningen",
+            "no": "Kommunikasjonsfeil i målingen",
+            "de": "Kommunikationsfehler der Messung",
+            "es": "Error de comunicación de medición",
+            "it": "Errore di comunicazione della misura"
           }
         },
         "alarm_generic.overload_protection": {
           "title": {
-            "en": "Electrical status (overload protection)"
+            "en": "Electrical status (overload protection)",
+            "nl": "Elektrische status (overbelastingsbeveiliging)",
+            "sv": "Elektrisk status (överbelastningsskydd)",
+            "no": "Elektrisk status (overbelastningsvern)",
+            "de": "Elektrischer Status (Überlastschutz)",
+            "es": "Estado eléctrico (protección contra sobrecarga)",
+            "it": "Stato elettrico (protezione da sovraccarico)"
           }
         }
       },
@@ -946,6 +1327,9 @@
         "learnmode": {
           "instruction": {
             "en": "Press and hold the button on the device until the LED starts blinking rapidly.",
+            "nl": "Houd de knop op het apparaat ingedrukt tot de led snel begint te knipperen.",
+            "sv": "Håll in knappen på enheten tills lysdioden börjar blinka snabbt.",
+            "no": "Hold inne knappen på enheten til lysdioden begynner å blinke raskt.",
             "es": "Mantén pulsado el botón del dispositivo hasta que el LED empiece a parpadear rápidamente.",
             "it": "Tieni premuto il pulsante del dispositivo finché il LED non inizia a lampeggiare rapidamente.",
             "de": "Halte die Taste am Gerät gedrückt, bis die LED schnell zu blinken beginnt."
@@ -958,6 +1342,9 @@
           "type": "checkbox",
           "label": {
             "en": "Network indicator",
+            "nl": "Netwerkindicator",
+            "sv": "Nätverksindikator",
+            "no": "Nettverksindikator",
             "es": "Indicador de red",
             "it": "Indicatore di rete",
             "de": "Netzwerkanzeige"
@@ -969,6 +1356,9 @@
           "type": "checkbox",
           "label": {
             "en": "Turbo mode",
+            "nl": "Turbomodus",
+            "sv": "Turboläge",
+            "no": "Turbomodus",
             "es": "Modo turbo",
             "it": "Modalità turbo",
             "de": "Turbo-Modus"
@@ -979,35 +1369,71 @@
           "id": "show_exported_energy",
           "type": "checkbox",
           "label": {
-            "en": "Show exported energy"
+            "en": "Show exported energy",
+            "nl": "Teruggeleverde energie tonen",
+            "sv": "Visa exporterad energi",
+            "no": "Vis eksportert energi",
+            "de": "Exportierte Energie anzeigen",
+            "es": "Mostrar energía exportada",
+            "it": "Mostra energia esportata"
           },
           "hint": {
-            "en": "Only relevant if the load/line wiring is reversed so the device measures energy fed back instead of consumed. Off by default - enable only if you know your installation is wired this way."
+            "en": "Only relevant if the load/line wiring is reversed so the device measures energy fed back instead of consumed. Off by default - enable only if you know your installation is wired this way.",
+            "nl": "Alleen van belang als belasting en net omgekeerd zijn aangesloten, zodat het apparaat teruggeleverde in plaats van verbruikte energie meet. Standaard uit - alleen inschakelen als je weet dat je installatie zo bedraad is.",
+            "sv": "Endast relevant om last och nät är omkastade så att enheten mäter återmatad i stället för förbrukad energi. Av som standard - aktivera bara om du vet att din installation är kopplad så.",
+            "no": "Bare relevant hvis last og nett er koblet omvendt, slik at enheten måler energi levert tilbake i stedet for forbrukt. Av som standard - aktiver bare hvis du vet at installasjonen din er koblet slik.",
+            "de": "Nur relevant, wenn Last und Netz vertauscht angeschlossen sind, sodass das Gerät eingespeiste statt verbrauchte Energie misst. Standardmäßig aus - nur aktivieren, wenn Ihre Installation so verdrahtet ist.",
+            "es": "Solo relevante si el cableado de carga/línea está invertido y el dispositivo mide la energía devuelta en lugar de la consumida. Desactivado por defecto: actívelo solo si sabe que su instalación está cableada así.",
+            "it": "Rilevante solo se il cablaggio carico/linea è invertito e il dispositivo misura l'energia immessa invece di quella consumata. Disattivato per impostazione predefinita: abilitalo solo se sai che il tuo impianto è cablato così."
           },
           "value": false
         },
         {
           "type": "group",
           "label": {
-            "en": "Electrical monitoring (read only)"
+            "en": "Electrical monitoring (read only)",
+            "nl": "Elektrische bewaking (alleen lezen)",
+            "sv": "Elektrisk övervakning (skrivskyddad)",
+            "no": "Elektrisk overvåking (kun lesing)",
+            "de": "Elektrische Überwachung (nur lesen)",
+            "es": "Monitorización eléctrica (solo lectura)",
+            "it": "Monitoraggio elettrico (sola lettura)"
           },
           "children": [
             {
               "id": "electrical_overcurrent",
               "type": "label",
               "label": {
-                "en": "Overcurrent monitoring"
+                "en": "Overcurrent monitoring",
+                "nl": "Overstroombewaking",
+                "sv": "Överströmsövervakning",
+                "no": "Overstrømsovervåking",
+                "de": "Überstromüberwachung",
+                "es": "Monitorización de sobrecorriente",
+                "it": "Monitoraggio sovracorrente"
               },
               "value": "-",
               "hint": {
-                "en": "Limits stored in the device, read when the app starts. This model only monitors: a breach shows in the Electrical status alarm, it does not cut the load. They cannot be changed here."
+                "en": "Limits stored in the device, read when the app starts. This model only monitors: a breach shows in the Electrical status alarm, it does not cut the load. They cannot be changed here.",
+                "nl": "Grenswaarden die in het apparaat zijn opgeslagen en bij het starten van de app worden gelezen. Dit model bewaakt alleen: een overschrijding verschijnt in het alarm Elektrische status, de belasting wordt niet afgeschakeld. Ze kunnen hier niet worden gewijzigd.",
+                "sv": "Gränsvärden som lagras i enheten och läses när appen startar. Den här modellen övervakar endast: en överskridning visas i larmet Elektrisk status, lasten bryts inte. De kan inte ändras här.",
+                "no": "Grenseverdier lagret i enheten, lest når appen starter. Denne modellen overvåker bare: et brudd vises i alarmen Elektrisk status, lasten kobles ikke ut. De kan ikke endres her.",
+                "de": "Im Gerät gespeicherte Grenzwerte, beim Start der App gelesen. Dieses Modell überwacht nur: eine Überschreitung erscheint im Alarm „Elektrischer Status“, die Last wird nicht abgeschaltet. Sie können hier nicht geändert werden.",
+                "es": "Límites guardados en el dispositivo, leídos al iniciar la app. Este modelo solo monitoriza: una superación aparece en la alarma Estado eléctrico, no corta la carga. No se pueden cambiar aquí.",
+                "it": "Limiti memorizzati nel dispositivo, letti all'avvio dell'app. Questo modello si limita a monitorare: un superamento compare nell'allarme Stato elettrico, il carico non viene interrotto. Non possono essere modificati qui."
               }
             },
             {
               "id": "electrical_overpower",
               "type": "label",
               "label": {
-                "en": "Overpower monitoring"
+                "en": "Overpower monitoring",
+                "nl": "Oververmogenbewaking",
+                "sv": "Övereffektövervakning",
+                "no": "Overeffektovervåking",
+                "de": "Überleistungsüberwachung",
+                "es": "Monitorización de sobrepotencia",
+                "it": "Monitoraggio sovrapotenza"
               },
               "value": "-"
             },
@@ -1015,7 +1441,13 @@
               "id": "electrical_overvoltage",
               "type": "label",
               "label": {
-                "en": "Overvoltage monitoring"
+                "en": "Overvoltage monitoring",
+                "nl": "Overspanningsbewaking",
+                "sv": "Överspänningsövervakning",
+                "no": "Overspenningsovervåking",
+                "de": "Überspannungsüberwachung",
+                "es": "Monitorización de sobretensión",
+                "it": "Monitoraggio sovratensione"
               },
               "value": "-"
             },
@@ -1023,7 +1455,13 @@
               "id": "electrical_undervoltage",
               "type": "label",
               "label": {
-                "en": "Undervoltage monitoring"
+                "en": "Undervoltage monitoring",
+                "nl": "Onderspanningsbewaking",
+                "sv": "Underspänningsövervakning",
+                "no": "Underspenningsovervåking",
+                "de": "Unterspannungsüberwachung",
+                "es": "Monitorización de subtensión",
+                "it": "Monitoraggio sottotensione"
               },
               "value": "-"
             }
@@ -1046,6 +1484,9 @@
       "id": "MINI-ZB2GS",
       "name": {
         "en": "MINI-ZB2GS DUO Switch",
+        "nl": "MINI-ZB2GS DUO-schakelaar",
+        "sv": "MINI-ZB2GS DUO-brytare",
+        "no": "MINI-ZB2GS DUO-bryter",
         "es": "Interruptor MINI-ZB2GS DUO",
         "it": "Interruttore MINI-ZB2GS DUO",
         "de": "MINI-ZB2GS DUO Schalter"
@@ -1098,6 +1539,9 @@
             ],
             "name": {
               "en": "MINI-ZB2GS DUO - Switch 2",
+              "nl": "MINI-ZB2GS DUO - Schakelaar 2",
+              "sv": "MINI-ZB2GS DUO - Brytare 2",
+              "no": "MINI-ZB2GS DUO - Bryter 2",
               "es": "MINI-ZB2GS DUO - Interruptor 2",
               "it": "MINI-ZB2GS DUO - Interruttore 2",
               "de": "MINI-ZB2GS DUO - Schalter 2"
@@ -1108,12 +1552,18 @@
                 "type": "label",
                 "label": {
                   "en": "Connected Switches",
+                  "nl": "Verbonden schakelaars",
+                  "sv": "Anslutna brytare",
+                  "no": "Tilkoblede brytere",
                   "es": "Interruptores conectados",
                   "it": "Interruttori collegati",
                   "de": "Verbundene Schalter"
                 },
                 "hint": {
                   "en": "Other switches sharing this physical board",
+                  "nl": "Andere schakelaars op dezelfde printplaat",
+                  "sv": "Andra brytare på samma kretskort",
+                  "no": "Andre brytere på samme kretskort",
                   "es": "Otros interruptores que comparten esta placa física",
                   "it": "Altri interruttori che condividono questa scheda fisica",
                   "de": "Andere Schalter, die diese physische Platine teilen"
@@ -1124,6 +1574,9 @@
                 "type": "group",
                 "label": {
                   "en": "Device",
+                  "nl": "Apparaat",
+                  "sv": "Enhet",
+                  "no": "Enhet",
                   "es": "Dispositivo",
                   "it": "Dispositivo",
                   "de": "Gerät"
@@ -1134,12 +1587,18 @@
                     "type": "label",
                     "label": {
                       "en": "Turbo Mode",
+                      "nl": "Turbomodus",
+                      "sv": "Turboläge",
+                      "no": "Turbomodus",
                       "de": "Turbomodus",
                       "es": "Modo turbo",
                       "it": "Modalità Turbo"
                     },
                     "hint": {
                       "en": "Global setting -- change from Gang 1 (main tile)",
+                      "nl": "Globale instelling -- wijzig via kanaal 1 (hoofdtegel)",
+                      "sv": "Global inställning -- ändra från kanal 1 (huvudkortet)",
+                      "no": "Global innstilling -- endre fra kanal 1 (hovedflisen)",
                       "es": "Ajuste global -- cambiar desde el grupo 1 (mosaico principal)",
                       "it": "Impostazione globale -- modifica dal gruppo 1 (riquadro principale)",
                       "de": "Globale Einstellung -- über Gruppe 1 (Hauptkachel) ändern"
@@ -1151,12 +1610,18 @@
                     "type": "label",
                     "label": {
                       "en": "Network Indicator",
+                      "nl": "Netwerkindicator",
+                      "sv": "Nätverksindikator",
+                      "no": "Nettverksindikator",
                       "de": "Netzwerkanzeige",
                       "es": "Indicador de red",
                       "it": "Indicatore di rete"
                     },
                     "hint": {
                       "en": "Global setting -- change from Gang 1 (main tile)",
+                      "nl": "Globale instelling -- wijzig via kanaal 1 (hoofdtegel)",
+                      "sv": "Global inställning -- ändra från kanal 1 (huvudkortet)",
+                      "no": "Global innstilling -- endre fra kanal 1 (hovedflisen)",
                       "es": "Ajuste global -- cambiar desde el grupo 1 (mosaico principal)",
                       "it": "Impostazione globale -- modifica dal gruppo 1 (riquadro principale)",
                       "de": "Globale Einstellung -- über Gruppe 1 (Hauptkachel) ändern"
@@ -1169,6 +1634,9 @@
                 "type": "group",
                 "label": {
                   "en": "Switch Mode",
+                  "nl": "Schakelaarmodus",
+                  "sv": "Brytarläge",
+                  "no": "Brytermodus",
                   "it": "Cambia Modalità",
                   "de": "Schaltmodus",
                   "es": "Modo del interruptor"
@@ -1179,6 +1647,9 @@
                     "type": "dropdown",
                     "label": {
                       "en": "Mode",
+                      "nl": "Modus",
+                      "sv": "Läge",
+                      "no": "Modus",
                       "it": "Modalità",
                       "de": "Modus",
                       "es": "Modo"
@@ -1189,6 +1660,9 @@
                         "id": "0",
                         "label": {
                           "en": "Edge Mode",
+                          "nl": "Flankmodus",
+                          "sv": "Flankläge",
+                          "no": "Flankemodus",
                           "de": "Flankenmodus",
                           "es": "Modo por flanco",
                           "it": "Modalità Edge"
@@ -1198,6 +1672,9 @@
                         "id": "1",
                         "label": {
                           "en": "Pulse Mode",
+                          "nl": "Pulsmodus",
+                          "sv": "Pulsläge",
+                          "no": "Pulsmodus",
                           "de": "Impulsmodus",
                           "es": "Modo pulso",
                           "it": "Modalità Impulso"
@@ -1207,6 +1684,9 @@
                         "id": "2",
                         "label": {
                           "en": "Following Mode",
+                          "nl": "Volgmodus",
+                          "sv": "Följläge",
+                          "no": "Følgemodus",
                           "de": "Folgemodus",
                           "es": "Modo seguimiento",
                           "it": "Modalità Inseguimento"
@@ -1216,6 +1696,9 @@
                         "id": "130",
                         "label": {
                           "en": "Following Mode (Reverse)",
+                          "nl": "Volgmodus (omgekeerd)",
+                          "sv": "Följläge (omvänt)",
+                          "no": "Følgemodus (omvendt)",
                           "de": "Folgemodus (umgekehrt)",
                           "es": "Modo seguimiento (inverso)",
                           "it": "Modalità Inseguimento (Inverti)"
@@ -1229,12 +1712,18 @@
                     "value": false,
                     "label": {
                       "en": "Detach Relay",
+                      "nl": "Relais loskoppelen",
+                      "sv": "Frikoppla relä",
+                      "no": "Frakoble relé",
                       "de": "Relais trennen",
                       "es": "Separar relé",
                       "it": "Stacca Relè"
                     },
                     "hint": {
                       "en": "The external switch no longer drives this channel's relay; presses fire the 'Single click' flow card instead. The device re-attaches the relay by itself while it is offline.",
+                      "nl": "De externe schakelaar stuurt het relais van dit kanaal niet meer aan; drukken activeren in plaats daarvan de flowkaart 'Enkele klik'. Zolang het apparaat offline is, koppelt het het relais zelf weer.",
+                      "sv": "Den externa brytaren styr inte längre kanalens relä; tryck utlöser i stället flödeskortet 'Enkelklick'. Enheten kopplar själv in reläet igen medan den är offline.",
+                      "no": "Den eksterne bryteren styrer ikke lenger reléet på denne kanalen; trykk utløser i stedet flytkortet 'Enkeltklikk'. Enheten kobler selv inn reléet igjen mens den er frakoblet.",
                       "de": "Der externe Schalter steuert das Relais dieses Kanals nicht mehr; Tastendrücke lösen stattdessen die Flow-Karte 'Einzelklick' aus. Solange das Gerät offline ist, koppelt es das Relais selbst wieder an.",
                       "es": "El interruptor externo deja de controlar el relé de este canal; las pulsaciones activan la tarjeta de flujo 'Pulsación única'. Mientras está sin conexión, el dispositivo vuelve a acoplar el relé por sí mismo.",
                       "it": "L'interruttore esterno non comanda più il relè di questo canale; le pressioni attivano la scheda flow 'Pressione singola'. Mentre è offline, il dispositivo ricollega il relè da solo."
@@ -1246,6 +1735,9 @@
                 "type": "group",
                 "label": {
                   "en": "Power-on",
+                  "nl": "Inschakelen",
+                  "sv": "Tillslag",
+                  "no": "Påslag",
                   "de": "Einschalten",
                   "es": "Encendido",
                   "it": "Accensione"
@@ -1256,12 +1748,18 @@
                     "type": "dropdown",
                     "label": {
                       "en": "Power-on behavior",
+                      "nl": "Gedrag bij inschakelen",
+                      "sv": "Beteende vid tillslag",
+                      "no": "Oppførsel ved påslag",
                       "de": "Einschaltverhalten",
                       "es": "Comportamiento al encender",
                       "it": "Comportamento all'accensione"
                     },
                     "hint": {
                       "en": "The state of the device when the power restores from a power outage or being turned off physically.",
+                      "nl": "De status van het apparaat wanneer de stroom terugkomt na een stroomstoring of na fysiek uitschakelen.",
+                      "sv": "Enhetens läge när strömmen kommer tillbaka efter ett strömavbrott eller efter att den stängts av fysiskt.",
+                      "no": "Enhetens tilstand når strømmen kommer tilbake etter et strømbrudd eller etter at den er slått av fysisk.",
                       "de": "Der Gerätezustand, wenn die Stromversorgung nach einem Stromausfall wiederhergestellt wird oder das Gerät physisch ausgeschaltet wurde.",
                       "es": "El estado del dispositivo cuando la alimentación se restablece tras un corte de energía o al apagarlo físicamente.",
                       "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore."
@@ -1272,6 +1770,9 @@
                         "id": "on",
                         "label": {
                           "en": "On",
+                          "nl": "Aan",
+                          "sv": "På",
+                          "no": "På",
                           "it": "Acceso",
                           "de": "Ein",
                           "es": "Encendido"
@@ -1281,6 +1782,9 @@
                         "id": "off",
                         "label": {
                           "en": "Off",
+                          "nl": "Uit",
+                          "sv": "Av",
+                          "no": "Av",
                           "it": "Spento",
                           "de": "Aus",
                           "es": "Apagado"
@@ -1290,6 +1794,9 @@
                         "id": "last_state",
                         "label": {
                           "en": "Last state",
+                          "nl": "Laatste status",
+                          "sv": "Senaste läge",
+                          "no": "Siste tilstand",
                           "it": "Ultimo stato",
                           "de": "Letzter Zustand",
                           "es": "Último estado"
@@ -1299,6 +1806,9 @@
                         "id": "toggle",
                         "label": {
                           "en": "Toggle",
+                          "nl": "Omschakelen",
+                          "sv": "Växla",
+                          "no": "Veksle",
                           "de": "Umschalten",
                           "es": "Alternar",
                           "it": "Alterna"
@@ -1312,12 +1822,18 @@
                     "value": false,
                     "hint": {
                       "en": "Power-on state will be delayed for the time you set.",
+                      "nl": "De inschakelstatus wordt vertraagd met de ingestelde tijd.",
+                      "sv": "Tillslagsläget fördröjs med den tid du anger.",
+                      "no": "Påslagstilstanden forsinkes med tiden du angir.",
                       "de": "Der Einschaltzustand wird um die von dir eingestellte Zeit verzögert.",
                       "es": "El estado al encender se retrasará durante el tiempo que configures.",
                       "it": "Lo stato all'accensione sarà ritardato per il tempo impostato."
                     },
                     "label": {
                       "en": "Delay",
+                      "nl": "Vertraging",
+                      "sv": "Fördröjning",
+                      "no": "Forsinkelse",
                       "it": "Ritardo",
                       "de": "Verzögerung",
                       "es": "Retraso"
@@ -1328,6 +1844,9 @@
                     "type": "number",
                     "label": {
                       "en": "Duration (seconds)",
+                      "nl": "Duur (seconden)",
+                      "sv": "Varaktighet (sekunder)",
+                      "no": "Varighet (sekunder)",
                       "de": "Dauer (Sekunden)",
                       "es": "Duración (segundos)",
                       "it": "Durata (secondi)"
@@ -1343,6 +1862,9 @@
                 "type": "group",
                 "label": {
                   "en": "Inching Settings",
+                  "nl": "Inching-instellingen",
+                  "sv": "Inching-inställningar",
+                  "no": "Inching-innstillinger",
                   "de": "Inching-Einstellungen",
                   "es": "Ajustes de inching",
                   "it": "Impostazioni di Inching"
@@ -1354,12 +1876,18 @@
                     "value": false,
                     "label": {
                       "en": "Enable Inching",
+                      "nl": "Inching inschakelen",
+                      "sv": "Aktivera inching",
+                      "no": "Aktiver inching",
                       "de": "Inching aktivieren",
                       "es": "Activar inching",
                       "it": "Abilita Inching"
                     },
                     "hint": {
                       "en": "Automatically turn off/on after a set time.",
+                      "nl": "Na een ingestelde tijd automatisch uit-/aanzetten.",
+                      "sv": "Stäng av/slå på automatiskt efter en inställd tid.",
+                      "no": "Slå av/på automatisk etter en angitt tid.",
                       "de": "Schaltet nach einer festgelegten Zeit automatisch aus/ein.",
                       "es": "Apaga/enciende automáticamente tras un tiempo establecido.",
                       "it": "Spegne/accende automaticamente dopo un tempo impostato."
@@ -1370,6 +1898,9 @@
                     "type": "number",
                     "label": {
                       "en": "Inching time (seconds)",
+                      "nl": "Inching-tijd (seconden)",
+                      "sv": "Inching-tid (sekunder)",
+                      "no": "Inching-tid (sekunder)",
                       "de": "Inching-Zeit (Sekunden)",
                       "es": "Tiempo de inching (segundos)",
                       "it": "Tempo di Inching (secondi)"
@@ -1384,12 +1915,18 @@
                     "type": "dropdown",
                     "label": {
                       "en": "Status",
+                      "nl": "Status",
+                      "sv": "Status",
+                      "no": "Status",
                       "de": "Status",
                       "es": "Estado",
                       "it": "Stato"
                     },
                     "hint": {
                       "en": "Choose whether to turn on or off after the set time.",
+                      "nl": "Kies of het apparaat na de ingestelde tijd aan- of uitgaat.",
+                      "sv": "Välj om enheten ska slås på eller stängas av efter den inställda tiden.",
+                      "no": "Velg om enheten skal slås på eller av etter den angitte tiden.",
                       "de": "Wähle, ob nach der festgelegten Zeit ein- oder ausgeschaltet werden soll.",
                       "es": "Elige si encender o apagar después del tiempo establecido.",
                       "it": "Scegli se accendere o spegnere dopo il tempo impostato."
@@ -1400,6 +1937,9 @@
                         "id": "on",
                         "label": {
                           "en": "Auto-On",
+                          "nl": "Automatisch aan",
+                          "sv": "Automatiskt på",
+                          "no": "Automatisk på",
                           "de": "Auto-Ein",
                           "es": "Autoencendido",
                           "it": "Auto-acceso"
@@ -1409,6 +1949,9 @@
                         "id": "off",
                         "label": {
                           "en": "Auto-Off",
+                          "nl": "Automatisch uit",
+                          "sv": "Automatiskt av",
+                          "no": "Automatisk av",
                           "de": "Auto-Aus",
                           "es": "Autoapagado",
                           "it": "Auto-spento"
@@ -1425,6 +1968,9 @@
           "image": "/drivers/MINI-ZB2GS/assets/icon.svg",
           "instruction": {
             "en": "Press the button on the top for approx 10 seconds until the green LED blinks rapidly. Two devices will be created, one per channel.",
+            "nl": "Druk ongeveer 10 seconden op de knop bovenop tot de groene led snel knippert. Er worden twee apparaten aangemaakt, één per kanaal.",
+            "sv": "Tryck på knappen ovanpå i cirka 10 sekunder tills den gröna lysdioden blinkar snabbt. Två enheter skapas, en per kanal.",
+            "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt. To enheter opprettes, én per kanal.",
             "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente. Se crearán dos dispositivos, uno por canal.",
             "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente. Verranno creati due dispositivi, uno per canale.",
             "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt. Es werden zwei Geräte angelegt, eines pro Kanal."
@@ -1437,12 +1983,18 @@
           "type": "label",
           "label": {
             "en": "Connected Switches",
+            "nl": "Verbonden schakelaars",
+            "sv": "Anslutna brytare",
+            "no": "Tilkoblede brytere",
             "es": "Interruptores conectados",
             "it": "Interruttori collegati",
             "de": "Verbundene Schalter"
           },
           "hint": {
             "en": "Other switches sharing this physical board",
+            "nl": "Andere schakelaars op dezelfde printplaat",
+            "sv": "Andra brytare på samma kretskort",
+            "no": "Andre brytere på samme kretskort",
             "es": "Otros interruptores que comparten esta placa física",
             "it": "Altri interruttori che condividono questa scheda fisica",
             "de": "Andere Schalter, die diese physische Platine teilen"
@@ -1455,12 +2007,18 @@
           "value": false,
           "label": {
             "en": "Turbo Mode",
+            "nl": "Turbomodus",
+            "sv": "Turboläge",
+            "no": "Turbomodus",
             "de": "Turbomodus",
             "es": "Modo turbo",
             "it": "Modalità Turbo"
           },
           "hint": {
             "en": "Enhancing the signal strength.",
+            "nl": "Verhoogt de signaalsterkte.",
+            "sv": "Förstärker signalstyrkan.",
+            "no": "Forsterker signalstyrken.",
             "de": "Verbessert die Signalstärke.",
             "es": "Mejora la intensidad de la señal.",
             "it": "Migliora la forza del segnale."
@@ -1472,6 +2030,9 @@
           "value": true,
           "label": {
             "en": "Network Indicator",
+            "nl": "Netwerkindicator",
+            "sv": "Nätverksindikator",
+            "no": "Nettverksindikator",
             "de": "Netzwerkanzeige",
             "es": "Indicador de red",
             "it": "Indicatore di rete"
@@ -1481,6 +2042,9 @@
           "type": "group",
           "label": {
             "en": "Switch Mode",
+            "nl": "Schakelaarmodus",
+            "sv": "Brytarläge",
+            "no": "Brytermodus",
             "it": "Cambia Modalità",
             "de": "Schaltmodus",
             "es": "Modo del interruptor"
@@ -1491,6 +2055,9 @@
               "type": "dropdown",
               "label": {
                 "en": "Mode",
+                "nl": "Modus",
+                "sv": "Läge",
+                "no": "Modus",
                 "it": "Modalità",
                 "de": "Modus",
                 "es": "Modo"
@@ -1501,6 +2068,9 @@
                   "id": "0",
                   "label": {
                     "en": "Edge Mode",
+                    "nl": "Flankmodus",
+                    "sv": "Flankläge",
+                    "no": "Flankemodus",
                     "de": "Flankenmodus",
                     "es": "Modo por flanco",
                     "it": "Modalità Edge"
@@ -1510,6 +2080,9 @@
                   "id": "1",
                   "label": {
                     "en": "Pulse Mode",
+                    "nl": "Pulsmodus",
+                    "sv": "Pulsläge",
+                    "no": "Pulsmodus",
                     "de": "Impulsmodus",
                     "es": "Modo pulso",
                     "it": "Modalità Impulso"
@@ -1519,6 +2092,9 @@
                   "id": "2",
                   "label": {
                     "en": "Following Mode",
+                    "nl": "Volgmodus",
+                    "sv": "Följläge",
+                    "no": "Følgemodus",
                     "de": "Folgemodus",
                     "es": "Modo seguimiento",
                     "it": "Modalità Inseguimento"
@@ -1528,6 +2104,9 @@
                   "id": "130",
                   "label": {
                     "en": "Following Mode (Reverse)",
+                    "nl": "Volgmodus (omgekeerd)",
+                    "sv": "Följläge (omvänt)",
+                    "no": "Følgemodus (omvendt)",
                     "de": "Folgemodus (umgekehrt)",
                     "es": "Modo seguimiento (inverso)",
                     "it": "Modalità Inseguimento (Inverti)"
@@ -1541,12 +2120,18 @@
               "value": false,
               "label": {
                 "en": "Detach Relay",
+                "nl": "Relais loskoppelen",
+                "sv": "Frikoppla relä",
+                "no": "Frakoble relé",
                 "de": "Relais trennen",
                 "es": "Separar relé",
                 "it": "Stacca Relè"
               },
               "hint": {
                 "en": "The external switch no longer drives this channel's relay; presses fire the 'Single click' flow card instead. The device re-attaches the relay by itself while it is offline.",
+                "nl": "De externe schakelaar stuurt het relais van dit kanaal niet meer aan; drukken activeren in plaats daarvan de flowkaart 'Enkele klik'. Zolang het apparaat offline is, koppelt het het relais zelf weer.",
+                "sv": "Den externa brytaren styr inte längre kanalens relä; tryck utlöser i stället flödeskortet 'Enkelklick'. Enheten kopplar själv in reläet igen medan den är offline.",
+                "no": "Den eksterne bryteren styrer ikke lenger reléet på denne kanalen; trykk utløser i stedet flytkortet 'Enkeltklikk'. Enheten kobler selv inn reléet igjen mens den er frakoblet.",
                 "de": "Der externe Schalter steuert das Relais dieses Kanals nicht mehr; Tastendrücke lösen stattdessen die Flow-Karte 'Einzelklick' aus. Solange das Gerät offline ist, koppelt es das Relais selbst wieder an.",
                 "es": "El interruptor externo deja de controlar el relé de este canal; las pulsaciones activan la tarjeta de flujo 'Pulsación única'. Mientras está sin conexión, el dispositivo vuelve a acoplar el relé por sí mismo.",
                 "it": "L'interruttore esterno non comanda più il relè di questo canale; le pressioni attivano la scheda flow 'Pressione singola'. Mentre è offline, il dispositivo ricollega il relè da solo."
@@ -1558,6 +2143,9 @@
           "type": "group",
           "label": {
             "en": "Power-on",
+            "nl": "Inschakelen",
+            "sv": "Tillslag",
+            "no": "Påslag",
             "de": "Einschalten",
             "es": "Encendido",
             "it": "Accensione"
@@ -1568,12 +2156,18 @@
               "type": "dropdown",
               "label": {
                 "en": "Power-on behavior",
+                "nl": "Gedrag bij inschakelen",
+                "sv": "Beteende vid tillslag",
+                "no": "Oppførsel ved påslag",
                 "de": "Einschaltverhalten",
                 "es": "Comportamiento al encender",
                 "it": "Comportamento all'accensione"
               },
               "hint": {
                 "en": "The state of the device when the power restores from a power outage or being turned off physically.",
+                "nl": "De status van het apparaat wanneer de stroom terugkomt na een stroomstoring of na fysiek uitschakelen.",
+                "sv": "Enhetens läge när strömmen kommer tillbaka efter ett strömavbrott eller efter att den stängts av fysiskt.",
+                "no": "Enhetens tilstand når strømmen kommer tilbake etter et strømbrudd eller etter at den er slått av fysisk.",
                 "de": "Der Gerätezustand, wenn die Stromversorgung nach einem Stromausfall wiederhergestellt wird oder das Gerät physisch ausgeschaltet wurde.",
                 "es": "El estado del dispositivo cuando la alimentación se restablece tras un corte de energía o al apagarlo físicamente.",
                 "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore."
@@ -1584,6 +2178,9 @@
                   "id": "on",
                   "label": {
                     "en": "On",
+                    "nl": "Aan",
+                    "sv": "På",
+                    "no": "På",
                     "it": "Acceso",
                     "de": "Ein",
                     "es": "Encendido"
@@ -1593,6 +2190,9 @@
                   "id": "off",
                   "label": {
                     "en": "Off",
+                    "nl": "Uit",
+                    "sv": "Av",
+                    "no": "Av",
                     "it": "Spento",
                     "de": "Aus",
                     "es": "Apagado"
@@ -1602,6 +2202,9 @@
                   "id": "last_state",
                   "label": {
                     "en": "Last state",
+                    "nl": "Laatste status",
+                    "sv": "Senaste läge",
+                    "no": "Siste tilstand",
                     "it": "Ultimo stato",
                     "de": "Letzter Zustand",
                     "es": "Último estado"
@@ -1611,6 +2214,9 @@
                   "id": "toggle",
                   "label": {
                     "en": "Toggle",
+                    "nl": "Omschakelen",
+                    "sv": "Växla",
+                    "no": "Veksle",
                     "de": "Umschalten",
                     "es": "Alternar",
                     "it": "Alterna"
@@ -1624,12 +2230,18 @@
               "value": false,
               "hint": {
                 "en": "Power-on state will be delayed for the time you set.",
+                "nl": "De inschakelstatus wordt vertraagd met de ingestelde tijd.",
+                "sv": "Tillslagsläget fördröjs med den tid du anger.",
+                "no": "Påslagstilstanden forsinkes med tiden du angir.",
                 "de": "Der Einschaltzustand wird um die von dir eingestellte Zeit verzögert.",
                 "es": "El estado al encender se retrasará durante el tiempo que configures.",
                 "it": "Lo stato all'accensione sarà ritardato per il tempo impostato."
               },
               "label": {
                 "en": "Delay",
+                "nl": "Vertraging",
+                "sv": "Fördröjning",
+                "no": "Forsinkelse",
                 "it": "Ritardo",
                 "de": "Verzögerung",
                 "es": "Retraso"
@@ -1640,6 +2252,9 @@
               "type": "number",
               "label": {
                 "en": "Duration (seconds)",
+                "nl": "Duur (seconden)",
+                "sv": "Varaktighet (sekunder)",
+                "no": "Varighet (sekunder)",
                 "de": "Dauer (Sekunden)",
                 "es": "Duración (segundos)",
                 "it": "Durata (secondi)"
@@ -1655,6 +2270,9 @@
           "type": "group",
           "label": {
             "en": "Inching Settings",
+            "nl": "Inching-instellingen",
+            "sv": "Inching-inställningar",
+            "no": "Inching-innstillinger",
             "de": "Inching-Einstellungen",
             "es": "Ajustes de inching",
             "it": "Impostazioni di Inching"
@@ -1666,12 +2284,18 @@
               "value": false,
               "label": {
                 "en": "Enable Inching",
+                "nl": "Inching inschakelen",
+                "sv": "Aktivera inching",
+                "no": "Aktiver inching",
                 "de": "Inching aktivieren",
                 "es": "Activar inching",
                 "it": "Abilita Inching"
               },
               "hint": {
                 "en": "Automatically turn off/on after a set time.",
+                "nl": "Na een ingestelde tijd automatisch uit-/aanzetten.",
+                "sv": "Stäng av/slå på automatiskt efter en inställd tid.",
+                "no": "Slå av/på automatisk etter en angitt tid.",
                 "de": "Schaltet nach einer festgelegten Zeit automatisch aus/ein.",
                 "es": "Apaga/enciende automáticamente tras un tiempo establecido.",
                 "it": "Spegne/accende automaticamente dopo un tempo impostato."
@@ -1682,6 +2306,9 @@
               "type": "number",
               "label": {
                 "en": "Inching time (seconds)",
+                "nl": "Inching-tijd (seconden)",
+                "sv": "Inching-tid (sekunder)",
+                "no": "Inching-tid (sekunder)",
                 "de": "Inching-Zeit (Sekunden)",
                 "es": "Tiempo de inching (segundos)",
                 "it": "Tempo di Inching (secondi)"
@@ -1696,12 +2323,18 @@
               "type": "dropdown",
               "label": {
                 "en": "Status",
+                "nl": "Status",
+                "sv": "Status",
+                "no": "Status",
                 "de": "Status",
                 "es": "Estado",
                 "it": "Stato"
               },
               "hint": {
                 "en": "Choose whether to turn on or off after the set time.",
+                "nl": "Kies of het apparaat na de ingestelde tijd aan- of uitgaat.",
+                "sv": "Välj om enheten ska slås på eller stängas av efter den inställda tiden.",
+                "no": "Velg om enheten skal slås på eller av etter den angitte tiden.",
                 "de": "Wähle, ob nach der festgelegten Zeit ein- oder ausgeschaltet werden soll.",
                 "es": "Elige si encender o apagar después del tiempo establecido.",
                 "it": "Scegli se accendere o spegnere dopo il tempo impostato."
@@ -1712,6 +2345,9 @@
                   "id": "on",
                   "label": {
                     "en": "Auto-On",
+                    "nl": "Automatisch aan",
+                    "sv": "Automatiskt på",
+                    "no": "Automatisk på",
                     "de": "Auto-Ein",
                     "es": "Autoencendido",
                     "it": "Auto-acceso"
@@ -1721,6 +2357,9 @@
                   "id": "off",
                   "label": {
                     "en": "Auto-Off",
+                    "nl": "Automatisch uit",
+                    "sv": "Automatiskt av",
+                    "no": "Automatisk av",
                     "de": "Auto-Aus",
                     "es": "Autoapagado",
                     "it": "Auto-spento"
@@ -1747,6 +2386,9 @@
       "id": "MINI-ZBD",
       "name": {
         "en": "MINI-ZBD Dry Contact",
+        "nl": "MINI-ZBD potentiaalvrij contact",
+        "sv": "MINI-ZBD potentialfri kontakt",
+        "no": "MINI-ZBD potensialfri kontakt",
         "es": "Contacto seco MINI-ZBD",
         "it": "Contatto secco MINI-ZBD",
         "de": "MINI-ZBD Trockenkontakt"
@@ -1783,6 +2425,9 @@
           "image": "/drivers/MINI-ZBD/assets/icon.svg",
           "instruction": {
             "en": "This device has no physical button. Toggle the connected external switch on/off 10 times in a row to enter pairing mode.",
+            "nl": "Dit apparaat heeft geen fysieke knop. Zet de aangesloten externe schakelaar 10 keer achter elkaar aan/uit om de koppelmodus te starten.",
+            "sv": "Enheten har ingen fysisk knapp. Slå den anslutna externa brytaren av/på 10 gånger i rad för att gå in i parkopplingsläge.",
+            "no": "Enheten har ingen fysisk knapp. Slå den tilkoblede eksterne bryteren av/på 10 ganger på rad for å gå inn i paringsmodus.",
             "es": "Este dispositivo no tiene botón físico. Alterna el interruptor externo conectado 10 veces seguidas para entrar en modo de emparejamiento.",
             "it": "Questo dispositivo non ha un pulsante fisico. Alterna l'interruttore esterno collegato 10 volte di seguito per entrare in modalità di associazione.",
             "de": "Dieses Gerät hat keine physische Taste. Schalte den angeschlossenen externen Schalter 10 Mal hintereinander um, um den Kopplungsmodus zu starten."
@@ -1796,12 +2441,18 @@
           "value": false,
           "label": {
             "en": "Turbo Mode",
+            "nl": "Turbomodus",
+            "sv": "Turboläge",
+            "no": "Turbomodus",
             "de": "Turbomodus",
             "es": "Modo turbo",
             "it": "Modalità Turbo"
           },
           "hint": {
             "en": "Enhancing the signal strength.",
+            "nl": "Verhoogt de signaalsterkte.",
+            "sv": "Förstärker signalstyrkan.",
+            "no": "Forsterker signalstyrken.",
             "de": "Verbessert die Signalstärke.",
             "es": "Mejora la intensidad de la señal.",
             "it": "Migliora la forza del segnale."
@@ -1813,6 +2464,9 @@
           "value": true,
           "label": {
             "en": "Network Indicator",
+            "nl": "Netwerkindicator",
+            "sv": "Nätverksindikator",
+            "no": "Nettverksindikator",
             "de": "Netzwerkanzeige",
             "es": "Indicador de red",
             "it": "Indicatore di rete"
@@ -1822,6 +2476,9 @@
           "type": "group",
           "label": {
             "en": "Switch Mode",
+            "nl": "Schakelaarmodus",
+            "sv": "Brytarläge",
+            "no": "Brytermodus",
             "it": "Cambia Modalità",
             "de": "Schaltmodus",
             "es": "Modo del interruptor"
@@ -1832,6 +2489,9 @@
               "type": "dropdown",
               "label": {
                 "en": "Mode",
+                "nl": "Modus",
+                "sv": "Läge",
+                "no": "Modus",
                 "it": "Modalità",
                 "de": "Modus",
                 "es": "Modo"
@@ -1842,6 +2502,9 @@
                   "id": "0",
                   "label": {
                     "en": "Edge Mode",
+                    "nl": "Flankmodus",
+                    "sv": "Flankläge",
+                    "no": "Flankemodus",
                     "de": "Flankenmodus",
                     "es": "Modo por flanco",
                     "it": "Modalità Edge"
@@ -1851,6 +2514,9 @@
                   "id": "1",
                   "label": {
                     "en": "Pulse Mode",
+                    "nl": "Pulsmodus",
+                    "sv": "Pulsläge",
+                    "no": "Pulsmodus",
                     "de": "Impulsmodus",
                     "es": "Modo pulso",
                     "it": "Modalità Impulso"
@@ -1860,6 +2526,9 @@
                   "id": "2",
                   "label": {
                     "en": "Following Mode",
+                    "nl": "Volgmodus",
+                    "sv": "Följläge",
+                    "no": "Følgemodus",
                     "de": "Folgemodus",
                     "es": "Modo seguimiento",
                     "it": "Modalità Inseguimento"
@@ -1869,6 +2538,9 @@
                   "id": "130",
                   "label": {
                     "en": "Following Mode (Reverse)",
+                    "nl": "Volgmodus (omgekeerd)",
+                    "sv": "Följläge (omvänt)",
+                    "no": "Følgemodus (omvendt)",
                     "de": "Folgemodus (umgekehrt)",
                     "es": "Modo seguimiento (inverso)",
                     "it": "Modalità Inseguimento (Inverti)"
@@ -1882,6 +2554,9 @@
               "value": false,
               "label": {
                 "en": "Detach Relay",
+                "nl": "Relais loskoppelen",
+                "sv": "Frikoppla relä",
+                "no": "Frakoble relé",
                 "de": "Relais trennen",
                 "es": "Separar relé",
                 "it": "Stacca Relè"
@@ -1893,6 +2568,9 @@
           "type": "group",
           "label": {
             "en": "Power-on",
+            "nl": "Inschakelen",
+            "sv": "Tillslag",
+            "no": "Påslag",
             "de": "Einschalten",
             "es": "Encendido",
             "it": "Accensione"
@@ -1903,12 +2581,18 @@
               "type": "dropdown",
               "label": {
                 "en": "Power-on behavior",
+                "nl": "Gedrag bij inschakelen",
+                "sv": "Beteende vid tillslag",
+                "no": "Oppførsel ved påslag",
                 "de": "Einschaltverhalten",
                 "es": "Comportamiento al encender",
                 "it": "Comportamento all'accensione"
               },
               "hint": {
                 "en": "The state of the device when the power restores from a power outage or being turned off physically.",
+                "nl": "De status van het apparaat wanneer de stroom terugkomt na een stroomstoring of na fysiek uitschakelen.",
+                "sv": "Enhetens läge när strömmen kommer tillbaka efter ett strömavbrott eller efter att den stängts av fysiskt.",
+                "no": "Enhetens tilstand når strømmen kommer tilbake etter et strømbrudd eller etter at den er slått av fysisk.",
                 "de": "Der Gerätezustand, wenn die Stromversorgung nach einem Stromausfall wiederhergestellt wird oder das Gerät physisch ausgeschaltet wurde.",
                 "es": "El estado del dispositivo cuando la alimentación se restablece tras un corte de energía o al apagarlo físicamente.",
                 "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore."
@@ -1919,6 +2603,9 @@
                   "id": "on",
                   "label": {
                     "en": "On",
+                    "nl": "Aan",
+                    "sv": "På",
+                    "no": "På",
                     "it": "Acceso",
                     "de": "Ein",
                     "es": "Encendido"
@@ -1928,6 +2615,9 @@
                   "id": "off",
                   "label": {
                     "en": "Off",
+                    "nl": "Uit",
+                    "sv": "Av",
+                    "no": "Av",
                     "it": "Spento",
                     "de": "Aus",
                     "es": "Apagado"
@@ -1937,6 +2627,9 @@
                   "id": "last_state",
                   "label": {
                     "en": "Last state",
+                    "nl": "Laatste status",
+                    "sv": "Senaste läge",
+                    "no": "Siste tilstand",
                     "it": "Ultimo stato",
                     "de": "Letzter Zustand",
                     "es": "Último estado"
@@ -1946,6 +2639,9 @@
                   "id": "toggle",
                   "label": {
                     "en": "Toggle",
+                    "nl": "Omschakelen",
+                    "sv": "Växla",
+                    "no": "Veksle",
                     "de": "Umschalten",
                     "es": "Alternar",
                     "it": "Alterna"
@@ -1959,12 +2655,18 @@
               "value": false,
               "hint": {
                 "en": "Power-on state will be delayed for the time you set.",
+                "nl": "De inschakelstatus wordt vertraagd met de ingestelde tijd.",
+                "sv": "Tillslagsläget fördröjs med den tid du anger.",
+                "no": "Påslagstilstanden forsinkes med tiden du angir.",
                 "de": "Der Einschaltzustand wird um die von dir eingestellte Zeit verzögert.",
                 "es": "El estado al encender se retrasará durante el tiempo que configures.",
                 "it": "Lo stato all'accensione sarà ritardato per il tempo impostato."
               },
               "label": {
                 "en": "Delay",
+                "nl": "Vertraging",
+                "sv": "Fördröjning",
+                "no": "Forsinkelse",
                 "it": "Ritardo",
                 "de": "Verzögerung",
                 "es": "Retraso"
@@ -1975,6 +2677,9 @@
               "type": "number",
               "label": {
                 "en": "Duration (seconds)",
+                "nl": "Duur (seconden)",
+                "sv": "Varaktighet (sekunder)",
+                "no": "Varighet (sekunder)",
                 "de": "Dauer (Sekunden)",
                 "es": "Duración (segundos)",
                 "it": "Durata (secondi)"
@@ -1990,6 +2695,9 @@
           "type": "group",
           "label": {
             "en": "Inching Settings",
+            "nl": "Inching-instellingen",
+            "sv": "Inching-inställningar",
+            "no": "Inching-innstillinger",
             "de": "Inching-Einstellungen",
             "es": "Ajustes de inching",
             "it": "Impostazioni di Inching"
@@ -2001,12 +2709,18 @@
               "value": false,
               "label": {
                 "en": "Enable Inching",
+                "nl": "Inching inschakelen",
+                "sv": "Aktivera inching",
+                "no": "Aktiver inching",
                 "de": "Inching aktivieren",
                 "es": "Activar inching",
                 "it": "Abilita Inching"
               },
               "hint": {
                 "en": "Automatically turn off/on after a set time.",
+                "nl": "Na een ingestelde tijd automatisch uit-/aanzetten.",
+                "sv": "Stäng av/slå på automatiskt efter en inställd tid.",
+                "no": "Slå av/på automatisk etter en angitt tid.",
                 "de": "Schaltet nach einer festgelegten Zeit automatisch aus/ein.",
                 "es": "Apaga/enciende automáticamente tras un tiempo establecido.",
                 "it": "Spegne/accende automaticamente dopo un tempo impostato."
@@ -2017,6 +2731,9 @@
               "type": "number",
               "label": {
                 "en": "Inching time (seconds)",
+                "nl": "Inching-tijd (seconden)",
+                "sv": "Inching-tid (sekunder)",
+                "no": "Inching-tid (sekunder)",
                 "de": "Inching-Zeit (Sekunden)",
                 "es": "Tiempo de inching (segundos)",
                 "it": "Tempo di Inching (secondi)"
@@ -2031,12 +2748,18 @@
               "type": "dropdown",
               "label": {
                 "en": "Status",
+                "nl": "Status",
+                "sv": "Status",
+                "no": "Status",
                 "de": "Status",
                 "es": "Estado",
                 "it": "Stato"
               },
               "hint": {
                 "en": "Choose whether to turn on or off after the set time.",
+                "nl": "Kies of het apparaat na de ingestelde tijd aan- of uitgaat.",
+                "sv": "Välj om enheten ska slås på eller stängas av efter den inställda tiden.",
+                "no": "Velg om enheten skal slås på eller av etter den angitte tiden.",
                 "de": "Wähle, ob nach der festgelegten Zeit ein- oder ausgeschaltet werden soll.",
                 "es": "Elige si encender o apagar después del tiempo establecido.",
                 "it": "Scegli se accendere o spegnere dopo il tempo impostato."
@@ -2047,6 +2770,9 @@
                   "id": "on",
                   "label": {
                     "en": "Auto-On",
+                    "nl": "Automatisch aan",
+                    "sv": "Automatiskt på",
+                    "no": "Automatisk på",
                     "de": "Auto-Ein",
                     "es": "Autoencendido",
                     "it": "Auto-acceso"
@@ -2056,6 +2782,9 @@
                   "id": "off",
                   "label": {
                     "en": "Auto-Off",
+                    "nl": "Automatisch uit",
+                    "sv": "Automatiskt av",
+                    "no": "Automatisk av",
                     "de": "Auto-Aus",
                     "es": "Autoapagado",
                     "it": "Auto-spento"
@@ -2082,6 +2811,9 @@
       "id": "SNZB-02LD",
       "name": {
         "en": "Thermometer SNZB-02LD",
+        "nl": "Thermometer SNZB-02LD",
+        "sv": "Termometer SNZB-02LD",
+        "no": "Termometer SNZB-02LD",
         "es": "Termómetro SNZB-02LD",
         "it": "Termometro SNZB-02LD",
         "de": "Thermometer SNZB-02LD"
@@ -2124,6 +2856,9 @@
         "learnmode": {
           "instruction": {
             "en": "Press button on side for approx 10 seconds until the red LED blinks rapidly.",
+            "nl": "Druk ongeveer 10 seconden op de knop aan de zijkant tot de rode led snel knippert.",
+            "sv": "Tryck på knappen på sidan i cirka 10 sekunder tills den röda lysdioden blinkar snabbt.",
+            "no": "Trykk på knappen på siden i ca. 10 sekunder til den røde lysdioden blinker raskt.",
             "es": "Pulsa el botón lateral durante aprox. 10 segundos hasta que el LED rojo parpadee rápidamente.",
             "it": "Premi il pulsante laterale per circa 10 secondi fino a quando il LED rosso lampeggia rapidamente.",
             "de": "Seitliche Taste ca. 10 Sekunden drücken, bis die rote LED schnell blinkt."
@@ -2136,12 +2871,21 @@
           "type": "number",
           "label": {
             "en": "Temperature offset (°C)",
+            "nl": "Temperatuurcorrectie (°C)",
+            "sv": "Temperaturjustering (°C)",
+            "no": "Temperaturjustering (°C)",
             "es": "Offset de temperatura (°C)",
             "it": "Offset di temperatura (°C)",
             "de": "Temperaturoffset (°C)"
           },
           "hint": {
-            "en": "Adjusts the reported temperature by this amount. Written directly to the device - not a client-side correction."
+            "en": "Adjusts the reported temperature by this amount. Written directly to the device - not a client-side correction.",
+            "nl": "Corrigeert de gemelde temperatuur met deze waarde. Wordt direct in het apparaat geschreven - geen correctie in de app.",
+            "sv": "Justerar den rapporterade temperaturen med detta värde. Skrivs direkt till enheten - ingen korrigering i appen.",
+            "no": "Justerer rapportert temperatur med denne verdien. Skrives direkte til enheten - ingen korrigering i appen.",
+            "de": "Korrigiert die gemeldete Temperatur um diesen Wert. Wird direkt in das Gerät geschrieben - keine Korrektur in der App.",
+            "es": "Ajusta la temperatura informada en esta cantidad. Se escribe directamente en el dispositivo, no es una corrección en la app.",
+            "it": "Corregge la temperatura riportata di questo valore. Viene scritto direttamente nel dispositivo, non è una correzione nell'app."
           },
           "value": 0,
           "min": -10,
@@ -2153,31 +2897,58 @@
           "type": "dropdown",
           "label": {
             "en": "Temperature decimals",
+            "nl": "Decimalen temperatuur",
+            "sv": "Decimaler för temperatur",
+            "no": "Desimaler for temperatur",
             "es": "Decimales de temperatura",
             "it": "Decimali di temperatura",
             "de": "Temperatur-Dezimalstellen"
           },
           "hint": {
-            "en": "Display only - does not change how often the device reports (fixed to match Sonoff's own iHost hub: 0.5°C)."
+            "en": "Display only - does not change how often the device reports (fixed to match Sonoff's own iHost hub: 0.5°C).",
+            "nl": "Alleen weergave - verandert niet hoe vaak het apparaat meldt (vast, net als Sonoffs eigen iHost-hub: 0,5 °C).",
+            "sv": "Endast visning - ändrar inte hur ofta enheten rapporterar (fast, som Sonoffs egen iHost-hubb: 0,5 °C).",
+            "no": "Kun visning - endrer ikke hvor ofte enheten rapporterer (fast, som Sonoffs egen iHost-hub: 0,5 °C).",
+            "de": "Nur Anzeige - ändert nicht, wie oft das Gerät meldet (fest wie beim Sonoff iHost: 0,5 °C).",
+            "es": "Solo visualización: no cambia la frecuencia de reporte del dispositivo (fija, igual que el hub iHost de Sonoff: 0,5 °C).",
+            "it": "Solo visualizzazione: non cambia la frequenza delle segnalazioni del dispositivo (fissa come sull'hub iHost di Sonoff: 0,5 °C)."
           },
           "value": "1",
           "values": [
             {
               "id": "0",
               "label": {
-                "en": "0 (e.g. 21°C)"
+                "en": "0 (e.g. 21°C)",
+                "nl": "0 (bijv. 21 °C)",
+                "sv": "0 (t.ex. 21 °C)",
+                "no": "0 (f.eks. 21 °C)",
+                "de": "0 (z. B. 21 °C)",
+                "es": "0 (p. ej. 21 °C)",
+                "it": "0 (es. 21 °C)"
               }
             },
             {
               "id": "1",
               "label": {
-                "en": "1 (e.g. 21.4°C)"
+                "en": "1 (e.g. 21.4°C)",
+                "nl": "1 (bijv. 21,4 °C)",
+                "sv": "1 (t.ex. 21,4 °C)",
+                "no": "1 (f.eks. 21,4 °C)",
+                "de": "1 (z. B. 21,4 °C)",
+                "es": "1 (p. ej. 21,4 °C)",
+                "it": "1 (es. 21,4 °C)"
               }
             },
             {
               "id": "2",
               "label": {
-                "en": "2 (e.g. 21.43°C)"
+                "en": "2 (e.g. 21.43°C)",
+                "nl": "2 (bijv. 21,43 °C)",
+                "sv": "2 (t.ex. 21,43 °C)",
+                "no": "2 (f.eks. 21,43 °C)",
+                "de": "2 (z. B. 21,43 °C)",
+                "es": "2 (p. ej. 21,43 °C)",
+                "it": "2 (es. 21,43 °C)"
               }
             }
           ]
@@ -2187,12 +2958,21 @@
           "type": "number",
           "label": {
             "en": "Reporting interval (seconds)",
+            "nl": "Meldinterval (seconden)",
+            "sv": "Rapporteringsintervall (sekunder)",
+            "no": "Rapporteringsintervall (sekunder)",
             "es": "Intervalo de reporte (segundos)",
             "it": "Intervallo di segnalazione (secondi)",
             "de": "Meldeintervall (Sekunden)"
           },
           "hint": {
-            "en": "Maximum time between reports, even without a change (5 - 3600 seconds)."
+            "en": "Maximum time between reports, even without a change (5 - 3600 seconds).",
+            "nl": "Maximale tijd tussen meldingen, ook zonder wijziging (5 - 3600 seconden).",
+            "sv": "Längsta tid mellan rapporter, även utan förändring (5 - 3600 sekunder).",
+            "no": "Lengste tid mellom rapporter, også uten endring (5 - 3600 sekunder).",
+            "de": "Maximale Zeit zwischen Meldungen, auch ohne Änderung (5 - 3600 Sekunden).",
+            "es": "Tiempo máximo entre reportes, aunque no haya cambios (5 - 3600 segundos).",
+            "it": "Tempo massimo tra le segnalazioni, anche senza variazioni (5 - 3600 secondi)."
           },
           "value": 3600,
           "min": 5,
@@ -2216,6 +2996,9 @@
       "id": "SNZB-02WD",
       "name": {
         "en": "Thermometer SNZB-02WD",
+        "nl": "Thermometer SNZB-02WD",
+        "sv": "Termometer SNZB-02WD",
+        "no": "Termometer SNZB-02WD",
         "es": "Termómetro SNZB-02WD",
         "it": "Termometro SNZB-02WD",
         "de": "Thermometer SNZB-02WD"
@@ -2261,6 +3044,9 @@
         "learnmode": {
           "instruction": {
             "en": "Press button on side for approx 10 seconds until the red LED blinks rapidly.",
+            "nl": "Druk ongeveer 10 seconden op de knop aan de zijkant tot de rode led snel knippert.",
+            "sv": "Tryck på knappen på sidan i cirka 10 sekunder tills den röda lysdioden blinkar snabbt.",
+            "no": "Trykk på knappen på siden i ca. 10 sekunder til den røde lysdioden blinker raskt.",
             "es": "Pulsa el botón lateral durante aprox. 10 segundos hasta que el LED rojo parpadee rápidamente.",
             "it": "Premi il pulsante laterale per circa 10 secondi fino a quando il LED rosso lampeggia rapidamente.",
             "de": "Seitliche Taste ca. 10 Sekunden drücken, bis die rote LED schnell blinkt."
@@ -2273,12 +3059,21 @@
           "type": "number",
           "label": {
             "en": "Temperature offset (°C)",
+            "nl": "Temperatuurcorrectie (°C)",
+            "sv": "Temperaturjustering (°C)",
+            "no": "Temperaturjustering (°C)",
             "es": "Offset de temperatura (°C)",
             "it": "Offset di temperatura (°C)",
             "de": "Temperaturoffset (°C)"
           },
           "hint": {
-            "en": "Adjusts the reported temperature by this amount. Written directly to the device - not a client-side correction."
+            "en": "Adjusts the reported temperature by this amount. Written directly to the device - not a client-side correction.",
+            "nl": "Corrigeert de gemelde temperatuur met deze waarde. Wordt direct in het apparaat geschreven - geen correctie in de app.",
+            "sv": "Justerar den rapporterade temperaturen med detta värde. Skrivs direkt till enheten - ingen korrigering i appen.",
+            "no": "Justerer rapportert temperatur med denne verdien. Skrives direkte til enheten - ingen korrigering i appen.",
+            "de": "Korrigiert die gemeldete Temperatur um diesen Wert. Wird direkt in das Gerät geschrieben - keine Korrektur in der App.",
+            "es": "Ajusta la temperatura informada en esta cantidad. Se escribe directamente en el dispositivo, no es una corrección en la app.",
+            "it": "Corregge la temperatura riportata di questo valore. Viene scritto direttamente nel dispositivo, non è una correzione nell'app."
           },
           "value": 0,
           "min": -10,
@@ -2290,12 +3085,21 @@
           "type": "number",
           "label": {
             "en": "Humidity offset (%)",
+            "nl": "Correctie luchtvochtigheid (%)",
+            "sv": "Justering av luftfuktighet (%)",
+            "no": "Justering av luftfuktighet (%)",
             "es": "Offset de humedad (%)",
             "it": "Offset di umidità (%)",
             "de": "Feuchtigkeitsoffset (%)"
           },
           "hint": {
-            "en": "Adjusts the reported humidity by this amount. Written directly to the device - not a client-side correction."
+            "en": "Adjusts the reported humidity by this amount. Written directly to the device - not a client-side correction.",
+            "nl": "Corrigeert de gemelde luchtvochtigheid met deze waarde. Wordt direct in het apparaat geschreven - geen correctie in de app.",
+            "sv": "Justerar den rapporterade luftfuktigheten med detta värde. Skrivs direkt till enheten - ingen korrigering i appen.",
+            "no": "Justerer rapportert luftfuktighet med denne verdien. Skrives direkte til enheten - ingen korrigering i appen.",
+            "de": "Korrigiert die gemeldete Luftfeuchtigkeit um diesen Wert. Wird direkt in das Gerät geschrieben - keine Korrektur in der App.",
+            "es": "Ajusta la humedad informada en esta cantidad. Se escribe directamente en el dispositivo, no es una corrección en la app.",
+            "it": "Corregge l'umidità riportata di questo valore. Viene scritto direttamente nel dispositivo, non è una correzione nell'app."
           },
           "value": 0,
           "min": -20,
@@ -2307,31 +3111,58 @@
           "type": "dropdown",
           "label": {
             "en": "Temperature decimals",
+            "nl": "Decimalen temperatuur",
+            "sv": "Decimaler för temperatur",
+            "no": "Desimaler for temperatur",
             "es": "Decimales de temperatura",
             "it": "Decimali di temperatura",
             "de": "Temperatur-Dezimalstellen"
           },
           "hint": {
-            "en": "Display only - does not change how often the device reports (fixed to match Sonoff's own iHost hub: 0.5°C)."
+            "en": "Display only - does not change how often the device reports (fixed to match Sonoff's own iHost hub: 0.5°C).",
+            "nl": "Alleen weergave - verandert niet hoe vaak het apparaat meldt (vast, net als Sonoffs eigen iHost-hub: 0,5 °C).",
+            "sv": "Endast visning - ändrar inte hur ofta enheten rapporterar (fast, som Sonoffs egen iHost-hubb: 0,5 °C).",
+            "no": "Kun visning - endrer ikke hvor ofte enheten rapporterer (fast, som Sonoffs egen iHost-hub: 0,5 °C).",
+            "de": "Nur Anzeige - ändert nicht, wie oft das Gerät meldet (fest wie beim Sonoff iHost: 0,5 °C).",
+            "es": "Solo visualización: no cambia la frecuencia de reporte del dispositivo (fija, igual que el hub iHost de Sonoff: 0,5 °C).",
+            "it": "Solo visualizzazione: non cambia la frequenza delle segnalazioni del dispositivo (fissa come sull'hub iHost di Sonoff: 0,5 °C)."
           },
           "value": "1",
           "values": [
             {
               "id": "0",
               "label": {
-                "en": "0 (e.g. 21°C)"
+                "en": "0 (e.g. 21°C)",
+                "nl": "0 (bijv. 21 °C)",
+                "sv": "0 (t.ex. 21 °C)",
+                "no": "0 (f.eks. 21 °C)",
+                "de": "0 (z. B. 21 °C)",
+                "es": "0 (p. ej. 21 °C)",
+                "it": "0 (es. 21 °C)"
               }
             },
             {
               "id": "1",
               "label": {
-                "en": "1 (e.g. 21.4°C)"
+                "en": "1 (e.g. 21.4°C)",
+                "nl": "1 (bijv. 21,4 °C)",
+                "sv": "1 (t.ex. 21,4 °C)",
+                "no": "1 (f.eks. 21,4 °C)",
+                "de": "1 (z. B. 21,4 °C)",
+                "es": "1 (p. ej. 21,4 °C)",
+                "it": "1 (es. 21,4 °C)"
               }
             },
             {
               "id": "2",
               "label": {
-                "en": "2 (e.g. 21.43°C)"
+                "en": "2 (e.g. 21.43°C)",
+                "nl": "2 (bijv. 21,43 °C)",
+                "sv": "2 (t.ex. 21,43 °C)",
+                "no": "2 (f.eks. 21,43 °C)",
+                "de": "2 (z. B. 21,43 °C)",
+                "es": "2 (p. ej. 21,43 °C)",
+                "it": "2 (es. 21,43 °C)"
               }
             }
           ]
@@ -2341,31 +3172,58 @@
           "type": "dropdown",
           "label": {
             "en": "Humidity decimals",
+            "nl": "Decimalen luchtvochtigheid",
+            "sv": "Decimaler för luftfuktighet",
+            "no": "Desimaler for luftfuktighet",
             "es": "Decimales de humedad",
             "it": "Decimali di umidità",
             "de": "Luftfeuchtigkeit-Dezimalstellen"
           },
           "hint": {
-            "en": "Display only - does not change how often the device reports (fixed to match Sonoff's own iHost hub: 3%)."
+            "en": "Display only - does not change how often the device reports (fixed to match Sonoff's own iHost hub: 3%).",
+            "nl": "Alleen weergave - verandert niet hoe vaak het apparaat meldt (vast, net als Sonoffs eigen iHost-hub: 3%).",
+            "sv": "Endast visning - ändrar inte hur ofta enheten rapporterar (fast, som Sonoffs egen iHost-hubb: 3 %).",
+            "no": "Kun visning - endrer ikke hvor ofte enheten rapporterer (fast, som Sonoffs egen iHost-hub: 3 %).",
+            "de": "Nur Anzeige - ändert nicht, wie oft das Gerät meldet (fest wie beim Sonoff iHost: 3 %).",
+            "es": "Solo visualización: no cambia la frecuencia de reporte del dispositivo (fija, igual que el hub iHost de Sonoff: 3 %).",
+            "it": "Solo visualizzazione: non cambia la frequenza delle segnalazioni del dispositivo (fissa come sull'hub iHost di Sonoff: 3%)."
           },
           "value": "0",
           "values": [
             {
               "id": "0",
               "label": {
-                "en": "0 (e.g. 55%)"
+                "en": "0 (e.g. 55%)",
+                "nl": "0 (bijv. 55%)",
+                "sv": "0 (t.ex. 55 %)",
+                "no": "0 (f.eks. 55 %)",
+                "de": "0 (z. B. 55 %)",
+                "es": "0 (p. ej. 55 %)",
+                "it": "0 (es. 55%)"
               }
             },
             {
               "id": "1",
               "label": {
-                "en": "1 (e.g. 55.2%)"
+                "en": "1 (e.g. 55.2%)",
+                "nl": "1 (bijv. 55,2%)",
+                "sv": "1 (t.ex. 55,2 %)",
+                "no": "1 (f.eks. 55,2 %)",
+                "de": "1 (z. B. 55,2 %)",
+                "es": "1 (p. ej. 55,2 %)",
+                "it": "1 (es. 55,2%)"
               }
             },
             {
               "id": "2",
               "label": {
-                "en": "2 (e.g. 55.23%)"
+                "en": "2 (e.g. 55.23%)",
+                "nl": "2 (bijv. 55,23%)",
+                "sv": "2 (t.ex. 55,23 %)",
+                "no": "2 (f.eks. 55,23 %)",
+                "de": "2 (z. B. 55,23 %)",
+                "es": "2 (p. ej. 55,23 %)",
+                "it": "2 (es. 55,23%)"
               }
             }
           ]
@@ -2375,12 +3233,21 @@
           "type": "number",
           "label": {
             "en": "Reporting interval (seconds)",
+            "nl": "Meldinterval (seconden)",
+            "sv": "Rapporteringsintervall (sekunder)",
+            "no": "Rapporteringsintervall (sekunder)",
             "es": "Intervalo de reporte (segundos)",
             "it": "Intervallo di segnalazione (secondi)",
             "de": "Meldeintervall (Sekunden)"
           },
           "hint": {
-            "en": "Maximum time between reports, even without a change (5 - 3600 seconds)."
+            "en": "Maximum time between reports, even without a change (5 - 3600 seconds).",
+            "nl": "Maximale tijd tussen meldingen, ook zonder wijziging (5 - 3600 seconden).",
+            "sv": "Längsta tid mellan rapporter, även utan förändring (5 - 3600 sekunder).",
+            "no": "Lengste tid mellom rapporter, også uten endring (5 - 3600 sekunder).",
+            "de": "Maximale Zeit zwischen Meldungen, auch ohne Änderung (5 - 3600 Sekunden).",
+            "es": "Tiempo máximo entre reportes, aunque no haya cambios (5 - 3600 segundos).",
+            "it": "Tempo massimo tra le segnalazioni, anche senza variazioni (5 - 3600 secondi)."
           },
           "value": 3600,
           "min": 5,
@@ -2404,6 +3271,9 @@
       "id": "SNZB-03",
       "name": {
         "en": "Motion Sensor SNZB-03",
+        "nl": "Bewegingssensor SNZB-03",
+        "sv": "Rörelsesensor SNZB-03",
+        "no": "Bevegelsessensor SNZB-03",
         "es": "Sensor de movimiento SNZB-03",
         "it": "Sensore di movimento SNZB-03",
         "de": "Bewegungssensor SNZB-03"
@@ -2443,6 +3313,9 @@
           "image": "/drivers/SNZB-03/assets/icon.svg",
           "instruction": {
             "en": "Press reset on bottom with a pin for approx 10 seconds until the red LED blinks rapidly.",
+            "nl": "Druk met een pin ongeveer 10 seconden op de resetknop aan de onderkant tot de rode led snel knippert.",
+            "sv": "Tryck på återställningsknappen på undersidan med ett stift i cirka 10 sekunder tills den röda lysdioden blinkar snabbt.",
+            "no": "Trykk på tilbakestillingsknappen på undersiden med en nål i ca. 10 sekunder til den røde lysdioden blinker raskt.",
             "es": "Pulsa el botón de reinicio de la parte inferior con un alfiler durante aprox. 10 segundos hasta que el LED rojo parpadee rápidamente.",
             "it": "Premi il reset nella parte inferiore con un ago per circa 10 secondi fino a quando il LED rosso lampeggia rapidamente.",
             "de": "Reset-Taste unten mit einer Nadel ca. 10 Sekunden drücken, bis die rote LED schnell blinkt."
@@ -2465,6 +3338,9 @@
       "id": "SNZB-04P",
       "name": {
         "en": "Door/Window Sensor SNZB-04P",
+        "nl": "Deur-/raamsensor SNZB-04P",
+        "sv": "Dörr-/fönstersensor SNZB-04P",
+        "no": "Dør-/vindussensor SNZB-04P",
         "es": "Sensor de puerta/ventana SNZB-04P",
         "it": "Sensore porta/finestra SNZB-04P",
         "de": "Tür-/Fenstersensor SNZB-04P"
@@ -2505,6 +3381,9 @@
           "image": "/drivers/SNZB-04P/assets/icon.svg",
           "instruction": {
             "en": "Press the button for approx 10 seconds until the red LED starts blinking.",
+            "nl": "Druk ongeveer 10 seconden op de knop tot de rode led begint te knipperen.",
+            "sv": "Tryck på knappen i cirka 10 sekunder tills den röda lysdioden börjar blinka.",
+            "no": "Trykk på knappen i ca. 10 sekunder til den røde lysdioden begynner å blinke.",
             "es": "Pulsa el botón durante aprox. 10 segundos hasta que el LED rojo empiece a parpadear.",
             "it": "Premi il pulsante per circa 10 secondi fino a quando il LED rosso inizia a lampeggiare.",
             "de": "Drücke die Taste ca. 10 Sekunden, bis die rote LED zu blinken beginnt."
@@ -2527,6 +3406,9 @@
       "id": "SNZB-04PR2",
       "name": {
         "en": "Door/Window Sensor SNZB-04PR2",
+        "nl": "Deur-/raamsensor SNZB-04PR2",
+        "sv": "Dörr-/fönstersensor SNZB-04PR2",
+        "no": "Dør-/vindussensor SNZB-04PR2",
         "es": "Sensor de puerta/ventana SNZB-04PR2",
         "it": "Sensore porta/finestra SNZB-04PR2",
         "de": "Tür-/Fenstersensor SNZB-04PR2"
@@ -2568,6 +3450,9 @@
           "image": "/drivers/SNZB-04PR2/assets/icon.svg",
           "instruction": {
             "en": "Press the button for approx 10 seconds until the red LED starts blinking.",
+            "nl": "Druk ongeveer 10 seconden op de knop tot de rode led begint te knipperen.",
+            "sv": "Tryck på knappen i cirka 10 sekunder tills den röda lysdioden börjar blinka.",
+            "no": "Trykk på knappen i ca. 10 sekunder til den røde lysdioden begynner å blinke.",
             "es": "Pulsa el botón durante aprox. 10 segundos hasta que el LED rojo empiece a parpadear.",
             "it": "Premi il pulsante per circa 10 secondi fino a quando il LED rosso inizia a lampeggiare.",
             "de": "Drücke die Taste ca. 10 Sekunden, bis die rote LED zu blinken beginnt."
@@ -2590,6 +3475,9 @@
       "id": "SNZB-05P",
       "name": {
         "en": "Water Leak Sensor SNZB-05P",
+        "nl": "Waterlekkagesensor SNZB-05P",
+        "sv": "Vattenläckagesensor SNZB-05P",
+        "no": "Vannlekkasjesensor SNZB-05P",
         "es": "Sensor de fugas de agua SNZB-05P",
         "it": "Sensore di perdite d'acqua SNZB-05P",
         "de": "Wasserleck-Sensor SNZB-05P"
@@ -2626,6 +3514,9 @@
           "image": "/drivers/SNZB-05P/assets/learn.svg",
           "instruction": {
             "en": "Press the button inside the device for approx 10 seconds until the red LED starts blinking.",
+            "nl": "Druk ongeveer 10 seconden op de knop in het apparaat tot de rode led begint te knipperen.",
+            "sv": "Tryck på knappen inuti enheten i cirka 10 sekunder tills den röda lysdioden börjar blinka.",
+            "no": "Trykk på knappen inne i enheten i ca. 10 sekunder til den røde lysdioden begynner å blinke.",
             "es": "Pulsa el botón dentro del dispositivo durante aprox. 10 segundos hasta que el LED rojo empiece a parpadear.",
             "it": "Premi il pulsante all'interno del dispositivo per circa 10 secondi fino a quando il LED rosso inizia a lampeggiare.",
             "de": "Drücke die Taste im Gerät ca. 10 Sekunden, bis die rote LED zu blinken beginnt."
@@ -2688,6 +3579,9 @@
           "image": "/drivers/SNZB-06P/assets/learn.svg",
           "instruction": {
             "en": "Press reset on top for aprox 10 seconds until the red LED blinks.",
+            "nl": "Druk ongeveer 10 seconden op de resetknop bovenop tot de rode led knippert.",
+            "sv": "Tryck på återställningsknappen ovanpå i cirka 10 sekunder tills den röda lysdioden blinkar.",
+            "no": "Trykk på tilbakestillingsknappen på toppen i ca. 10 sekunder til den røde lysdioden blinker.",
             "es": "Presiona el botón de reinicio en la parte superior durante aproximadamente 10 segundos hasta que parpadee el LED rojo.",
             "it": "Premi il pulsante di reset in alto per circa 10 secondi fino a quando il LED rosso lampeggia.",
             "de": "Drücken Sie oben auf die Reset-Taste und halten Sie sie etwa 10 Sekunden lang gedrückt, bis die rote LED blinkt."
@@ -2826,6 +3720,9 @@
       "id": "ZBMINI",
       "name": {
         "en": "ZBMINI Switch",
+        "nl": "ZBMINI-schakelaar",
+        "sv": "ZBMINI-brytare",
+        "no": "ZBMINI-bryter",
         "es": "Interruptor ZBMINI",
         "it": "Interruttore ZBMINI",
         "de": "ZBMINI Schalter"
@@ -2861,6 +3758,9 @@
           "image": "/drivers/ZBMINI/assets/icon.svg",
           "instruction": {
             "en": "Press the button on the top for approx 10 seconds until the green LED blinks rapidly.",
+            "nl": "Druk ongeveer 10 seconden op de knop bovenop tot de groene led snel knippert.",
+            "sv": "Tryck på knappen ovanpå i cirka 10 sekunder tills den gröna lysdioden blinkar snabbt.",
+            "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt.",
             "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente.",
             "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente.",
             "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt."
@@ -2883,6 +3783,9 @@
       "id": "ZBMINIR2",
       "name": {
         "en": "ZBMINI-R2 Switch",
+        "nl": "ZBMINI-R2-schakelaar",
+        "sv": "ZBMINI-R2-brytare",
+        "no": "ZBMINI-R2-bryter",
         "es": "Interruptor ZBMINI-R2",
         "it": "Interruttore ZBMINI-R2",
         "de": "ZBMINI-R2 Schalter"
@@ -2919,6 +3822,9 @@
           "image": "/drivers/ZBMINIR2/assets/icon.svg",
           "instruction": {
             "en": "Press the button on the top for approx 10 seconds until the green LED blinks rapidly.",
+            "nl": "Druk ongeveer 10 seconden op de knop bovenop tot de groene led snel knippert.",
+            "sv": "Tryck på knappen ovanpå i cirka 10 sekunder tills den gröna lysdioden blinkar snabbt.",
+            "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt.",
             "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente.",
             "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente.",
             "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt."
@@ -2932,12 +3838,18 @@
           "value": false,
           "label": {
             "en": "Turbo Mode",
+            "nl": "Turbomodus",
+            "sv": "Turboläge",
+            "no": "Turbomodus",
             "de": "Turbomodus",
             "es": "Modo turbo",
             "it": "Modalità Turbo"
           },
           "hint": {
             "en": "Enhancing the signal strength.",
+            "nl": "Verhoogt de signaalsterkte.",
+            "sv": "Förstärker signalstyrkan.",
+            "no": "Forsterker signalstyrken.",
             "de": "Verbessert die Signalstärke.",
             "es": "Mejora la intensidad de la señal.",
             "it": "Migliora la forza del segnale."
@@ -2949,6 +3861,9 @@
           "value": true,
           "label": {
             "en": "Network Indicator",
+            "nl": "Netwerkindicator",
+            "sv": "Nätverksindikator",
+            "no": "Nettverksindikator",
             "de": "Netzwerkanzeige",
             "es": "Indicador de red",
             "it": "Indicatore di rete"
@@ -2958,6 +3873,9 @@
           "type": "group",
           "label": {
             "en": "Switch Mode",
+            "nl": "Schakelaarmodus",
+            "sv": "Brytarläge",
+            "no": "Brytermodus",
             "it": "Cambia Modalità",
             "de": "Schaltmodus",
             "es": "Modo del interruptor"
@@ -2968,6 +3886,9 @@
               "type": "dropdown",
               "label": {
                 "en": "Mode",
+                "nl": "Modus",
+                "sv": "Läge",
+                "no": "Modus",
                 "it": "Modalità",
                 "de": "Modus",
                 "es": "Modo"
@@ -2978,6 +3899,9 @@
                   "id": "0",
                   "label": {
                     "en": "Edge Mode",
+                    "nl": "Flankmodus",
+                    "sv": "Flankläge",
+                    "no": "Flankemodus",
                     "de": "Flankenmodus",
                     "es": "Modo por flanco",
                     "it": "Modalità Edge"
@@ -2987,6 +3911,9 @@
                   "id": "1",
                   "label": {
                     "en": "Pulse Mode",
+                    "nl": "Pulsmodus",
+                    "sv": "Pulsläge",
+                    "no": "Pulsmodus",
                     "de": "Impulsmodus",
                     "es": "Modo pulso",
                     "it": "Modalità Impulso"
@@ -2996,6 +3923,9 @@
                   "id": "2",
                   "label": {
                     "en": "Following Mode",
+                    "nl": "Volgmodus",
+                    "sv": "Följläge",
+                    "no": "Følgemodus",
                     "de": "Folgemodus",
                     "es": "Modo seguimiento",
                     "it": "Modalità Inseguimento"
@@ -3005,6 +3935,9 @@
                   "id": "130",
                   "label": {
                     "en": "Following Mode (Reverse)",
+                    "nl": "Volgmodus (omgekeerd)",
+                    "sv": "Följläge (omvänt)",
+                    "no": "Følgemodus (omvendt)",
                     "de": "Folgemodus (umgekehrt)",
                     "es": "Modo seguimiento (inverso)",
                     "it": "Modalità Inseguimento (Inverti)"
@@ -3018,6 +3951,9 @@
               "value": false,
               "label": {
                 "en": "Detach Relay",
+                "nl": "Relais loskoppelen",
+                "sv": "Frikoppla relä",
+                "no": "Frakoble relé",
                 "de": "Relais trennen",
                 "es": "Separar relé",
                 "it": "Stacca Relè"
@@ -3029,6 +3965,9 @@
           "type": "group",
           "label": {
             "en": "Power-on",
+            "nl": "Inschakelen",
+            "sv": "Tillslag",
+            "no": "Påslag",
             "de": "Einschalten",
             "es": "Encendido",
             "it": "Accensione"
@@ -3039,12 +3978,18 @@
               "type": "dropdown",
               "label": {
                 "en": "Power-on behavior",
+                "nl": "Gedrag bij inschakelen",
+                "sv": "Beteende vid tillslag",
+                "no": "Oppførsel ved påslag",
                 "de": "Einschaltverhalten",
                 "es": "Comportamiento al encender",
                 "it": "Comportamento all'accensione"
               },
               "hint": {
                 "en": "The state of the device when the power restores from a power outage or being turned off physically.",
+                "nl": "De status van het apparaat wanneer de stroom terugkomt na een stroomstoring of na fysiek uitschakelen.",
+                "sv": "Enhetens läge när strömmen kommer tillbaka efter ett strömavbrott eller efter att den stängts av fysiskt.",
+                "no": "Enhetens tilstand når strømmen kommer tilbake etter et strømbrudd eller etter at den er slått av fysisk.",
                 "de": "Der Gerätezustand, wenn die Stromversorgung nach einem Stromausfall wiederhergestellt wird oder das Gerät physisch ausgeschaltet wurde.",
                 "es": "El estado del dispositivo cuando la alimentación se restablece tras un corte de energía o al apagarlo físicamente.",
                 "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore."
@@ -3055,6 +4000,9 @@
                   "id": "on",
                   "label": {
                     "en": "On",
+                    "nl": "Aan",
+                    "sv": "På",
+                    "no": "På",
                     "it": "Acceso",
                     "de": "Ein",
                     "es": "Encendido"
@@ -3064,6 +4012,9 @@
                   "id": "off",
                   "label": {
                     "en": "Off",
+                    "nl": "Uit",
+                    "sv": "Av",
+                    "no": "Av",
                     "it": "Spento",
                     "de": "Aus",
                     "es": "Apagado"
@@ -3073,6 +4024,9 @@
                   "id": "last_state",
                   "label": {
                     "en": "Last state",
+                    "nl": "Laatste status",
+                    "sv": "Senaste läge",
+                    "no": "Siste tilstand",
                     "it": "Ultimo stato",
                     "de": "Letzter Zustand",
                     "es": "Último estado"
@@ -3082,6 +4036,9 @@
                   "id": "toggle",
                   "label": {
                     "en": "Toggle",
+                    "nl": "Omschakelen",
+                    "sv": "Växla",
+                    "no": "Veksle",
                     "de": "Umschalten",
                     "es": "Alternar",
                     "it": "Alterna"
@@ -3095,12 +4052,18 @@
               "value": false,
               "hint": {
                 "en": "Power-on state will be delayed for the time you set.",
+                "nl": "De inschakelstatus wordt vertraagd met de ingestelde tijd.",
+                "sv": "Tillslagsläget fördröjs med den tid du anger.",
+                "no": "Påslagstilstanden forsinkes med tiden du angir.",
                 "de": "Der Einschaltzustand wird um die von dir eingestellte Zeit verzögert.",
                 "es": "El estado al encender se retrasará durante el tiempo que configures.",
                 "it": "Lo stato all'accensione sarà ritardato per il tempo impostato."
               },
               "label": {
                 "en": "Delay",
+                "nl": "Vertraging",
+                "sv": "Fördröjning",
+                "no": "Forsinkelse",
                 "it": "Ritardo",
                 "de": "Verzögerung",
                 "es": "Retraso"
@@ -3111,6 +4074,9 @@
               "type": "number",
               "label": {
                 "en": "Duration (seconds)",
+                "nl": "Duur (seconden)",
+                "sv": "Varaktighet (sekunder)",
+                "no": "Varighet (sekunder)",
                 "de": "Dauer (Sekunden)",
                 "es": "Duración (segundos)",
                 "it": "Durata (secondi)"
@@ -3126,6 +4092,9 @@
           "type": "group",
           "label": {
             "en": "Inching Settings",
+            "nl": "Inching-instellingen",
+            "sv": "Inching-inställningar",
+            "no": "Inching-innstillinger",
             "de": "Inching-Einstellungen",
             "es": "Ajustes de inching",
             "it": "Impostazioni di Inching"
@@ -3137,12 +4106,18 @@
               "value": false,
               "label": {
                 "en": "Enable Inching",
+                "nl": "Inching inschakelen",
+                "sv": "Aktivera inching",
+                "no": "Aktiver inching",
                 "de": "Inching aktivieren",
                 "es": "Activar inching",
                 "it": "Abilita Inching"
               },
               "hint": {
                 "en": "Automatically turn off/on after a set time.",
+                "nl": "Na een ingestelde tijd automatisch uit-/aanzetten.",
+                "sv": "Stäng av/slå på automatiskt efter en inställd tid.",
+                "no": "Slå av/på automatisk etter en angitt tid.",
                 "de": "Schaltet nach einer festgelegten Zeit automatisch aus/ein.",
                 "es": "Apaga/enciende automáticamente tras un tiempo establecido.",
                 "it": "Spegne/accende automaticamente dopo un tempo impostato."
@@ -3153,6 +4128,9 @@
               "type": "number",
               "label": {
                 "en": "Inching time (seconds)",
+                "nl": "Inching-tijd (seconden)",
+                "sv": "Inching-tid (sekunder)",
+                "no": "Inching-tid (sekunder)",
                 "de": "Inching-Zeit (Sekunden)",
                 "es": "Tiempo de inching (segundos)",
                 "it": "Tempo di Inching (secondi)"
@@ -3167,12 +4145,18 @@
               "type": "dropdown",
               "label": {
                 "en": "Status",
+                "nl": "Status",
+                "sv": "Status",
+                "no": "Status",
                 "de": "Status",
                 "es": "Estado",
                 "it": "Stato"
               },
               "hint": {
                 "en": "Choose whether to turn on or off after the set time.",
+                "nl": "Kies of het apparaat na de ingestelde tijd aan- of uitgaat.",
+                "sv": "Välj om enheten ska slås på eller stängas av efter den inställda tiden.",
+                "no": "Velg om enheten skal slås på eller av etter den angitte tiden.",
                 "de": "Wähle, ob nach der festgelegten Zeit ein- oder ausgeschaltet werden soll.",
                 "es": "Elige si encender o apagar después del tiempo establecido.",
                 "it": "Scegli se accendere o spegnere dopo il tempo impostato."
@@ -3183,6 +4167,9 @@
                   "id": "on",
                   "label": {
                     "en": "Auto-On",
+                    "nl": "Automatisch aan",
+                    "sv": "Automatiskt på",
+                    "no": "Automatisk på",
                     "de": "Auto-Ein",
                     "es": "Autoencendido",
                     "it": "Auto-acceso"
@@ -3192,6 +4179,9 @@
                   "id": "off",
                   "label": {
                     "en": "Auto-Off",
+                    "nl": "Automatisch uit",
+                    "sv": "Automatiskt av",
+                    "no": "Automatisk av",
                     "de": "Auto-Aus",
                     "es": "Autoapagado",
                     "it": "Auto-spento"
@@ -3206,7 +4196,13 @@
         "updates": [
           {
             "changelog": {
-              "en": "OEM firmware from Sonoff/eWeLink, mirrored via Koenkk's zigbee-OTA index."
+              "en": "OEM firmware from Sonoff/eWeLink, mirrored via Koenkk's zigbee-OTA index.",
+              "nl": "OEM-firmware van Sonoff/eWeLink, gespiegeld via de zigbee-OTA-index van Koenkk.",
+              "sv": "OEM-firmware från Sonoff/eWeLink, speglad via Koenkks zigbee-OTA-index.",
+              "no": "OEM-fastvare fra Sonoff/eWeLink, speilet via Koenkks zigbee-OTA-indeks.",
+              "de": "OEM-Firmware von Sonoff/eWeLink, gespiegelt über Koenkks zigbee-OTA-Index.",
+              "es": "Firmware OEM de Sonoff/eWeLink, replicada a través del índice zigbee-OTA de Koenkk.",
+              "it": "Firmware OEM di Sonoff/eWeLink, replicato tramite l'indice zigbee-OTA di Koenkk."
             },
             "device": {
               "manufacturerName": "SONOFF",
@@ -3232,16 +4228,31 @@
       "type": "number",
       "title": {
         "en": "Export energy this month",
+        "nl": "Teruggeleverde energie deze maand",
+        "sv": "Exporterad energi denna månad",
+        "no": "Eksportert energi denne måneden",
         "es": "Energía exportada este mes",
         "it": "Energia esportata questo mese",
         "de": "Exportierte Energie diesen Monat"
       },
       "units": {
-        "en": "kWh"
+        "en": "kWh",
+        "nl": "kWh",
+        "sv": "kWh",
+        "no": "kWh",
+        "de": "kWh",
+        "es": "kWh",
+        "it": "kWh"
       },
       "insights": true,
       "desc": {
-        "en": "Energy fed back this month"
+        "en": "Energy fed back this month",
+        "nl": "Deze maand teruggeleverde energie",
+        "sv": "Energi återmatad denna månad",
+        "no": "Energi levert tilbake denne måneden",
+        "de": "Diesen Monat eingespeiste Energie",
+        "es": "Energía devuelta este mes",
+        "it": "Energia immessa questo mese"
       },
       "chartType": "spline",
       "decimals": 2,
@@ -3254,16 +4265,31 @@
       "type": "number",
       "title": {
         "en": "Export energy today",
+        "nl": "Teruggeleverde energie vandaag",
+        "sv": "Exporterad energi i dag",
+        "no": "Eksportert energi i dag",
         "es": "Energía exportada hoy",
         "it": "Energia esportata oggi",
         "de": "Exportierte Energie heute"
       },
       "units": {
-        "en": "kWh"
+        "en": "kWh",
+        "nl": "kWh",
+        "sv": "kWh",
+        "no": "kWh",
+        "de": "kWh",
+        "es": "kWh",
+        "it": "kWh"
       },
       "insights": true,
       "desc": {
-        "en": "Energy fed back today"
+        "en": "Energy fed back today",
+        "nl": "Vandaag teruggeleverde energie",
+        "sv": "Energi återmatad i dag",
+        "no": "Energi levert tilbake i dag",
+        "de": "Heute eingespeiste Energie",
+        "es": "Energía devuelta hoy",
+        "it": "Energia immessa oggi"
       },
       "chartType": "spline",
       "decimals": 2,

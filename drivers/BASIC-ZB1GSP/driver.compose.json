@@ -2,6 +2,9 @@
   "id": "BASIC-ZB1GSP",
   "name": {
     "en": "Sonoff Basic DIN Rail Switch ZB1GSP (with power monitoring)",
+    "nl": "Sonoff Basic DIN-railschakelaar ZB1GSP (met vermogensmeting)",
+    "sv": "Sonoff Basic DIN-skenebrytare ZB1GSP (med effektmätning)",
+    "no": "Sonoff Basic DIN-skinnebryter ZB1GSP (med effektmåling)",
     "es": "Interruptor Sonoff Basic DIN Rail ZB1GSP (con medición de energía)",
     "it": "Interruttore Sonoff Basic DIN Rail ZB1GSP (con misurazione di potenza)",
     "de": "Sonoff Basic DIN Rail Schalter ZB1GSP (mit Leistungsmessung)"
@@ -20,17 +23,35 @@
   "capabilitiesOptions": {
     "meter_power.today": {
       "title": {
-        "en": "Energy today"
+        "en": "Energy today",
+        "nl": "Energie vandaag",
+        "sv": "Energi i dag",
+        "no": "Energi i dag",
+        "de": "Energie heute",
+        "es": "Energía hoy",
+        "it": "Energia oggi"
       }
     },
     "meter_power.month": {
       "title": {
-        "en": "Energy this month"
+        "en": "Energy this month",
+        "nl": "Energie deze maand",
+        "sv": "Energi denna månad",
+        "no": "Energi denne måneden",
+        "de": "Energie diesen Monat",
+        "es": "Energía este mes",
+        "it": "Energia questo mese"
       }
     },
     "alarm_generic": {
       "title": {
-        "en": "Overload protection"
+        "en": "Overload protection",
+        "nl": "Overbelastingsbeveiliging",
+        "sv": "Överbelastningsskydd",
+        "no": "Overbelastningsvern",
+        "de": "Überlastschutz",
+        "es": "Protección contra sobrecarga",
+        "it": "Protezione da sovraccarico"
       }
     }
   },
@@ -64,6 +85,9 @@
       "image": "{{driverAssetsPath}}/learn.svg",
       "instruction": {
         "en": "Press the button on the top for approx 10 seconds until the green LED blinks rapidly.",
+        "nl": "Druk ongeveer 10 seconden op de knop bovenop tot de groene led snel knippert.",
+        "sv": "Tryck på knappen ovanpå i cirka 10 sekunder tills den gröna lysdioden blinkar snabbt.",
+        "no": "Trykk på knappen på toppen i ca. 10 sekunder til den grønne lysdioden blinker raskt.",
         "es": "Pulsa el botón de la parte superior durante aprox. 10 segundos hasta que el LED verde parpadee rápidamente.",
         "it": "Premi il pulsante nella parte superiore per circa 10 secondi fino a quando il LED verde lampeggia rapidamente.",
         "de": "Drücke die Taste oben ca. 10 Sekunden, bis die grüne LED schnell blinkt."
@@ -75,37 +99,73 @@
       "id": "network_indicator",
       "type": "checkbox",
       "label": {
-        "en": "Network indicator LED"
+        "en": "Network indicator LED",
+        "nl": "Netwerk-led",
+        "sv": "Nätverks-LED",
+        "no": "Nettverks-LED",
+        "de": "Netzwerk-LED",
+        "es": "LED indicador de red",
+        "it": "LED indicatore di rete"
       },
       "value": true,
       "hint": {
-        "en": "Turn the blue network status LED on or off."
+        "en": "Turn the blue network status LED on or off.",
+        "nl": "Zet de blauwe netwerkstatus-led aan of uit.",
+        "sv": "Slå på eller av den blå lysdioden för nätverksstatus.",
+        "no": "Slå den blå lysdioden for nettverksstatus av eller på.",
+        "de": "Schaltet die blaue Netzwerkstatus-LED ein oder aus.",
+        "es": "Enciende o apaga el LED azul de estado de red.",
+        "it": "Accende o spegne il LED blu di stato della rete."
       }
     },
     {
       "id": "power_on_behavior",
       "type": "dropdown",
       "label": {
-        "en": "Power-on behavior"
+        "en": "Power-on behavior",
+        "nl": "Gedrag bij inschakelen",
+        "sv": "Beteende vid tillslag",
+        "no": "Oppførsel ved påslag",
+        "de": "Einschaltverhalten",
+        "es": "Comportamiento al encender",
+        "it": "Comportamento all'accensione"
       },
       "value": "off",
       "values": [
         {
           "id": "off",
           "label": {
-            "en": "Off"
+            "en": "Off",
+            "nl": "Uit",
+            "sv": "Av",
+            "no": "Av",
+            "de": "Aus",
+            "es": "Apagado",
+            "it": "Spento"
           }
         },
         {
           "id": "on",
           "label": {
-            "en": "On"
+            "en": "On",
+            "nl": "Aan",
+            "sv": "På",
+            "no": "På",
+            "de": "Ein",
+            "es": "Encendido",
+            "it": "Acceso"
           }
         },
         {
           "id": "last_state",
           "label": {
-            "en": "Last state"
+            "en": "Last state",
+            "nl": "Laatste status",
+            "sv": "Senaste läge",
+            "no": "Siste tilstand",
+            "de": "Letzter Zustand",
+            "es": "Último estado",
+            "it": "Ultimo stato"
           }
         }
       ]
@@ -113,17 +173,35 @@
     {
       "type": "group",
       "label": {
-        "en": "Inching"
+        "en": "Inching",
+        "nl": "Inching",
+        "sv": "Inching",
+        "no": "Inching",
+        "de": "Inching",
+        "es": "Inching",
+        "it": "Inching"
       },
       "children": [
         {
           "id": "inching_control",
           "type": "checkbox",
           "label": {
-            "en": "Enable"
+            "en": "Enable",
+            "nl": "Inschakelen",
+            "sv": "Aktivera",
+            "no": "Aktiver",
+            "de": "Aktivieren",
+            "es": "Activar",
+            "it": "Abilita"
           },
           "hint": {
-            "en": "Automatically turn off/on after a specified time"
+            "en": "Automatically turn off/on after a specified time",
+            "nl": "Na een opgegeven tijd automatisch uit-/aanzetten",
+            "sv": "Stäng av/slå på automatiskt efter en angiven tid",
+            "no": "Slå av/på automatisk etter en angitt tid",
+            "de": "Nach einer festgelegten Zeit automatisch aus-/einschalten",
+            "es": "Apagar/encender automáticamente tras un tiempo definido",
+            "it": "Spegne/accende automaticamente dopo un tempo stabilito"
           },
           "value": false
         },
@@ -131,23 +209,47 @@
           "id": "inching_mode",
           "type": "dropdown",
           "label": {
-            "en": "Action"
+            "en": "Action",
+            "nl": "Actie",
+            "sv": "Åtgärd",
+            "no": "Handling",
+            "de": "Aktion",
+            "es": "Acción",
+            "it": "Azione"
           },
           "hint": {
-            "en": "Turn off after turning on, or turn on after turning off"
+            "en": "Turn off after turning on, or turn on after turning off",
+            "nl": "Uitschakelen na inschakelen, of inschakelen na uitschakelen",
+            "sv": "Stäng av efter tillslag, eller slå på efter frånslag",
+            "no": "Slå av etter påslag, eller slå på etter avslag",
+            "de": "Nach dem Einschalten ausschalten oder nach dem Ausschalten einschalten",
+            "es": "Apagar después de encender, o encender después de apagar",
+            "it": "Spegne dopo l'accensione, oppure accende dopo lo spegnimento"
           },
           "value": "off",
           "values": [
             {
               "id": "off",
               "label": {
-                "en": "Turn off after on"
+                "en": "Turn off after on",
+                "nl": "Uit na aan",
+                "sv": "Av efter på",
+                "no": "Av etter på",
+                "de": "Nach Ein ausschalten",
+                "es": "Apagar tras encender",
+                "it": "Spegni dopo l'accensione"
               }
             },
             {
               "id": "on",
               "label": {
-                "en": "Turn on after off"
+                "en": "Turn on after off",
+                "nl": "Aan na uit",
+                "sv": "På efter av",
+                "no": "På etter av",
+                "de": "Nach Aus einschalten",
+                "es": "Encender tras apagar",
+                "it": "Accendi dopo lo spegnimento"
               }
             }
           ]
@@ -156,10 +258,22 @@
           "id": "inching_time",
           "type": "number",
           "label": {
-            "en": "Time (seconds)"
+            "en": "Time (seconds)",
+            "nl": "Tijd (seconden)",
+            "sv": "Tid (sekunder)",
+            "no": "Tid (sekunder)",
+            "de": "Zeit (Sekunden)",
+            "es": "Tiempo (segundos)",
+            "it": "Tempo (secondi)"
           },
           "hint": {
-            "en": "Time before automatic action (0.5 - 3599.5 seconds)"
+            "en": "Time before automatic action (0.5 - 3599.5 seconds)",
+            "nl": "Tijd tot de automatische actie (0,5 - 3599,5 seconden)",
+            "sv": "Tid före automatisk åtgärd (0,5 - 3599,5 sekunder)",
+            "no": "Tid før automatisk handling (0,5 - 3599,5 sekunder)",
+            "de": "Zeit bis zur automatischen Aktion (0,5 - 3599,5 Sekunden)",
+            "es": "Tiempo antes de la acción automática (0,5 - 3599,5 segundos)",
+            "it": "Tempo prima dell'azione automatica (0,5 - 3599,5 secondi)"
           },
           "value": 1,
           "min": 0.5,
@@ -171,14 +285,26 @@
     {
       "type": "group",
       "label": {
-        "en": "Overload protection"
+        "en": "Overload protection",
+        "nl": "Overbelastingsbeveiliging",
+        "sv": "Överbelastningsskydd",
+        "no": "Overbelastningsvern",
+        "de": "Überlastschutz",
+        "es": "Protección contra sobrecarga",
+        "it": "Protezione da sovraccarico"
       },
       "children": [
         {
           "id": "current_protect_enabled",
           "type": "checkbox",
           "label": {
-            "en": "Enable overcurrent protection"
+            "en": "Enable overcurrent protection",
+            "nl": "Overstroombeveiliging inschakelen",
+            "sv": "Aktivera överströmsskydd",
+            "no": "Aktiver overstrømsvern",
+            "de": "Überstromschutz aktivieren",
+            "es": "Activar protección contra sobrecorriente",
+            "it": "Abilita protezione da sovracorrente"
           },
           "value": false
         },
@@ -186,21 +312,39 @@
           "id": "max_current_protect",
           "type": "number",
           "label": {
-            "en": "Max current (A)"
+            "en": "Max current (A)",
+            "nl": "Max. stroom (A)",
+            "sv": "Max ström (A)",
+            "no": "Maks. strøm (A)",
+            "de": "Max. Strom (A)",
+            "es": "Corriente máx. (A)",
+            "it": "Corrente max (A)"
           },
           "value": 32,
           "min": 0.1,
           "max": 32,
           "step": 0.1,
           "hint": {
-            "en": "The device cuts the output when a limit is exceeded."
+            "en": "The device cuts the output when a limit is exceeded.",
+            "nl": "Het apparaat schakelt de uitgang af wanneer een grenswaarde wordt overschreden.",
+            "sv": "Enheten bryter utgången när ett gränsvärde överskrids.",
+            "no": "Enheten kobler ut utgangen når en grenseverdi overskrides.",
+            "de": "Das Gerät schaltet den Ausgang ab, wenn ein Grenzwert überschritten wird.",
+            "es": "El dispositivo corta la salida cuando se supera un límite.",
+            "it": "Il dispositivo interrompe l'uscita quando un limite viene superato."
           }
         },
         {
           "id": "voltage_protect_enabled",
           "type": "checkbox",
           "label": {
-            "en": "Enable overvoltage protection"
+            "en": "Enable overvoltage protection",
+            "nl": "Overspanningsbeveiliging inschakelen",
+            "sv": "Aktivera överspänningsskydd",
+            "no": "Aktiver overspenningsvern",
+            "de": "Überspannungsschutz aktivieren",
+            "es": "Activar protección contra sobretensión",
+            "it": "Abilita protezione da sovratensione"
           },
           "value": false
         },
@@ -208,7 +352,13 @@
           "id": "max_voltage_protect",
           "type": "number",
           "label": {
-            "en": "Max voltage (V)"
+            "en": "Max voltage (V)",
+            "nl": "Max. spanning (V)",
+            "sv": "Max spänning (V)",
+            "no": "Maks. spenning (V)",
+            "de": "Max. Spannung (V)",
+            "es": "Tensión máx. (V)",
+            "it": "Tensione max (V)"
           },
           "value": 277,
           "min": 85,
@@ -219,7 +369,13 @@
           "id": "power_protect_enabled",
           "type": "checkbox",
           "label": {
-            "en": "Enable overpower protection"
+            "en": "Enable overpower protection",
+            "nl": "Oververmogenbeveiliging inschakelen",
+            "sv": "Aktivera övereffektskydd",
+            "no": "Aktiver overeffektvern",
+            "de": "Überlastleistungsschutz aktivieren",
+            "es": "Activar protección contra sobrepotencia",
+            "it": "Abilita protezione da sovrapotenza"
           },
           "value": false
         },
@@ -227,7 +383,13 @@
           "id": "max_power_protect",
           "type": "number",
           "label": {
-            "en": "Max power (W)"
+            "en": "Max power (W)",
+            "nl": "Max. vermogen (W)",
+            "sv": "Max effekt (W)",
+            "no": "Maks. effekt (W)",
+            "de": "Max. Leistung (W)",
+            "es": "Potencia máx. (W)",
+            "it": "Potenza max (W)"
           },
           "value": 7680,
           "min": 10,
@@ -238,7 +400,13 @@
           "id": "min_current_enabled",
           "type": "checkbox",
           "label": {
-            "en": "Enable minimum current"
+            "en": "Enable minimum current",
+            "nl": "Minimale stroom inschakelen",
+            "sv": "Aktivera minimiström",
+            "no": "Aktiver minimumsstrøm",
+            "de": "Mindeststrom aktivieren",
+            "es": "Activar corriente mínima",
+            "it": "Abilita corrente minima"
           },
           "value": false
         },
@@ -246,21 +414,39 @@
           "id": "min_current_protect",
           "type": "number",
           "label": {
-            "en": "Min current (A)"
+            "en": "Min current (A)",
+            "nl": "Min. stroom (A)",
+            "sv": "Min ström (A)",
+            "no": "Min. strøm (A)",
+            "de": "Min. Strom (A)",
+            "es": "Corriente mín. (A)",
+            "it": "Corrente min (A)"
           },
           "value": 0.1,
           "min": 0.1,
           "max": 32,
           "step": 0.1,
           "hint": {
-            "en": "The device cuts the output when the reading falls below the minimum."
+            "en": "The device cuts the output when the reading falls below the minimum.",
+            "nl": "Het apparaat schakelt de uitgang af wanneer de meting onder het minimum zakt.",
+            "sv": "Enheten bryter utgången när mätvärdet faller under minimivärdet.",
+            "no": "Enheten kobler ut utgangen når målingen faller under minimumsverdien.",
+            "de": "Das Gerät schaltet den Ausgang ab, wenn der Messwert unter das Minimum fällt.",
+            "es": "El dispositivo corta la salida cuando la lectura cae por debajo del mínimo.",
+            "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo."
           }
         },
         {
           "id": "min_voltage_enabled",
           "type": "checkbox",
           "label": {
-            "en": "Enable minimum voltage"
+            "en": "Enable minimum voltage",
+            "nl": "Minimale spanning inschakelen",
+            "sv": "Aktivera minimispänning",
+            "no": "Aktiver minimumsspenning",
+            "de": "Mindestspannung aktivieren",
+            "es": "Activar tensión mínima",
+            "it": "Abilita tensione minima"
           },
           "value": false
         },
@@ -268,14 +454,26 @@
           "id": "min_voltage_protect",
           "type": "number",
           "label": {
-            "en": "Min voltage (V)"
+            "en": "Min voltage (V)",
+            "nl": "Min. spanning (V)",
+            "sv": "Min spänning (V)",
+            "no": "Min. spenning (V)",
+            "de": "Min. Spannung (V)",
+            "es": "Tensión mín. (V)",
+            "it": "Tensione min (V)"
           },
           "value": 165,
           "min": 165,
           "max": 277,
           "step": 1,
           "hint": {
-            "en": "The device cuts the output when the reading falls below the minimum."
+            "en": "The device cuts the output when the reading falls below the minimum.",
+            "nl": "Het apparaat schakelt de uitgang af wanneer de meting onder het minimum zakt.",
+            "sv": "Enheten bryter utgången när mätvärdet faller under minimivärdet.",
+            "no": "Enheten kobler ut utgangen når målingen faller under minimumsverdien.",
+            "de": "Das Gerät schaltet den Ausgang ab, wenn der Messwert unter das Minimum fällt.",
+            "es": "El dispositivo corta la salida cuando la lectura cae por debajo del mínimo.",
+            "it": "Il dispositivo interrompe l'uscita quando la lettura scende sotto il minimo."
           }
         }
       ]

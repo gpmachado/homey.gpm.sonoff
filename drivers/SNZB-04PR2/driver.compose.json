@@ -2,6 +2,9 @@
   "id": "SNZB-04PR2",
   "name": {
     "en": "Door/Window Sensor SNZB-04PR2",
+    "nl": "Deur-/raamsensor SNZB-04PR2",
+    "sv": "Dörr-/fönstersensor SNZB-04PR2",
+    "no": "Dør-/vindussensor SNZB-04PR2",
     "es": "Sensor de puerta/ventana SNZB-04PR2",
     "it": "Sensore porta/finestra SNZB-04PR2",
     "de": "Tür-/Fenstersensor SNZB-04PR2"
@@ -43,6 +46,9 @@
       "image": "{{driverAssetsPath}}/icon.svg",
       "instruction": {
         "en": "Press the button for approx 10 seconds until the red LED starts blinking.",
+        "nl": "Druk ongeveer 10 seconden op de knop tot de rode led begint te knipperen.",
+        "sv": "Tryck på knappen i cirka 10 sekunder tills den röda lysdioden börjar blinka.",
+        "no": "Trykk på knappen i ca. 10 sekunder til den røde lysdioden begynner å blinke.",
         "es": "Pulsa el botón durante aprox. 10 segundos hasta que el LED rojo empiece a parpadear.",
         "it": "Premi il pulsante per circa 10 secondi fino a quando il LED rosso inizia a lampeggiare.",
         "de": "Drücke die Taste ca. 10 Sekunden, bis die rote LED zu blinken beginnt."

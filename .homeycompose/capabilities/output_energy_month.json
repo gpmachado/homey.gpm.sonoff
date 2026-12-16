@@ -2,16 +2,31 @@
   "type": "number",
   "title": {
     "en": "Export energy this month",
+    "nl": "Teruggeleverde energie deze maand",
+    "sv": "Exporterad energi denna månad",
+    "no": "Eksportert energi denne måneden",
     "es": "Energía exportada este mes",
     "it": "Energia esportata questo mese",
     "de": "Exportierte Energie diesen Monat"
   },
   "units": {
-    "en": "kWh"
+    "en": "kWh",
+    "nl": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "de": "kWh",
+    "es": "kWh",
+    "it": "kWh"
   },
   "insights": true,
   "desc": {
-    "en": "Energy fed back this month"
+    "en": "Energy fed back this month",
+    "nl": "Deze maand teruggeleverde energie",
+    "sv": "Energi återmatad denna månad",
+    "no": "Energi levert tilbake denne måneden",
+    "de": "Diesen Monat eingespeiste Energie",
+    "es": "Energía devuelta este mes",
+    "it": "Energia immessa questo mese"
   },
   "chartType": "spline",
   "decimals": 2,

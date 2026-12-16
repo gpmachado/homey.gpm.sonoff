@@ -2,6 +2,9 @@
   "id": "DONGLE-E_R",
   "name": {
     "en": "Sonoff Zigbee Dongle E",
+    "nl": "Sonoff Zigbee Dongle E",
+    "sv": "Sonoff Zigbee Dongle E",
+    "no": "Sonoff Zigbee Dongle E",
     "es": "Dongle Zigbee Sonoff E",
     "it": "Dongle Zigbee Sonoff E",
     "de": "Sonoff Zigbee-Dongle E"
@@ -18,6 +21,9 @@
       "image": "{{driverAssetsPath}}/icon.svg",
       "instruction": {
         "en": "Put the dongle in a USB slot and let it power up.",
+        "nl": "Steek de dongle in een USB-poort en laat hem opstarten.",
+        "sv": "Sätt i donglen i en USB-port och låt den starta.",
+        "no": "Sett donglen i en USB-port og la den starte opp.",
         "es": "Introduce el dongle en un puerto USB y deja que se encienda.",
         "it": "Inserisci il dongle in una porta USB e lascia che si accenda.",
         "de": "Stecke den Dongle in einen USB-Anschluss und lass ihn hochfahren."

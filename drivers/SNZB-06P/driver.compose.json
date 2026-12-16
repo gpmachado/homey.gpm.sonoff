@@ -27,6 +27,9 @@
       "image": "{{driverAssetsPath}}/learn.svg",
       "instruction": {
         "en": "Press reset on top for aprox 10 seconds until the red LED blinks.",
+        "nl": "Druk ongeveer 10 seconden op de resetknop bovenop tot de rode led knippert.",
+        "sv": "Tryck på återställningsknappen ovanpå i cirka 10 sekunder tills den röda lysdioden blinkar.",
+        "no": "Trykk på tilbakestillingsknappen på toppen i ca. 10 sekunder til den røde lysdioden blinker.",
         "es": "Presiona el botón de reinicio en la parte superior durante aproximadamente 10 segundos hasta que parpadee el LED rojo.",
         "it": "Premi il pulsante di reset in alto per circa 10 secondi fino a quando il LED rosso lampeggia.",
         "de": "Drücken Sie oben auf die Reset-Taste und halten Sie sie etwa 10 Sekunden lang gedrückt, bis die rote LED blinkt."
@@ -36,12 +39,12 @@
   "settings": [
     {
       "type": "group",
-      "label": { "en": "Occupied" },
+      "label": { "en": "Occupied", "nl": "Bezet", "sv": "Upptagen", "no": "Opptatt", "de": "Besetzt", "es": "Ocupado", "it": "Occupato" },
       "children": [
         {
           "id": "occupied_to_unoccupied_delay",
           "type": "number",
-          "label": { "en": "Delay" },
+          "label": { "en": "Delay", "nl": "Vertraging", "sv": "Fördröjning", "no": "Forsinkelse", "de": "Verzögerung", "es": "Retraso", "it": "Ritardo" },
           "value": 60,
           "min": 15,
           "max": 65535,
@@ -50,12 +53,12 @@
         {
           "id": "occupied_threshold",
           "type": "dropdown",
-          "label": { "en": "Sensitivity" },
+          "label": { "en": "Sensitivity", "nl": "Gevoeligheid", "sv": "Känslighet", "no": "Følsomhet", "de": "Empfindlichkeit", "es": "Sensibilidad", "it": "Sensibilità" },
           "value": "2",
           "values": [
-            { "id": "1", "label": { "en": "Low" } },
-            { "id": "2", "label": { "en": "Medium" } },
-            { "id": "3", "label": { "en": "High" } }
+            { "id": "1", "label": { "en": "Low", "nl": "Laag", "sv": "Låg", "no": "Lav", "de": "Niedrig", "es": "Bajo", "it": "Basso" } },
+            { "id": "2", "label": { "en": "Medium", "nl": "Gemiddeld", "sv": "Medel", "no": "Middels", "de": "Mittel", "es": "Medio", "it": "Medio" } },
+            { "id": "3", "label": { "en": "High", "nl": "Hoog", "sv": "Hög", "no": "Høy", "de": "Hoch", "es": "Alto", "it": "Alto" } }
           ]
         }
       ]

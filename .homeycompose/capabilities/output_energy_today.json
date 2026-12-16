@@ -2,16 +2,31 @@
   "type": "number",
   "title": {
     "en": "Export energy today",
+    "nl": "Teruggeleverde energie vandaag",
+    "sv": "Exporterad energi i dag",
+    "no": "Eksportert energi i dag",
     "es": "Energía exportada hoy",
     "it": "Energia esportata oggi",
     "de": "Exportierte Energie heute"
   },
   "units": {
-    "en": "kWh"
+    "en": "kWh",
+    "nl": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "de": "kWh",
+    "es": "kWh",
+    "it": "kWh"
   },
   "insights": true,
   "desc": {
-    "en": "Energy fed back today"
+    "en": "Energy fed back today",
+    "nl": "Vandaag teruggeleverde energie",
+    "sv": "Energi återmatad i dag",
+    "no": "Energi levert tilbake i dag",
+    "de": "Heute eingespeiste Energie",
+    "es": "Energía devuelta hoy",
+    "it": "Energia immessa oggi"
   },
   "chartType": "spline",
   "decimals": 2,

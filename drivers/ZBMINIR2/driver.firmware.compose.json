@@ -2,7 +2,13 @@
   "updates": [
     {
       "changelog": {
-        "en": "OEM firmware from Sonoff/eWeLink, mirrored via Koenkk's zigbee-OTA index."
+        "en": "OEM firmware from Sonoff/eWeLink, mirrored via Koenkk's zigbee-OTA index.",
+        "nl": "OEM-firmware van Sonoff/eWeLink, gespiegeld via de zigbee-OTA-index van Koenkk.",
+        "sv": "OEM-firmware från Sonoff/eWeLink, speglad via Koenkks zigbee-OTA-index.",
+        "no": "OEM-fastvare fra Sonoff/eWeLink, speilet via Koenkks zigbee-OTA-indeks.",
+        "de": "OEM-Firmware von Sonoff/eWeLink, gespiegelt über Koenkks zigbee-OTA-Index.",
+        "es": "Firmware OEM de Sonoff/eWeLink, replicada a través del índice zigbee-OTA de Koenkk.",
+        "it": "Firmware OEM di Sonoff/eWeLink, replicato tramite l'indice zigbee-OTA di Koenkk."
       },
       "device": {
         "manufacturerName": "SONOFF",

@@ -11,7 +11,13 @@
     "en": "My Sonoff Devices"
   },
   "description": {
-    "en": "My Sonoff Devices"
+    "en": "My Sonoff Devices",
+    "nl": "Mijn Sonoff-apparaten",
+    "sv": "Mina Sonoff-enheter",
+    "no": "Mine Sonoff-enheter",
+    "de": "Meine Sonoff-Geräte",
+    "es": "Mis dispositivos Sonoff",
+    "it": "I miei dispositivi Sonoff"
   },
   "category": [
     "appliances"

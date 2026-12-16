@@ -5,12 +5,18 @@
     "value": false,
     "label": {
       "en": "Turbo Mode",
+      "nl": "Turbomodus",
+      "sv": "Turboläge",
+      "no": "Turbomodus",
       "de": "Turbomodus",
       "es": "Modo turbo",
       "it": "Modalità Turbo"
     },
     "hint": {
       "en": "Enhancing the signal strength.",
+      "nl": "Verhoogt de signaalsterkte.",
+      "sv": "Förstärker signalstyrkan.",
+      "no": "Forsterker signalstyrken.",
       "de": "Verbessert die Signalstärke.",
       "es": "Mejora la intensidad de la señal.",
       "it": "Migliora la forza del segnale."
@@ -22,6 +28,9 @@
     "value": true,
     "label": {
       "en": "Network Indicator",
+      "nl": "Netwerkindicator",
+      "sv": "Nätverksindikator",
+      "no": "Nettverksindikator",
       "de": "Netzwerkanzeige",
       "es": "Indicador de red",
       "it": "Indicatore di rete"
@@ -31,6 +40,9 @@
     "type": "group",
       "label": {
         "en": "Switch Mode",
+        "nl": "Schakelaarmodus",
+        "sv": "Brytarläge",
+        "no": "Brytermodus",
         "it": "Cambia Modalità",
         "de": "Schaltmodus",
         "es": "Modo del interruptor"
@@ -41,6 +53,9 @@
         "type": "dropdown",
         "label": {
           "en": "Mode",
+          "nl": "Modus",
+          "sv": "Läge",
+          "no": "Modus",
           "it": "Modalità",
           "de": "Modus",
           "es": "Modo"
@@ -51,6 +66,9 @@
             "id": "0",
             "label": {
               "en": "Edge Mode",
+              "nl": "Flankmodus",
+              "sv": "Flankläge",
+              "no": "Flankemodus",
               "de": "Flankenmodus",
               "es": "Modo por flanco",
               "it": "Modalità Edge"
@@ -60,6 +78,9 @@
             "id": "1",
             "label": {
               "en": "Pulse Mode",
+              "nl": "Pulsmodus",
+              "sv": "Pulsläge",
+              "no": "Pulsmodus",
               "de": "Impulsmodus",
               "es": "Modo pulso",
               "it": "Modalità Impulso"
@@ -69,6 +90,9 @@
             "id": "2",
             "label": {
               "en": "Following Mode",
+              "nl": "Volgmodus",
+              "sv": "Följläge",
+              "no": "Følgemodus",
               "de": "Folgemodus",
               "es": "Modo seguimiento",
               "it": "Modalità Inseguimento"
@@ -78,6 +102,9 @@
             "id": "130",
             "label": {
               "en": "Following Mode (Reverse)",
+              "nl": "Volgmodus (omgekeerd)",
+              "sv": "Följläge (omvänt)",
+              "no": "Følgemodus (omvendt)",
               "de": "Folgemodus (umgekehrt)",
               "es": "Modo seguimiento (inverso)",
               "it": "Modalità Inseguimento (Inverti)"
@@ -91,6 +118,9 @@
         "value": false,
         "label": {
           "en": "Detach Relay",
+          "nl": "Relais loskoppelen",
+          "sv": "Frikoppla relä",
+          "no": "Frakoble relé",
           "de": "Relais trennen",
           "es": "Separar relé",
           "it": "Stacca Relè"
@@ -102,6 +132,9 @@
     "type": "group",
       "label": {
         "en": "Power-on",
+        "nl": "Inschakelen",
+        "sv": "Tillslag",
+        "no": "Påslag",
         "de": "Einschalten",
         "es": "Encendido",
         "it": "Accensione"
@@ -112,12 +145,18 @@
         "type": "dropdown",
         "label": {
           "en": "Power-on behavior",
+          "nl": "Gedrag bij inschakelen",
+          "sv": "Beteende vid tillslag",
+          "no": "Oppførsel ved påslag",
           "de": "Einschaltverhalten",
           "es": "Comportamiento al encender",
           "it": "Comportamento all'accensione"
         },
         "hint": {
           "en": "The state of the device when the power restores from a power outage or being turned off physically.",
+          "nl": "De status van het apparaat wanneer de stroom terugkomt na een stroomstoring of na fysiek uitschakelen.",
+          "sv": "Enhetens läge när strömmen kommer tillbaka efter ett strömavbrott eller efter att den stängts av fysiskt.",
+          "no": "Enhetens tilstand når strømmen kommer tilbake etter et strømbrudd eller etter at den er slått av fysisk.",
           "de": "Der Gerätezustand, wenn die Stromversorgung nach einem Stromausfall wiederhergestellt wird oder das Gerät physisch ausgeschaltet wurde.",
           "es": "El estado del dispositivo cuando la alimentación se restablece tras un corte de energía o al apagarlo físicamente.",
           "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore."
@@ -128,6 +167,9 @@
             "id": "on",
             "label": {
               "en": "On",
+              "nl": "Aan",
+              "sv": "På",
+              "no": "På",
               "it": "Acceso",
               "de": "Ein",
               "es": "Encendido"
@@ -137,6 +179,9 @@
             "id": "off",
             "label": {
               "en": "Off",
+              "nl": "Uit",
+              "sv": "Av",
+              "no": "Av",
               "it": "Spento",
               "de": "Aus",
               "es": "Apagado"
@@ -146,6 +191,9 @@
             "id": "last_state",
             "label": {
               "en": "Last state",
+              "nl": "Laatste status",
+              "sv": "Senaste läge",
+              "no": "Siste tilstand",
               "it": "Ultimo stato",
               "de": "Letzter Zustand",
               "es": "Último estado"
@@ -155,6 +203,9 @@
             "id": "toggle",
             "label": {
               "en": "Toggle",
+              "nl": "Omschakelen",
+              "sv": "Växla",
+              "no": "Veksle",
               "de": "Umschalten",
               "es": "Alternar",
               "it": "Alterna"
@@ -168,12 +219,18 @@
         "value": false,
         "hint": {
           "en": "Power-on state will be delayed for the time you set.",
+          "nl": "De inschakelstatus wordt vertraagd met de ingestelde tijd.",
+          "sv": "Tillslagsläget fördröjs med den tid du anger.",
+          "no": "Påslagstilstanden forsinkes med tiden du angir.",
           "de": "Der Einschaltzustand wird um die von dir eingestellte Zeit verzögert.",
           "es": "El estado al encender se retrasará durante el tiempo que configures.",
           "it": "Lo stato all'accensione sarà ritardato per il tempo impostato."
         },
         "label": {
           "en": "Delay",
+          "nl": "Vertraging",
+          "sv": "Fördröjning",
+          "no": "Forsinkelse",
           "it": "Ritardo",
           "de": "Verzögerung",
           "es": "Retraso"
@@ -184,6 +241,9 @@
         "type": "number",
         "label": {
           "en": "Duration (seconds)",
+          "nl": "Duur (seconden)",
+          "sv": "Varaktighet (sekunder)",
+          "no": "Varighet (sekunder)",
           "de": "Dauer (Sekunden)",
           "es": "Duración (segundos)",
           "it": "Durata (secondi)"
@@ -199,6 +259,9 @@
     "type": "group",
       "label": {
         "en": "Inching Settings",
+        "nl": "Inching-instellingen",
+        "sv": "Inching-inställningar",
+        "no": "Inching-innstillinger",
         "de": "Inching-Einstellungen",
         "es": "Ajustes de inching",
         "it": "Impostazioni di Inching"
@@ -210,12 +273,18 @@
         "value": false,
         "label": {
           "en": "Enable Inching",
+          "nl": "Inching inschakelen",
+          "sv": "Aktivera inching",
+          "no": "Aktiver inching",
           "de": "Inching aktivieren",
           "es": "Activar inching",
           "it": "Abilita Inching"
         },
         "hint": {
           "en": "Automatically turn off/on after a set time.",
+          "nl": "Na een ingestelde tijd automatisch uit-/aanzetten.",
+          "sv": "Stäng av/slå på automatiskt efter en inställd tid.",
+          "no": "Slå av/på automatisk etter en angitt tid.",
           "de": "Schaltet nach einer festgelegten Zeit automatisch aus/ein.",
           "es": "Apaga/enciende automáticamente tras un tiempo establecido.",
           "it": "Spegne/accende automaticamente dopo un tempo impostato."
@@ -226,6 +295,9 @@
         "type": "number",
         "label": {
           "en": "Inching time (seconds)",
+          "nl": "Inching-tijd (seconden)",
+          "sv": "Inching-tid (sekunder)",
+          "no": "Inching-tid (sekunder)",
           "de": "Inching-Zeit (Sekunden)",
           "es": "Tiempo de inching (segundos)",
           "it": "Tempo di Inching (secondi)"
@@ -240,12 +312,18 @@
         "type": "dropdown",
         "label": {
           "en": "Status",
+          "nl": "Status",
+          "sv": "Status",
+          "no": "Status",
           "de": "Status",
           "es": "Estado",
           "it": "Stato"
         },
         "hint": {
           "en": "Choose whether to turn on or off after the set time.",
+          "nl": "Kies of het apparaat na de ingestelde tijd aan- of uitgaat.",
+          "sv": "Välj om enheten ska slås på eller stängas av efter den inställda tiden.",
+          "no": "Velg om enheten skal slås på eller av etter den angitte tiden.",
           "de": "Wähle, ob nach der festgelegten Zeit ein- oder ausgeschaltet werden soll.",
           "es": "Elige si encender o apagar después del tiempo establecido.",
           "it": "Scegli se accendere o spegnere dopo il tempo impostato."
@@ -256,6 +334,9 @@
             "id": "on",
             "label": {
               "en": "Auto-On",
+              "nl": "Automatisch aan",
+              "sv": "Automatiskt på",
+              "no": "Automatisk på",
               "de": "Auto-Ein",
               "es": "Autoencendido",
               "it": "Auto-acceso"
@@ -265,6 +346,9 @@
             "id": "off",
             "label": {
               "en": "Auto-Off",
+              "nl": "Automatisch uit",
+              "sv": "Automatiskt av",
+              "no": "Automatisk av",
               "de": "Auto-Aus",
               "es": "Autoapagado",
               "it": "Auto-spento"

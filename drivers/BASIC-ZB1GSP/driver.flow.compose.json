@@ -4,12 +4,18 @@
       "id": "BASIC-ZB1GSP:protection_tripped",
       "title": {
         "en": "Protection tripped",
+        "nl": "Beveiliging geactiveerd",
+        "sv": "Skyddet löste ut",
+        "no": "Vernet løste ut",
         "de": "Schutz ausgelöst",
         "es": "Protección disparada",
         "it": "Protezione intervenuta"
       },
       "hint": {
         "en": "The relay opened because a limit was crossed. The device does not say which one: the app compares the readings of the trip with the limits enabled in the settings.",
+        "nl": "Het relais is geopend omdat een grenswaarde werd overschreden. Het apparaat zegt niet welke: de app vergelijkt de metingen bij het uitschakelen met de grenswaarden die in de instellingen zijn ingeschakeld.",
+        "sv": "Reläet öppnade eftersom ett gränsvärde passerades. Enheten talar inte om vilket: appen jämför mätvärdena vid utlösningen med de gränsvärden som är aktiverade i inställningarna.",
+        "no": "Reléet åpnet fordi en grenseverdi ble passert. Enheten sier ikke hvilken: appen sammenligner målingene ved utløsningen med grenseverdiene som er aktivert i innstillingene.",
         "de": "Das Relais hat geöffnet, weil ein Limit überschritten wurde. Das Gerät sagt nicht welches: die App vergleicht die Messwerte beim Auslösen mit den aktivierten Limits.",
         "es": "El relé se abrió porque se superó un límite. El dispositivo no indica cuál: la app compara las lecturas del disparo con los límites activados en los ajustes.",
         "it": "Il relè si è aperto perché è stato superato un limite. Il dispositivo non dice quale: l'app confronta le letture dell'intervento con i limiti attivi nelle impostazioni."
@@ -20,6 +26,9 @@
           "type": "number",
           "title": {
             "en": "Trip current (A)",
+            "nl": "Stroom bij uitschakelen (A)",
+            "sv": "Ström vid utlösning (A)",
+            "no": "Strøm ved utløsning (A)",
             "de": "Strom bei Auslösung (A)",
             "es": "Corriente al disparar (A)",
             "it": "Corrente all'intervento (A)"
@@ -31,6 +40,9 @@
           "type": "number",
           "title": {
             "en": "Trip voltage (V)",
+            "nl": "Spanning bij uitschakelen (V)",
+            "sv": "Spänning vid utlösning (V)",
+            "no": "Spenning ved utløsning (V)",
             "de": "Spannung bei Auslösung (V)",
             "es": "Tensión al disparar (V)",
             "it": "Tensione all'intervento (V)"
@@ -42,6 +54,9 @@
           "type": "number",
           "title": {
             "en": "Trip power (W)",
+            "nl": "Vermogen bij uitschakelen (W)",
+            "sv": "Effekt vid utlösning (W)",
+            "no": "Effekt ved utløsning (W)",
             "de": "Leistung bei Auslösung (W)",
             "es": "Potencia al disparar (W)",
             "it": "Potenza all'intervento (W)"
@@ -51,6 +66,9 @@
       ],
       "titleFormatted": {
         "en": "Protection tripped by [[limit]]",
+        "nl": "Beveiliging geactiveerd door [[limit]]",
+        "sv": "Skyddet löste ut av [[limit]]",
+        "no": "Vernet løste ut av [[limit]]",
         "de": "Schutz ausgelöst durch [[limit]]",
         "es": "Protección disparada por [[limit]]",
         "it": "Protezione intervenuta per [[limit]]"
@@ -64,6 +82,9 @@
               "id": "any",
               "title": {
                 "en": "any limit",
+                "nl": "een grenswaarde",
+                "sv": "valfritt gränsvärde",
+                "no": "en grenseverdi",
                 "de": "beliebiges Limit",
                 "es": "cualquier límite",
                 "it": "qualsiasi limite"
@@ -73,6 +94,9 @@
               "id": "current",
               "title": {
                 "en": "current",
+                "nl": "stroom",
+                "sv": "ström",
+                "no": "strøm",
                 "de": "Strom",
                 "es": "corriente",
                 "it": "corrente"
@@ -82,6 +106,9 @@
               "id": "voltage",
               "title": {
                 "en": "voltage",
+                "nl": "spanning",
+                "sv": "spänning",
+                "no": "spenning",
                 "de": "Spannung",
                 "es": "tensión",
                 "it": "tensione"
@@ -91,6 +118,9 @@
               "id": "power",
               "title": {
                 "en": "power",
+                "nl": "vermogen",
+                "sv": "effekt",
+                "no": "effekt",
                 "de": "Leistung",
                 "es": "potencia",
                 "it": "potenza"

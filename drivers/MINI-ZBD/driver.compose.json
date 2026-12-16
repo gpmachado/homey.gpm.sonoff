@@ -2,6 +2,9 @@
   "id": "MINI-ZBD",
   "name": {
     "en": "MINI-ZBD Dry Contact",
+    "nl": "MINI-ZBD potentiaalvrij contact",
+    "sv": "MINI-ZBD potentialfri kontakt",
+    "no": "MINI-ZBD potensialfri kontakt",
     "es": "Contacto seco MINI-ZBD",
     "it": "Contatto secco MINI-ZBD",
     "de": "MINI-ZBD Trockenkontakt"
@@ -38,6 +41,9 @@
       "image": "{{driverAssetsPath}}/icon.svg",
       "instruction": {
         "en": "This device has no physical button. Toggle the connected external switch on/off 10 times in a row to enter pairing mode.",
+        "nl": "Dit apparaat heeft geen fysieke knop. Zet de aangesloten externe schakelaar 10 keer achter elkaar aan/uit om de koppelmodus te starten.",
+        "sv": "Enheten har ingen fysisk knapp. Slå den anslutna externa brytaren av/på 10 gånger i rad för att gå in i parkopplingsläge.",
+        "no": "Enheten har ingen fysisk knapp. Slå den tilkoblede eksterne bryteren av/på 10 ganger på rad for å gå inn i paringsmodus.",
         "es": "Este dispositivo no tiene botón físico. Alterna el interruptor externo conectado 10 veces seguidas para entrar en modo de emparejamiento.",
         "it": "Questo dispositivo non ha un pulsante fisico. Alterna l'interruttore esterno collegato 10 volte di seguito per entrare in modalità di associazione.",
         "de": "Dieses Gerät hat keine physische Taste. Schalte den angeschlossenen externen Schalter 10 Mal hintereinander um, um den Kopplungsmodus zu starten."

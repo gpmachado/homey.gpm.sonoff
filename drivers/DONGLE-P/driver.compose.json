@@ -2,6 +2,9 @@
   "id": "DONGLE-P",
   "name": {
     "en": "Sonoff Zigbee Dongle P",
+    "nl": "Sonoff Zigbee Dongle P",
+    "sv": "Sonoff Zigbee Dongle P",
+    "no": "Sonoff Zigbee Dongle P",
     "es": "Dongle Zigbee Sonoff P",
     "it": "Dongle Zigbee Sonoff P",
     "de": "Sonoff Zigbee-Dongle P"
@@ -18,6 +21,9 @@
       "image": "{{driverAssetsPath}}/icon.svg",
       "instruction": {
         "en": "Put the dongle in a USB slot and let it power up.",
+        "nl": "Steek de dongle in een USB-poort en laat hem opstarten.",
+        "sv": "Sätt i donglen i en USB-port och låt den starta.",
+        "no": "Sett donglen i en USB-port og la den starte opp.",
         "es": "Introduce el dongle en un puerto USB y deja que se encienda.",
         "it": "Inserisci il dongle in una porta USB e lascia che si accenda.",
         "de": "Stecke den Dongle in einen USB-Anschluss und lass ihn hochfahren."

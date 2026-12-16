@@ -2,6 +2,9 @@
   "id": "MINI-ZB1GP",
   "name": {
     "en": "Sonoff Energy Meter ZB1GP",
+    "nl": "Sonoff energiemeter ZB1GP",
+    "sv": "Sonoff energimätare ZB1GP",
+    "no": "Sonoff energimåler ZB1GP",
     "es": "Medidor de Energía Sonoff ZB1GP",
     "it": "Misuratore di Energia Sonoff ZB1GP",
     "de": "Sonoff Energiezähler ZB1GP"
@@ -21,36 +24,78 @@
   "capabilitiesOptions": {
     "meter_power.today": {
       "title": {
-        "en": "Energy today"
+        "en": "Energy today",
+        "nl": "Energie vandaag",
+        "sv": "Energi i dag",
+        "no": "Energi i dag",
+        "de": "Energie heute",
+        "es": "Energía hoy",
+        "it": "Energia oggi"
       }
     },
     "meter_power.month": {
       "title": {
-        "en": "Energy this month"
+        "en": "Energy this month",
+        "nl": "Energie deze maand",
+        "sv": "Energi denna månad",
+        "no": "Energi denne måneden",
+        "de": "Energie diesen Monat",
+        "es": "Energía este mes",
+        "it": "Energia questo mese"
       }
     },
     "meter_power.exported": {
       "title": {
-        "en": "Energy exported"
+        "en": "Energy exported",
+        "nl": "Teruggeleverde energie",
+        "sv": "Exporterad energi",
+        "no": "Eksportert energi",
+        "de": "Exportierte Energie",
+        "es": "Energía exportada",
+        "it": "Energia esportata"
       }
     },
     "button.reset_consumption": {
       "maintenanceAction": true,
       "title": {
-        "en": "Reset accumulated consumption"
+        "en": "Reset accumulated consumption",
+        "nl": "Opgebouwd verbruik resetten",
+        "sv": "Återställ ackumulerad förbrukning",
+        "no": "Tilbakestill akkumulert forbruk",
+        "de": "Akkumulierten Verbrauch zurücksetzen",
+        "es": "Restablecer consumo acumulado",
+        "it": "Reimposta il consumo accumulato"
       },
       "desc": {
-        "en": "Resets the device's total energy counter to zero."
+        "en": "Resets the device's total energy counter to zero.",
+        "nl": "Zet de totale energieteller van het apparaat op nul.",
+        "sv": "Nollställer enhetens totala energiräknare.",
+        "no": "Nullstiller enhetens totale energiteller.",
+        "de": "Setzt den Gesamtenergiezähler des Geräts auf null zurück.",
+        "es": "Pone a cero el contador total de energía del dispositivo.",
+        "it": "Azzera il contatore totale di energia del dispositivo."
       }
     },
     "alarm_generic.metering_error": {
       "title": {
-        "en": "Metering communication error"
+        "en": "Metering communication error",
+        "nl": "Communicatiefout meting",
+        "sv": "Kommunikationsfel i mätningen",
+        "no": "Kommunikasjonsfeil i målingen",
+        "de": "Kommunikationsfehler der Messung",
+        "es": "Error de comunicación de medición",
+        "it": "Errore di comunicazione della misura"
       }
     },
     "alarm_generic.overload_protection": {
       "title": {
-        "en": "Electrical status (overload protection)"
+        "en": "Electrical status (overload protection)",
+        "nl": "Elektrische status (overbelastingsbeveiliging)",
+        "sv": "Elektrisk status (överbelastningsskydd)",
+        "no": "Elektrisk status (overbelastningsvern)",
+        "de": "Elektrischer Status (Überlastschutz)",
+        "es": "Estado eléctrico (protección contra sobrecarga)",
+        "it": "Stato elettrico (protezione da sovraccarico)"
       }
     }
   },
@@ -88,6 +133,9 @@
     "learnmode": {
       "instruction": {
         "en": "Press and hold the button on the device until the LED starts blinking rapidly.",
+        "nl": "Houd de knop op het apparaat ingedrukt tot de led snel begint te knipperen.",
+        "sv": "Håll in knappen på enheten tills lysdioden börjar blinka snabbt.",
+        "no": "Hold inne knappen på enheten til lysdioden begynner å blinke raskt.",
         "es": "Mantén pulsado el botón del dispositivo hasta que el LED empiece a parpadear rápidamente.",
         "it": "Tieni premuto il pulsante del dispositivo finché il LED non inizia a lampeggiare rapidamente.",
         "de": "Halte die Taste am Gerät gedrückt, bis die LED schnell zu blinken beginnt."

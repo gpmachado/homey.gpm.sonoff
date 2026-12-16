@@ -2,6 +2,9 @@
   "id": "BASICZBR3",
   "name": {
     "en": "Switch (Basic ZBR3)",
+    "nl": "Schakelaar (Basic ZBR3)",
+    "sv": "Brytare (Basic ZBR3)",
+    "no": "Bryter (Basic ZBR3)",
     "es": "Interruptor (Basic ZBR3)",
     "it": "Interruttore (Basic ZBR3)",
     "de": "Schalter (Basic ZBR3)"
@@ -40,6 +43,9 @@
       "image": "{{driverAssetsPath}}/icon.svg",
       "instruction": {
         "en": "Push the button for approx 8 seconds until the LED blinks rapidly.",
+        "nl": "Druk ongeveer 8 seconden op de knop tot de led snel knippert.",
+        "sv": "Tryck på knappen i cirka 8 sekunder tills lysdioden blinkar snabbt.",
+        "no": "Trykk på knappen i ca. 8 sekunder til lysdioden blinker raskt.",
         "es": "Pulsa el botón durante aprox. 8 segundos hasta que el LED parpadee rápidamente.",
         "it": "Premi il pulsante per circa 8 secondi fino a quando il LED lampeggia rapidamente.",
         "de": "Drücke die Taste ca. 8 Sekunden, bis die LED schnell blinkt."
