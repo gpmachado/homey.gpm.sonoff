@@ -34,5 +34,8 @@
   },
   "1.1.0": {
     "en": "BASIC-ZB1GSP, ZBMINIR2, MINI-ZBD and MINI-ZB2GS: a setting the device did not accept, including the overload protection limits, now shows an error instead of looking saved. MINI-ZB2GS: the detection of a power cut keeps working after the device restarts in the app. The same devices no longer report a setting as not answered when the device accepted or refused it with only a short reply. Contact and motion sensors: only the main alarm bit counts as an alarm, and an unknown battery level is ignored. Power-cut detection: one flow trigger per power cut on the relays (a second, overlapping check was removed). SNZB-04PR2: the app no longer asks for battery voltage reports, which the device refuses. Internal: the Sonoff cluster and the relay settings now follow Zigbee2MQTT (MIT); setting names are unchanged, so no re-pairing is needed."
+  },
+  "1.1.1": {
+    "en": "The app is now available in Dutch, German, Spanish, Italian, Swedish and Norwegian: device names, settings, flow cards and the Zigbee Traffic page. Devices paired before keep their current name. New app images."
   }
 }
